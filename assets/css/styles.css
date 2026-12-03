@@ -1,0 +1,31 @@
+/* --- En-tête --- */
+  .header {
+      display: flex;
+      align-items: center;
+  }
+/* --- Logo du site--- */
+  .header img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+  }
+
+/* --- SECTION SUPERIEUR --- */ 
+  section.top-page {
+      background-color: purple !important;
+      background-size: cover;
+      padding: 25px;
+      min-height: 15vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: background-color 0.3s ease;
+  }
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background-color: blue;
+    color: red;
+}
