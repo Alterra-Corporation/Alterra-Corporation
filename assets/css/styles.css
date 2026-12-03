@@ -143,8 +143,10 @@ body.com-degrad .com-alert-banner {
     justify-content: flex-end;
     max-width: 1140px;
     width: 100%;
-    margin: 12px auto -28px auto;
+    margin: 18px auto 0 auto;
     padding: 0 24px;
+    position: relative;
+    z-index: 10;
 }
 
 body.com-degrad .com-restore-bar {
@@ -339,9 +341,9 @@ body.com-degrad .telemetry-item:nth-child(odd) {
     z-index: 100;
 }
 
-/* Décale le header juste sous le bandeau d'alerte sticky quand la tempête est active */
+/* Jonction hermétique juste sous le bandeau d'alerte sticky sur PC */
 body.com-degrad .header {
-    top: 41px;
+    top: 44px;
 }
 
 .header-brand {
@@ -491,7 +493,7 @@ body.com-degrad .status-indicator {
 .main-container {
     width: 100%;
     max-width: 1140px;
-    margin: 48px auto;
+    margin: 28px auto 48px auto;
     padding: 0 24px;
     flex: 1;
     display: flex;
@@ -1287,7 +1289,7 @@ footer {
     }
 
     body.com-degrad .header {
-        top: 41px;
+        top: 44px;
     }
 
     .hero-editorial {
@@ -1324,6 +1326,11 @@ footer {
         font-size: 0.65rem;
         white-space: nowrap;
         flex-shrink: 0;
+    }
+
+    .com-restore-bar {
+        margin: 12px auto 0 auto;
+        padding: 0 14px;
     }
 
     /* L'en-tête défile avec la page sur mobile pour ne pas bloquer l'écran */
@@ -1385,7 +1392,7 @@ footer {
 
     /* Conteneur principal & cartes */
     .main-container {
-        margin: 22px auto;
+        margin: 18px auto 32px auto;
         padding: 0 14px;
         gap: 24px;
     }
