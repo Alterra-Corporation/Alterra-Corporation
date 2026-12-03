@@ -1,1 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erreur 404 — Signal introuvable · Alterra Corporation</title>
+    <link rel="stylesheet" href="assets/css/font.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=15">
+    <link rel="icon" href="assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .error-404-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
 
+        .error-404-card {
+            width: 100%;
+            max-width: 680px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-top: 3px solid var(--brand-coral);
+            border-radius: 16px;
+            padding: 48px 40px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .error-404-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--brand-lilac) 0%, var(--brand-purple) 35%, var(--brand-teal) 70%, var(--brand-amber) 100%);
+        }
+
+        .error-code-display {
+            font-family: var(--font-title);
+            font-size: 5.5rem;
+            line-height: 1;
+            letter-spacing: 0.08em;
+            background: linear-gradient(135deg, var(--brand-lilac) 0%, var(--brand-coral) 60%, var(--brand-amber) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 10px 0 18px 0;
+            display: inline-block;
+        }
+
+        .error-404-card h1 {
+            font-family: var(--font-subtitle);
+            font-size: 1.45rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+        }
+
+        .error-404-card p {
+            font-family: var(--font-body);
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 520px;
+            margin: 0 auto 24px auto;
+        }
+
+        .error-telemetry-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            padding: 8px 14px;
+            border-radius: 8px;
+            margin-bottom: 28px;
+        }
+
+        .error-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 600px) {
+            .error-404-card {
+                padding: 36px 24px;
+            }
+            .error-code-display {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Calques d'interférences électromagnétiques intenses -->
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — SECONDE TEMPÊTE SOLAIRE CLASSE M4 · PROTOCOLE COM-DEGRAD (DÉBIT 10 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                </span>
+            </div>
+            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
+                Forcer liaison nominale
+            </button>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Cellule de Communication">Cellule de Communication</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="html/a-propos.html"><i data-lucide="info"></i> À propos</a></li>
+                <li><a href="html/journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="html/galerie.html"><i data-lucide="image"></i> Galerie</a></li>
+                <li><a href="html/postes.html"><i data-lucide="radio"></i> Postes</a></li>
+                <li><a href="html/hero.html"><i data-lucide="users"></i> Héros</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <!-- Bouton discret pour réactiver le mode auto ou la simulation -->
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
+            Mode auto (tempête solaire)
+        </button>
+    </div>
+
+    <!-- CONTENU PRINCIPAL 404 -->
+    <main class="main-container">
+        <section class="error-404-section">
+            <div class="error-404-card">
+                <div class="eyebrow">
+                    <i data-lucide="wifi-off"></i>
+                    <span class="corrupt-text" data-clean="Secteur hors de portée · Odyssée IV">Secteur hors de portée · Odyssée IV</span>
+                </div>
+
+                <div>
+                    <span class="error-code-display glitch-target" data-text="404">404</span>
+                </div>
+
+                <h1 class="corrupt-text" data-clean="Transmission introuvable dans ce secteur">
+                    Transmission introuvable dans ce secteur
+                </h1>
+
+                <p>
+                    Les coordonnées demandées ne correspondent à aucune archive active du Centre de Contrôle d'<strong>Alterra Corporation</strong>. Le relais a peut-être été déplacé ou corrompu lors de la tempête solaire en cours.
+                </p>
+
+                <div class="error-telemetry-tag">
+                    <i data-lucide="terminal" style="width: 14px; height: 14px; color: var(--brand-lilac);"></i>
+                    <span id="lost-path-display">SIGNAL_LOST // KEPLER-452C_RELAY_NULL</span>
+                </div>
+
+                <div class="error-actions">
+                    <a href="index.html" class="btn-primary">
+                        <i data-lucide="home"></i> Retour au Centre de Contrôle
+                    </a>
+                    <a href="html/journal.html" class="btn-secondary">
+                        <i data-lucide="activity"></i> Consulter le journal de bord
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Affiche le chemin URL introuvable dans l'encart télémétrique
+        const lostPathEl = document.getElementById("lost-path-display");
+        if (lostPathEl && window.location.pathname) {
+            lostPathEl.textContent = `ERR_404 // ROUTE_INTROUVABLE : ${window.location.pathname}`;
+        }
+
+        // --- 1. SYNCHRONISATION AUTOMATIQUE DU MODE DÉGRADÉ (TEMPÊTE SOLAIRE EVT-04) ---
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+
+        const disableDegradBtn = document.getElementById("disable-degrad-btn");
+        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") {
+                    sessionStorage.removeItem("alterra_com_override");
+                }
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                if (!manualTest) {
+                    document.querySelectorAll(".corrupt-text").forEach(el => {
+                        el.textContent = el.dataset.clean;
+                    });
+                }
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            enableDegradBtn.textContent = "Revenir au mode auto (tempête active)";
+            if (!shouldBeDegraded) {
+                document.querySelectorAll(".corrupt-text").forEach(el => {
+                    el.textContent = el.dataset.clean;
+                });
+            }
+        }
+
+        disableDegradBtn.addEventListener("click", () => {
+            sessionStorage.setItem("alterra_com_override", "off");
+            syncSolarStormState();
+        });
+
+        enableDegradBtn.addEventListener("click", () => {
+            const now = Date.now();
+            const isStormActiveByTime = now >= STORM_START_MS && now < STORM_END_MS;
+            if (isStormActiveByTime) {
+                sessionStorage.removeItem("alterra_com_override");
+            } else {
+                sessionStorage.setItem("alterra_com_override", "on");
+            }
+            syncSolarStormState();
+        });
+
+        // Corruption de texte intense toutes les 650 ms en mode dégradé
+        const glitchChars = "#%01?/@*§$!&▓▒░";
+        setInterval(() => {
+            if (!document.body.classList.contains("com-degrad")) return;
+            const targets = Array.from(document.querySelectorAll(".corrupt-text"));
+            if (!targets.length) return;
+
+            const burstCount = Math.min(3, targets.length);
+            for (let b = 0; b < burstCount; b++) {
+                const el = targets[Math.floor(Math.random() * targets.length)];
+                const clean = el.dataset.clean;
+                let arr = clean.split("");
+                const numChanges = Math.max(2, Math.floor(clean.length * 0.25));
+
+                for (let i = 0; i < numChanges; i++) {
+                    const pos = Math.floor(Math.random() * arr.length);
+                    if (arr[pos] !== " ") {
+                        arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
+                    }
+                }
+                el.textContent = arr.join("");
+
+                setTimeout(() => {
+                    if (el) el.textContent = el.dataset.clean;
+                }, 260);
+            }
+        }, 650);
+
+        // --- 2. COMPTE À REBOURS FIN DE MISSION (4 DÉCEMBRE 2026 À 17H00) ---
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function updateCountdown() {
+            const now = Date.now();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        function masterTick() {
+            syncSolarStormState();
+            updateCountdown();
+        }
+
+        masterTick();
+        setInterval(masterTick, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal de bord technique — Alterra Corporation</title>
+    <link rel="stylesheet" href="../assets/css/font.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=14">
+    <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Calques d'interférences électromagnétiques intenses -->
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — SECONDE TEMPÊTE SOLAIRE CLASSE M4 · PROTOCOLE COM-DEGRAD (DÉBIT 10 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                </span>
+            </div>
+            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
+                Forcer liaison nominale
+            </button>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="../index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Cellule de Communication">Cellule de Communication</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="a-propos.html"><i data-lucide="info"></i> À propos</a></li>
+                <li><a href="journal.html" class="active"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="galerie.html"><i data-lucide="image"></i> Galerie</a></li>
+                <li><a href="postes.html"><i data-lucide="radio"></i> Postes</a></li>
+                <li><a href="hero.html"><i data-lucide="users"></i> Héros</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <!-- Bouton discret pour réactiver le mode auto ou la simulation -->
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
+            Mode auto (tempête solaire)
+        </button>
+    </div>
+
+    <!-- ÉCRAN DE VERROUILLAGE (CODE D'ACCÈS : Léviathan) -->
+    <section class="auth-gate" id="auth-gate">
+        <div class="auth-card">
+            <div class="auth-icon">
+                <i data-lucide="lock"></i>
+            </div>
+            <span class="eyebrow" style="margin-bottom: 12px;">
+                <span class="corrupt-text" data-clean="Accès restreint · Télémétrie interne">Accès restreint · Télémétrie interne</span>
+            </span>
+            <h2 class="glitch-target" data-text="Journal de bord technique">Journal de bord technique</h2>
+            <p>
+                Cet espace contient les rapports opérationnels et alertes en cours de l'expédition <strong>Odyssée IV</strong>. Veuillez saisir le code d'accréditation du Centre de Contrôle pour consulter les données.
+            </p>
+
+            <form id="auth-form" class="auth-form">
+                <div class="auth-input-wrapper">
+                    <input
+                        type="password"
+                        id="access-code-input"
+                        placeholder="Code d'accréditation..."
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="button" class="toggle-pwd-btn" id="toggle-pwd" aria-label="Afficher le code">
+                        <i data-lucide="eye"></i>
+                    </button>
+                </div>
+                <p class="auth-error hidden" id="auth-error">
+                    <i data-lucide="alert-circle"></i> Code d'accréditation invalide. Accès refusé.
+                </p>
+                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                    <i data-lucide="key-round"></i> Déverrouiller le journal
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- CONTENU PRINCIPAL (MASQUÉ TANT QUE NON DÉVERROUILLÉ) -->
+    <main class="main-container hidden" id="journal-content">
+        <section class="page-header-box">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;">
+                <div>
+                    <div class="eyebrow">
+                        <i data-lucide="shield-check"></i> <span class="corrupt-text" data-clean="Accès accrédité · Odyssée IV">Accès accrédité · Odyssée IV</span>
+                    </div>
+                    <h1 class="glitch-target" data-text="Journal de bord technique">Journal de bord technique</h1>
+                    <p>
+                        Suivi officiel des événements techniques et alertes environnementales relevés à bord de l'Odyssée IV en approche de Kepler-452c.
+                    </p>
+                </div>
+                <button type="button" class="btn-secondary" id="lock-journal-btn" style="font-size: 0.78rem; padding: 8px 14px;">
+                    <i data-lucide="lock"></i> Verrouiller
+                </button>
+            </div>
+        </section>
+
+        <!-- Indicateurs globaux -->
+        <section class="telemetry-bar">
+            <div class="telemetry-item">
+                <span class="t-label">État des liaisons</span>
+                <span class="t-val text-coral corrupt-text" id="ship-global-state" data-clean="COM-DEGRAD (10%)">COM-DEGRAD (10%)</span>
+            </div>
+            <div class="telemetry-item">
+                <span class="t-label">Événements consignés</span>
+                <span class="t-val text-lilac" id="count-total">02</span>
+            </div>
+            <div class="telemetry-item">
+                <span class="t-label">Alertes en cours</span>
+                <span class="t-val text-amber" id="count-ongoing">01</span>
+            </div>
+            <div class="telemetry-item">
+                <span class="t-label">Incidents validés</span>
+                <span class="t-val text-emerald" id="count-resolved">01</span>
+            </div>
+        </section>
+
+        <!-- Filtres de consultation -->
+        <section class="log-controls">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">Tous les rapports</button>
+                <button class="filter-btn" data-filter="en-cours">En cours</button>
+                <button class="filter-btn" data-filter="resolu">Validés / Résolus</button>
+            </div>
+            <span class="inc-date">
+                <i data-lucide="clock"></i> Mise à jour automatique selon les fenêtres d'intervention
+            </span>
+        </section>
+
+        <!-- Liste des incidents -->
+        <section class="log-board" id="incident-list"></section>
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- 1. SYNCHRONISATION AUTOMATIQUE DU MODE DÉGRADÉ (TEMPÊTE SOLAIRE EVT-04) ---
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+
+        const disableDegradBtn = document.getElementById("disable-degrad-btn");
+        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatRemainingTime(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") {
+                    sessionStorage.removeItem("alterra_com_override");
+                }
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                if (!manualTest) {
+                    document.querySelectorAll(".corrupt-text").forEach(el => {
+                        el.textContent = el.dataset.clean;
+                    });
+                }
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            if (bannerStormEta) bannerStormEta.textContent = formatRemainingTime(remainingMs);
+            enableDegradBtn.textContent = "Revenir au mode auto (tempête active)";
+            if (!shouldBeDegraded) {
+                document.querySelectorAll(".corrupt-text").forEach(el => {
+                    el.textContent = el.dataset.clean;
+                });
+            }
+        }
+
+        disableDegradBtn.addEventListener("click", () => {
+            sessionStorage.setItem("alterra_com_override", "off");
+            syncSolarStormState();
+        });
+
+        enableDegradBtn.addEventListener("click", () => {
+            const now = Date.now();
+            const isStormActiveByTime = now >= STORM_START_MS && now < STORM_END_MS;
+            if (isStormActiveByTime) {
+                sessionStorage.removeItem("alterra_com_override");
+            } else {
+                sessionStorage.setItem("alterra_com_override", "on");
+            }
+            syncSolarStormState();
+        });
+
+        // Corruption de texte intense toutes les 650 ms
+        const glitchChars = "#%01?/@*§$!&▓▒░";
+        setInterval(() => {
+            if (!document.body.classList.contains("com-degrad")) return;
+            const targets = Array.from(document.querySelectorAll(".corrupt-text"));
+            if (!targets.length) return;
+
+            const burstCount = Math.min(3, targets.length);
+            for (let b = 0; b < burstCount; b++) {
+                const el = targets[Math.floor(Math.random() * targets.length)];
+                const clean = el.dataset.clean;
+                let arr = clean.split("");
+                const numChanges = Math.max(2, Math.floor(clean.length * 0.25));
+
+                for (let i = 0; i < numChanges; i++) {
+                    const pos = Math.floor(Math.random() * arr.length);
+                    if (arr[pos] !== " ") {
+                        arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
+                    }
+                }
+                el.textContent = arr.join("");
+
+                setTimeout(() => {
+                    if (el) el.textContent = el.dataset.clean;
+                }, 260);
+            }
+        }, 650);
+
+        // --- 2. GESTION DU CODE D'ACCÈS (Léviathan) ---
+        const VALID_CODES = ["léviathan", "leviathan"];
+        const authGate = document.getElementById("auth-gate");
+        const journalContent = document.getElementById("journal-content");
+        const authForm = document.getElementById("auth-form");
+        const codeInput = document.getElementById("access-code-input");
+        const authError = document.getElementById("auth-error");
+        const togglePwdBtn = document.getElementById("toggle-pwd");
+        const lockJournalBtn = document.getElementById("lock-journal-btn");
+
+        function unlockJournal() {
+            authGate.classList.add("hidden");
+            journalContent.classList.remove("hidden");
+            sessionStorage.setItem("alterra_journal_unlocked", "true");
+            lucide.createIcons();
+        }
+
+        function lockJournal() {
+            sessionStorage.removeItem("alterra_journal_unlocked");
+            journalContent.classList.add("hidden");
+            authGate.classList.remove("hidden");
+            codeInput.value = "";
+            authError.classList.add("hidden");
+        }
+
+        if (sessionStorage.getItem("alterra_journal_unlocked") === "true") {
+            unlockJournal();
+        }
+
+        authForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const entered = codeInput.value.trim().toLowerCase();
+            if (VALID_CODES.includes(entered)) {
+                authError.classList.add("hidden");
+                unlockJournal();
+            } else {
+                authError.classList.remove("hidden");
+                codeInput.classList.add("input-error");
+                setTimeout(() => codeInput.classList.remove("input-error"), 400);
+            }
+        });
+
+        togglePwdBtn.addEventListener("click", () => {
+            const isPwd = codeInput.type === "password";
+            codeInput.type = isPwd ? "text" : "password";
+            togglePwdBtn.innerHTML = isPwd
+                ? '<i data-lucide="eye-off"></i>'
+                : '<i data-lucide="eye"></i>';
+            lucide.createIcons();
+        });
+
+        lockJournalBtn.addEventListener("click", lockJournal);
+
+        // --- 3. COMPTE À REBOURS FIN DE MISSION (4 DÉCEMBRE 2026 À 17H00) ---
+        const missionTargetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function updateMissionCountdown() {
+            const now = Date.now();
+            const distance = missionTargetDate - now;
+
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        // --- 4. REGISTRE OFFICIEL DES INCIDENTS (EVT-04 & EVT-02) ---
+        const incidents = [
+            {
+                id: "EVT-04",
+                startTime: "2026-12-03T15:01:00",
+                durationHours: 7,
+                durationLabel: "6 à 8h",
+                nature: "Tempête solaire de classe M4 — Perturbation des communications",
+                gravity: "haute",
+                impact: "Débit de communication réduit à 10 % (impact prévu sous 45 min). Activation du mode économie de bande passante.",
+                resolution: "Protocole COM-DEGRAD activé par l'équipage de l'Odyssée IV et le Centre de Contrôle Alterra. Les transmissions longues sont suspendues au profit de paquets télémétriques courts et prioritaires jusqu'à dissipation de l'éruption solaire (durée estimée : 6 à 8 heures)."
+            },
+            {
+                id: "EVT-02",
+                startTime: "2026-12-03T11:01:00",
+                durationHours: 4,
+                durationLabel: "4h",
+                nature: "Défaillance capteur thermique — Module 3",
+                gravity: "faible",
+                impact: "Négligeable — Le circuit de mesure redondant a pris le relais instantanément.",
+                resolution: "Intervention menée à bord par Davis et l'équipe technique. Après 18 mois de voyage, un capteur thermique principal du Module 3 a nécessité un remplacement et un recalibrage (durée estimée : 4h00). L'équipage et la trajectoire n'ont subi aucun impact."
+            }
+        ];
+
+        let currentFilter = "all";
+
+        const incidentListEl = document.getElementById("incident-list");
+        const countTotalEl = document.getElementById("count-total");
+        const countOngoingEl = document.getElementById("count-ongoing");
+        const countResolvedEl = document.getElementById("count-resolved");
+        const shipGlobalStateEl = document.getElementById("ship-global-state");
+
+        function formatDateTime(dateObj) {
+            const day = String(dateObj.getDate()).padStart(2, "0");
+            const month = String(dateObj.getMonth() + 1).padStart(2, "0");
+            const year = dateObj.getFullYear();
+            const hours = String(dateObj.getHours()).padStart(2, "0");
+            const mins = String(dateObj.getMinutes()).padStart(2, "0");
+            return `${day}/${month}/${year} à ${hours}:${mins}`;
+        }
+
+        function getGravityBadge(gravity) {
+            const labels = {
+                faible: { text: "Gravité : Faible", cls: "grav-low" },
+                moyenne: { text: "Gravité : Moyenne", cls: "grav-med" },
+                haute: { text: "Gravité : Haute", cls: "grav-high" }
+            };
+            return labels[gravity] || labels.faible;
+        }
+
+        function getIncidentComputedState(inc, now) {
+            const startMs = new Date(inc.startTime).getTime();
+            const endMs = startMs + inc.durationHours * 60 * 60 * 1000;
+            const remainingMs = endMs - now;
+            const isResolved = remainingMs <= 0;
+
+            return {
+                startDate: new Date(startMs),
+                endDate: new Date(endMs),
+                remainingMs,
+                isResolved,
+                status: isResolved ? "resolu" : "en-cours"
+            };
+        }
+
+        function renderIncidents() {
+            const now = Date.now();
+            const enrichedIncidents = incidents.map(inc => ({
+                ...inc,
+                computed: getIncidentComputedState(inc, now)
+            }));
+
+            const total = enrichedIncidents.length;
+            const ongoing = enrichedIncidents.filter(i => !i.computed.isResolved).length;
+            const resolved = enrichedIncidents.filter(i => i.computed.isResolved).length;
+
+            countTotalEl.textContent = String(total).padStart(2, "0");
+            countOngoingEl.textContent = String(ongoing).padStart(2, "0");
+            countResolvedEl.textContent = String(resolved).padStart(2, "0");
+
+            const hasSolarStorm = enrichedIncidents.some(i => i.id === "EVT-04" && !i.computed.isResolved);
+            if (hasSolarStorm) {
+                shipGlobalStateEl.dataset.clean = "COM-DEGRAD (10%)";
+                shipGlobalStateEl.textContent = "COM-DEGRAD (10%)";
+                shipGlobalStateEl.className = "t-val text-coral corrupt-text";
+            } else if (ongoing === 0) {
+                shipGlobalStateEl.dataset.clean = "100% Opérationnel";
+                shipGlobalStateEl.textContent = "100% Opérationnel";
+                shipGlobalStateEl.className = "t-val text-emerald";
+            } else {
+                shipGlobalStateEl.dataset.clean = "Nominal (99.4%)";
+                shipGlobalStateEl.textContent = "Nominal (99.4%)";
+                shipGlobalStateEl.className = "t-val text-teal";
+            }
+
+            const filtered = enrichedIncidents.filter(item => {
+                if (currentFilter === "all") return true;
+                return item.computed.status === currentFilter;
+            });
+
+            if (filtered.length === 0) {
+                incidentListEl.innerHTML = `
+                    <div class="module-card">
+                        <p>Aucun rapport dans cette catégorie pour le moment.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            incidentListEl.innerHTML = filtered.map(inc => {
+                const grav = getGravityBadge(inc.gravity);
+                const { startDate, endDate, remainingMs, isResolved } = inc.computed;
+                const durText = inc.durationLabel || `${inc.durationHours}h`;
+
+                return `
+                <article class="incident-card ${isResolved ? 'is-resolved' : 'is-ongoing'} ${inc.gravity === 'haute' && !isResolved ? 'is-high-alert' : ''}" data-id="${inc.id}">
+                    <div class="incident-top">
+                        <div class="incident-meta">
+                            <span class="inc-code">${inc.id}</span>
+                            <span class="inc-date"><i data-lucide="calendar"></i> ${formatDateTime(startDate)} · Durée estimée : ${durText}</span>
+                            <span class="badge-gravity ${grav.cls}">${grav.text}</span>
+                        </div>
+
+                        <div>
+                            <span class="status-pill ${isResolved ? 'status-done' : 'status-progress'}">
+                                <span class="dot"></span>
+                                ${isResolved
+                                    ? `Validé / Résolu (${formatDateTime(endDate).split(' à ')[1]})`
+                                    : `En cours — Fin prévue dans <strong class="live-eta" data-end="${endDate.getTime()}">${formatRemainingTime(remainingMs)}</strong>`
+                                }
+                            </span>
+                        </div>
+                    </div>
+
+                    <h2 class="incident-title ${!isResolved ? 'glitch-target' : ''}" data-text="${inc.nature}">${inc.nature}</h2>
+
+                    <div class="incident-details-grid">
+                        <div class="detail-box">
+                            <span class="detail-label">Impact & Fenêtre prévue</span>
+                            <p>${inc.impact}</p>
+                            <p style="margin-top: 8px; color: #F8FAFC; font-size: 0.88rem;">
+                                Clôture prévue : <strong>${formatDateTime(endDate)}</strong>
+                            </p>
+                        </div>
+                        <div class="detail-box">
+                            <span class="detail-label">Protocole & Résolution</span>
+                            <p>${inc.resolution}</p>
+                        </div>
+                    </div>
+
+                    <div class="status-timeline">
+                        <div class="step done">
+                            <span class="step-dot"></span>
+                            <span>1. Signalement (${formatDateTime(startDate).split(' à ')[1]})</span>
+                        </div>
+                        <div class="step-line ${isResolved ? 'done' : ''}"></div>
+                        <div class="step ${isResolved ? 'done' : 'active'}">
+                            <span class="step-dot"></span>
+                            <span>2. Traitement en cours (${durText})</span>
+                        </div>
+                        <div class="step-line ${isResolved ? 'done' : ''}"></div>
+                        <div class="step ${isResolved ? 'done' : ''}">
+                            <span class="step-dot"></span>
+                            <span>3. Validé / Système nominal (${formatDateTime(endDate).split(' à ')[1]})</span>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        let lastResolvedCount = -1;
+        function tick() {
+            syncSolarStormState();
+            updateMissionCountdown();
+
+            const now = Date.now();
+            const resolvedCount = incidents.filter(inc => getIncidentComputedState(inc, now).isResolved).length;
+
+            if (resolvedCount !== lastResolvedCount) {
+                lastResolvedCount = resolvedCount;
+                renderIncidents();
+                return;
+            }
+
+            document.querySelectorAll(".live-eta").forEach(el => {
+                const endMs = Number(el.dataset.end);
+                const rem = endMs - now;
+                if (rem <= 0) {
+                    renderIncidents();
+                } else {
+                    el.textContent = formatRemainingTime(rem);
+                }
+            });
+        }
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentFilter = btn.dataset.filter;
+                renderIncidents();
+            });
+        });
+
+        tick();
+        setInterval(tick, 1000);
+    </script>
+</body>
+</html>
