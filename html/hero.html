@@ -3,32 +3,703 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alterra Corporation</title>
-    <link rel="stylesheet" href="../assets/css/styles.css">
-    <link rel="icon" href="../assets/favicon.ico">
+    <title>L'Équipage & Nos Héros — Alterra Corporation</title>
+    <link rel="stylesheet" href="../assets/css/font.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=19">
+    <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Librairie PDF.js pour afficher directement les 6 cartes d'accès de carte.pdf -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        /* =========================================================
+           GRILLE DES 6 CARTES D'ACCÈS (PROPORTIONS EXACTES SANS ROGNAGE)
+           ========================================================= */
+        .hero-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        .hero-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--brand-lilac);
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .hero-card-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            cursor: pointer;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+            position: relative;
+        }
+
+        .hero-card-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--brand-lilac);
+            box-shadow: 0 16px 38px rgba(73, 44, 120, 0.42);
+        }
+
+        /* S'adapte exactement aux dimensions du canvas sans couper les bords */
+        .hero-canvas-wrapper {
+            width: 100%;
+            min-height: 220px;
+            background: #0B131A;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 1px solid rgba(203, 133, 255, 0.24);
+        }
+
+        .hero-canvas-wrapper canvas {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .hero-card-item:hover .hero-canvas-wrapper canvas {
+            transform: scale(1.015);
+        }
+
+        .card-loader {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            background: linear-gradient(145deg, #133F4B 0%, #0B131A 55%, #492C78 100%);
+        }
+
+        .card-loader.hidden {
+            display: none;
+        }
+
+        .spinner {
+            width: 26px;
+            height: 26px;
+            border: 2px solid rgba(203, 133, 255, 0.2);
+            border-top-color: var(--brand-lilac);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 2px 4px;
+        }
+
+        .hero-identity {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .hero-card-name {
+            font-family: var(--font-subtitle);
+            font-size: 0.98rem;
+            color: var(--text-primary);
+        }
+
+        .hero-card-role {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .hero-card-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--brand-lilac);
+            background: var(--accent-purple-soft);
+            border: 1px solid rgba(203, 133, 255, 0.25);
+            padding: 6px 11px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           LIGHTBOX D'INSPECTION DE CARTE EN HAUTE RÉSOLUTION
+           ========================================================= */
+        .card-lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 12, 18, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 1100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .card-lightbox-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            max-width: 94vw;
+            max-height: 94vh;
+        }
+
+        .card-lightbox-top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            color: var(--text-primary);
+            font-family: var(--font-subtitle);
+            font-size: 0.95rem;
+        }
+
+        .card-lightbox-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .card-lightbox-stage canvas {
+            max-height: 76vh;
+            max-width: 80vw;
+            width: auto;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+            border: 1px solid var(--border-strong);
+        }
+
+        .lb-arrow-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .lb-arrow-btn:hover {
+            background: var(--brand-purple);
+            border-color: var(--brand-lilac);
+        }
+
+        .lb-close-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-family: var(--font-subtitle);
+            font-size: 0.74rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .lb-close-btn:hover {
+            background: var(--brand-coral);
+            border-color: var(--brand-coral);
+        }
+
+        @media (max-width: 900px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .card-lightbox-stage canvas {
+                max-width: 68vw;
+            }
+        }
+    </style>
 </head>
-    <body>
-        <section class="top-page">
-            <header class="header">
-                <div class="header-brand">
-                    <img src="../assets/" alt="logoAlterra">
-                </div>                
-                <nav class="nav-accueil">
-                    <ul>
-                        <li><a href="../index.html">Accueil</a></li>
-                        <li><a href="../html/a-propos.html">À propos</a></li>
-                        <li><a href="../html/postes.html">Poste</a></li>
-                        <li><a href="../html/galerie.html">Galerie</a></li>
-                        <li><a href="../html/contact.html">Contact</a></li>
-                        <li><a href="../html/hero.html">Héros</a></li>
-                    </ul>
-                </nav>
-            </header>
-                <h1 class="big-title">Alterra Corporation</h1>
+<body>
+    <!-- Calques d'interférences électromagnétiques intenses -->
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — SECONDE TEMPÊTE SOLAIRE CLASSE M4 · PROTOCOLE COM-DEGRAD (DÉBIT 10 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                </span>
+            </div>
+            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
+                Forcer liaison nominale
+            </button>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="../index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Cellule de Communication">Cellule de Communication</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="a-propos.html"><i data-lucide="info"></i> À propos</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="galerie.html"><i data-lucide="image"></i> Galerie</a></li>
+                <li><a href="postes.html"><i data-lucide="radio"></i> Postes</a></li>
+                <li><a href="hero.html" class="active"><i data-lucide="users"></i> Héros</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <!-- Bouton discret pour réactiver le mode auto ou la simulation -->
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
+            Mode auto (tempête solaire)
+        </button>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+        <section class="page-header-box">
+            <div class="eyebrow">
+                <i data-lucide="award"></i>
+                <span class="corrupt-text" data-clean="Expédition Odyssée IV · Équipage officiel">Expédition Odyssée IV · Équipage officiel</span>
+            </div>
+            <h1 class="glitch-target" data-text="Les Héros de l'Odyssée IV">
+                Les Héros de l'Odyssée IV
+            </h1>
+            <p>
+                Découvrez les <strong>6 cartes d'accès officielles</strong> des membres d'équipage engagés dans la mission vers Kepler-452c. Cliquez sur un badge pour l'inspecter en haute résolution.
+            </p>
+
+            <div class="hero-toolbar">
+                <span class="hero-status-pill" id="pdf-status-pill">
+                    <i data-lucide="id-card" style="width: 15px; height: 15px;"></i>
+                    <span id="pdf-status-text">Chargement des 6 badges d'accès...</span>
+                </span>
+                <a href="../assets/docs/carte.pdf" download="Alterra-Cartes-Acces-Equipage.pdf" class="btn-secondary" style="font-size: 0.78rem; padding: 8px 14px;">
+                    <i data-lucide="download"></i> Télécharger les cartes (PDF)
+                </a>
+            </div>
         </section>
 
-        <div id="footer-placeholder"></div>
-        <script src="../js/include.js"></script>
-        <script src="../js/index.js"></script>
-    </body>
+        <!-- GRILLE DES 6 CARTES D'ACCÈS -->
+        <section class="cards-grid" id="cards-grid" aria-label="Les 6 cartes d'accès de l'équipage de l'Odyssée IV"></section>
+    </main>
+
+    <!-- LIGHTBOX PLEIN ÉCRAN POUR INSPECTER UNE CARTE -->
+    <div class="card-lightbox hidden" id="card-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-card-title">
+        <div class="card-lightbox-inner">
+            <div class="card-lightbox-top">
+                <span id="lb-card-title">E. Ripley — Commandant (01 / 06)</span>
+                <button type="button" class="lb-close-btn" id="lb-card-close">
+                    <i data-lucide="x" style="width: 14px; height: 14px;"></i> Fermer
+                </button>
+            </div>
+            <div class="card-lightbox-stage">
+                <button type="button" class="lb-arrow-btn" id="lb-card-prev" aria-label="Carte précédente">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <canvas id="lb-card-canvas"></canvas>
+                <button type="button" class="lb-arrow-btn" id="lb-card-next" aria-label="Carte suivante">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // =========================================================
+        // 1. IDENTITÉS OFFICIELLES DES 6 MEMBRES D'ÉQUIPAGE (carte.pdf)
+        // =========================================================
+        const crewMembers = [
+            { page: 1, name: "E. Ripley", role: "Commandant" },
+            { page: 2, name: "S. Patel", role: "Chef scientifique" },
+            { page: 3, name: "A. Laurent", role: "Pilote EVA" },
+            { page: 4, name: "T. Wong", role: "Ingénieure de bord" },
+            { page: 5, name: "E. Silva", role: "Médecin de bord" },
+            { page: 6, name: "N. Davis", role: "Commandant com'" }
+        ];
+
+        const PDF_PATH = "../assets/docs/carte.pdf";
+        const cardsGridEl = document.getElementById("cards-grid");
+        const pdfStatusText = document.getElementById("pdf-status-text");
+
+        const cardLightbox = document.getElementById("card-lightbox");
+        const lbCardCanvas = document.getElementById("lb-card-canvas");
+        const lbCardTitle = document.getElementById("lb-card-title");
+
+        let loadedPdfDoc = null;
+        let totalCardPages = crewMembers.length;
+        let activeCardPage = 1;
+
+        function createCardPlaceholders() {
+            cardsGridEl.innerHTML = crewMembers.map(member => `
+                <article class="hero-card-item" data-page="${member.page}" tabindex="0" role="button" aria-label="Agrandir le badge de ${member.name}">
+                    <div class="hero-canvas-wrapper" id="wrapper-${member.page}">
+                        <div class="card-loader" id="loader-${member.page}">
+                            <div class="spinner"></div>
+                            <span>Badge ${member.name}...</span>
+                        </div>
+                        <canvas id="card-canvas-${member.page}"></canvas>
+                    </div>
+                    <div class="hero-card-footer">
+                        <div class="hero-identity">
+                            <span class="hero-card-name corrupt-text" data-clean="${member.name}">${member.name}</span>
+                            <span class="hero-card-role">${member.role}</span>
+                        </div>
+                        <span class="hero-card-action">
+                            <i data-lucide="maximize-2" style="width: 13px; height: 13px;"></i> Agrandir
+                        </span>
+                    </div>
+                </article>
+            `).join("");
+
+            lucide.createIcons();
+
+            document.querySelectorAll(".hero-card-item").forEach(card => {
+                card.addEventListener("click", () => openCardLightbox(Number(card.dataset.page)));
+                card.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openCardLightbox(Number(card.dataset.page));
+                    }
+                });
+            });
+        }
+
+        // Recadrage précis pixel par pixel avec marge de sécurité pour ne jamais rogner les bords
+        async function renderCroppedBadgeToCanvas(pdfDoc, pageNum, targetCanvas, scale = 2.0) {
+            const page = await pdfDoc.getPage(pageNum);
+            const viewport = page.getViewport({ scale });
+
+            const tempCanvas = document.createElement("canvas");
+            tempCanvas.width = viewport.width;
+            tempCanvas.height = viewport.height;
+            const tempCtx = tempCanvas.getContext("2d");
+
+            await page.render({
+                canvasContext: tempCtx,
+                viewport: viewport
+            }).promise;
+
+            const imgData = tempCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height).data;
+            let minX = tempCanvas.width, minY = tempCanvas.height, maxX = 0, maxY = 0;
+            let foundContent = false;
+
+            for (let y = 0; y < tempCanvas.height; y++) {
+                for (let x = 0; x < tempCanvas.width; x++) {
+                    const idx = (y * tempCanvas.width + x) * 4;
+                    const r = imgData[idx];
+                    const g = imgData[idx + 1];
+                    const b = imgData[idx + 2];
+                    const a = imgData[idx + 3];
+                    if (a > 10 && (r < 252 || g < 252 || b < 252)) {
+                        foundContent = true;
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+            }
+
+            if (foundContent && maxX > minX && maxY > minY) {
+                const pad = 4;
+                const sx = Math.max(0, minX - pad);
+                const sy = Math.max(0, minY - pad);
+                const sw = Math.min(tempCanvas.width - sx, (maxX - minX) + pad * 2);
+                const sh = Math.min(tempCanvas.height - sy, (maxY - minY) + pad * 2);
+
+                targetCanvas.width = sw;
+                targetCanvas.height = sh;
+                const targetCtx = targetCanvas.getContext("2d");
+                targetCtx.drawImage(tempCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+            } else {
+                targetCanvas.width = tempCanvas.width;
+                targetCanvas.height = tempCanvas.height;
+                targetCanvas.getContext("2d").drawImage(tempCanvas, 0, 0);
+            }
+        }
+
+        async function initHeroCardsPdf() {
+            createCardPlaceholders();
+
+            if (!window.pdfjsLib) {
+                pdfStatusText.textContent = "Erreur de chargement du lecteur PDF.";
+                return;
+            }
+
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+            try {
+                const loadingTask = pdfjsLib.getDocument(PDF_PATH);
+                loadedPdfDoc = await loadingTask.promise;
+                totalCardPages = Math.min(crewMembers.length, loadedPdfDoc.numPages);
+
+                for (let pageNum = 1; pageNum <= totalCardPages; pageNum++) {
+                    const canvas = document.getElementById(`card-canvas-${pageNum}`);
+                    const loader = document.getElementById(`loader-${pageNum}`);
+                    const wrapper = document.getElementById(`wrapper-${pageNum}`);
+                    await renderCroppedBadgeToCanvas(loadedPdfDoc, pageNum, canvas, 2.0);
+                    if (wrapper) wrapper.style.minHeight = "auto";
+                    if (loader) loader.classList.add("hidden");
+                }
+
+                pdfStatusText.textContent = `${totalCardPages} badges d'accréditation actifs · Odyssée IV`;
+            } catch (err) {
+                console.error("Erreur lecture carte.pdf :", err);
+                pdfStatusText.textContent = "Impossible de lire assets/docs/carte.pdf (utilisez Live Server ou GitHub Pages)";
+                document.querySelectorAll(".card-loader").forEach(el => {
+                    el.innerHTML = `<i data-lucide="file-warning" style="width:24px;height:24px;color:var(--brand-coral);"></i><span>Aperçu indisponible</span>`;
+                });
+                lucide.createIcons();
+            }
+        }
+
+        async function openCardLightbox(pageNum) {
+            if (!loadedPdfDoc) return;
+            activeCardPage = ((pageNum - 1 + totalCardPages) % totalCardPages) + 1;
+            const member = crewMembers[activeCardPage - 1];
+            lbCardTitle.textContent = `${member.name} — ${member.role} (0${activeCardPage} / 0${totalCardPages})`;
+            cardLightbox.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            await renderCroppedBadgeToCanvas(loadedPdfDoc, activeCardPage, lbCardCanvas, 2.8);
+        }
+
+        function closeCardLightbox() {
+            cardLightbox.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        document.getElementById("lb-card-close").addEventListener("click", closeCardLightbox);
+        document.getElementById("lb-card-prev").addEventListener("click", () => openCardLightbox(activeCardPage - 1));
+        document.getElementById("lb-card-next").addEventListener("click", () => openCardLightbox(activeCardPage + 1));
+
+        cardLightbox.addEventListener("click", (e) => {
+            if (e.target === cardLightbox) closeCardLightbox();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (cardLightbox.classList.contains("hidden")) return;
+            if (e.key === "Escape") closeCardLightbox();
+            if (e.key === "ArrowLeft") openCardLightbox(activeCardPage - 1);
+            if (e.key === "ArrowRight") openCardLightbox(activeCardPage + 1);
+        });
+
+        initHeroCardsPdf();
+
+        // =========================================================
+        // 2. SYNCHRONISATION AUTOMATIQUE TEMPÊTE SOLAIRE (22:01)
+        // =========================================================
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+
+        const disableDegradBtn = document.getElementById("disable-degrad-btn");
+        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") {
+                    sessionStorage.removeItem("alterra_com_override");
+                }
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                if (!manualTest) {
+                    document.querySelectorAll(".corrupt-text").forEach(el => {
+                        el.textContent = el.dataset.clean;
+                    });
+                }
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            enableDegradBtn.textContent = "Revenir au mode auto (tempête active)";
+            if (!shouldBeDegraded) {
+                document.querySelectorAll(".corrupt-text").forEach(el => {
+                    el.textContent = el.dataset.clean;
+                });
+            }
+        }
+
+        disableDegradBtn.addEventListener("click", () => {
+            sessionStorage.setItem("alterra_com_override", "off");
+            syncSolarStormState();
+        });
+
+        enableDegradBtn.addEventListener("click", () => {
+            const now = Date.now();
+            const isStormActiveByTime = now >= STORM_START_MS && now < STORM_END_MS;
+            if (isStormActiveByTime) {
+                sessionStorage.removeItem("alterra_com_override");
+            } else {
+                sessionStorage.setItem("alterra_com_override", "on");
+            }
+            syncSolarStormState();
+        });
+
+        const glitchChars = "#%01?/@*§$!&▓▒░";
+        setInterval(() => {
+            if (!document.body.classList.contains("com-degrad")) return;
+            const targets = Array.from(document.querySelectorAll(".corrupt-text"));
+            if (!targets.length) return;
+
+            const burstCount = Math.min(3, targets.length);
+            for (let b = 0; b < burstCount; b++) {
+                const el = targets[Math.floor(Math.random() * targets.length)];
+                const clean = el.dataset.clean;
+                let arr = clean.split("");
+                const numChanges = Math.max(2, Math.floor(clean.length * 0.25));
+
+                for (let i = 0; i < numChanges; i++) {
+                    const pos = Math.floor(Math.random() * arr.length);
+                    if (arr[pos] !== " ") {
+                        arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
+                    }
+                }
+                el.textContent = arr.join("");
+
+                setTimeout(() => {
+                    if (el) el.textContent = el.dataset.clean;
+                }, 260);
+            }
+        }, 650);
+
+        // =========================================================
+        // 3. COMPTE À REBOURS FIN DE MISSION (4 DÉCEMBRE 2026 À 17H00)
+        // =========================================================
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function updateCountdown() {
+            const now = Date.now();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        function masterTick() {
+            syncSolarStormState();
+            updateCountdown();
+        }
+
+        masterTick();
+        setInterval(masterTick, 1000);
+    </script>
+</body>
 </html>

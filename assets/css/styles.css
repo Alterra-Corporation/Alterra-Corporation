@@ -64,10 +64,13 @@ body {
 }
 
 /* =========================================================
-   BANDEAU D'ALERTE & MODE DÉGRADÉ INTENSE (COM-DEGRAD)
+   BANDEAU D'ALERTE FIXE EN HAUT & MODE DÉGRADÉ (COM-DEGRAD)
    ========================================================= */
 .com-alert-banner {
     display: none;
+    position: sticky;
+    top: 0;
+    width: 100%;
     background: linear-gradient(90deg, #2B1018 0%, #581822 50%, #2B1018 100%);
     border-bottom: 1px solid var(--brand-coral);
     color: #FFE4DE;
@@ -148,7 +151,7 @@ body.com-degrad .com-restore-bar {
     display: none;
 }
 
-/* Calque static / neige électromagnétique intense */
+/* Calque static / neige électromagnétique */
 .static-noise-overlay {
     display: none;
     position: fixed;
@@ -334,6 +337,11 @@ body.com-degrad .telemetry-item:nth-child(odd) {
     position: sticky;
     top: 0;
     z-index: 100;
+}
+
+/* Décale le header juste sous le bandeau d'alerte sticky quand la tempête est active */
+body.com-degrad .header {
+    top: 41px;
 }
 
 .header-brand {
@@ -1256,25 +1264,214 @@ footer {
 }
 
 /* =========================================================
-   RESPONSIVE
+   RESPONSIVE (TABLETTE & MOBILE COMPACT)
    ========================================================= */
 @media (max-width: 1050px) {
     .header {
-        grid-template-columns: 1fr;
-        gap: 14px;
-        padding: 16px;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "brand countdown"
+            "nav nav";
+        gap: 12px;
+        padding: 12px 20px;
     }
-    .header-brand, .nav-accueil, .header-countdown { justify-self: center; }
-    .nav-accueil ul { flex-wrap: wrap; justify-content: center; }
-    .hero-editorial { grid-template-columns: 1fr; padding: 32px; }
-    .telemetry-bar { grid-template-columns: repeat(2, 1fr); }
+
+    .header-brand { grid-area: brand; justify-self: start; }
+    .header-countdown { grid-area: countdown; justify-self: end; }
+    .nav-accueil { grid-area: nav; width: 100%; }
+
+    .nav-accueil ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    body.com-degrad .header {
+        top: 41px;
+    }
+
+    .hero-editorial {
+        grid-template-columns: 1fr;
+        padding: 28px;
+    }
+
+    .telemetry-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 768px) {
-    .hero-editorial h1 { font-size: 1.7rem; }
-    .modules-grid, .telemetry-bar, .incident-details-grid { grid-template-columns: 1fr; }
-    .status-timeline { flex-direction: column; align-items: flex-start; }
-    .step-line { display: none; }
-    .footer-container { flex-direction: column; text-align: center; }
-    .footer-team { justify-content: center; }
+    /* Bandeau d'alerte compact en haut sur mobile */
+    .com-alert-banner {
+        padding: 8px 12px;
+        font-size: 0.7rem;
+        line-height: 1.4;
+    }
+
+    .com-alert-inner {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .com-alert-text {
+        gap: 7px;
+    }
+
+    .com-toggle-btn {
+        padding: 5px 8px;
+        font-size: 0.65rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    /* L'en-tête défile avec la page sur mobile pour ne pas bloquer l'écran */
+    .header,
+    body.com-degrad .header {
+        position: relative;
+        top: 0;
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .logo-wrapper {
+        width: 34px;
+        height: 34px;
+    }
+
+    .brand-info .big-title {
+        font-size: 0.98rem;
+    }
+
+    .brand-tag {
+        font-size: 0.6rem;
+    }
+
+    .header-countdown {
+        padding: 5px 9px;
+        gap: 6px;
+    }
+
+    .countdown-label {
+        font-size: 0.52rem;
+    }
+
+    .countdown-timer {
+        font-size: 0.74rem;
+    }
+
+    /* Grille propre 3 colonnes x 2 lignes pour les 6 onglets */
+    .nav-accueil ul {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        width: 100%;
+    }
+
+    .nav-accueil a {
+        justify-content: center;
+        font-size: 0.68rem;
+        padding: 7px 6px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(203, 133, 255, 0.1);
+        white-space: nowrap;
+    }
+
+    .nav-accueil a svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    /* Conteneur principal & cartes */
+    .main-container {
+        margin: 22px auto;
+        padding: 0 14px;
+        gap: 24px;
+    }
+
+    .hero-editorial,
+    .page-header-box {
+        padding: 22px 18px;
+        border-radius: 12px;
+    }
+
+    .eyebrow {
+        font-size: 0.65rem;
+        padding: 4px 9px;
+        margin-bottom: 12px;
+    }
+
+    .hero-editorial h1,
+    .page-header-box h1 {
+        font-size: 1.32rem;
+        line-height: 1.32;
+        margin-bottom: 14px;
+    }
+
+    .hero-editorial p,
+    .page-header-box p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary {
+        width: 100%;
+        justify-content: center;
+        font-size: 0.78rem;
+    }
+
+    .mission-brief-card {
+        padding: 18px 16px;
+    }
+
+    .brief-list li {
+        font-size: 0.84rem;
+        gap: 8px;
+    }
+
+    .section-header h2 {
+        font-size: 1.15rem;
+    }
+
+    .modules-grid,
+    .telemetry-bar,
+    .incident-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .module-card,
+    .incident-card {
+        padding: 20px 18px;
+    }
+
+    .status-timeline {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .step-line {
+        display: none;
+    }
+
+    footer {
+        padding: 22px 16px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .footer-team {
+        justify-content: center;
+    }
 }

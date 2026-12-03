@@ -5,22 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Journal de bord technique — Alterra Corporation</title>
     <link rel="stylesheet" href="../assets/css/font.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=14">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=21">
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    <!-- Calques d'interférences électromagnétiques intenses -->
+    <!-- Calques d'interférences électromagnétiques -->
     <div class="static-noise-overlay" aria-hidden="true"></div>
     <div class="scan-tear-bar" aria-hidden="true"></div>
 
-    <!-- Bandeau d'alerte Tempête Solaire -->
+    <!-- Bandeau d'alerte Tempête Solaire (phase de décroissance) -->
     <div class="com-alert-banner" role="alert">
         <div class="com-alert-inner">
             <div class="com-alert-text">
                 <i data-lucide="alert-triangle"></i>
                 <span>
-                    ALERTE CCA — SECONDE TEMPÊTE SOLAIRE CLASSE M4 · PROTOCOLE COM-DEGRAD (DÉBIT 10 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Fin estimée dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
                 </span>
             </div>
             <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
@@ -64,7 +64,7 @@
     <!-- Bouton discret pour réactiver le mode auto ou la simulation -->
     <div class="com-restore-bar">
         <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
-            Mode auto (tempête solaire)
+            Mode auto (décroissance tempête)
         </button>
     </div>
 
@@ -79,7 +79,7 @@
             </span>
             <h2 class="glitch-target" data-text="Journal de bord technique">Journal de bord technique</h2>
             <p>
-                Cet espace contient les rapports opérationnels et alertes en cours de l'expédition <strong>Odyssée IV</strong>. Veuillez saisir le code d'accréditation du Centre de Contrôle pour consulter les données.
+                Cet espace contient les rapports opérationnels et transmissions de l'expédition <strong>Odyssée IV</strong>. Veuillez saisir le code d'accréditation du Centre de Contrôle pour consulter les données.
             </p>
 
             <form id="auth-form" class="auth-form">
@@ -115,7 +115,7 @@
                     </div>
                     <h1 class="glitch-target" data-text="Journal de bord technique">Journal de bord technique</h1>
                     <p>
-                        Suivi officiel des événements techniques et alertes environnementales relevés à bord de l'Odyssée IV en approche de Kepler-452c.
+                        Suivi officiel des transmissions, opérations de maintenance et alertes environnementales relevés à bord de l'Odyssée IV en orbite autour de Kepler-452c.
                     </p>
                 </div>
                 <button type="button" class="btn-secondary" id="lock-journal-btn" style="font-size: 0.78rem; padding: 8px 14px;">
@@ -128,18 +128,18 @@
         <section class="telemetry-bar">
             <div class="telemetry-item">
                 <span class="t-label">État des liaisons</span>
-                <span class="t-val text-coral corrupt-text" id="ship-global-state" data-clean="COM-DEGRAD (10%)">COM-DEGRAD (10%)</span>
+                <span class="t-val text-amber" id="ship-global-state">65% (Décroissance)</span>
             </div>
             <div class="telemetry-item">
                 <span class="t-label">Événements consignés</span>
-                <span class="t-val text-lilac" id="count-total">02</span>
+                <span class="t-val text-lilac" id="count-total">03</span>
             </div>
             <div class="telemetry-item">
-                <span class="t-label">Alertes en cours</span>
-                <span class="t-val text-amber" id="count-ongoing">01</span>
+                <span class="t-label">En cours / Préparation</span>
+                <span class="t-val text-teal" id="count-ongoing">02</span>
             </div>
             <div class="telemetry-item">
-                <span class="t-label">Incidents validés</span>
+                <span class="t-label">Incidents résolus</span>
                 <span class="t-val text-emerald" id="count-resolved">01</span>
             </div>
         </section>
@@ -148,15 +148,15 @@
         <section class="log-controls">
             <div class="filter-group">
                 <button class="filter-btn active" data-filter="all">Tous les rapports</button>
-                <button class="filter-btn" data-filter="en-cours">En cours</button>
+                <button class="filter-btn" data-filter="en-cours">En cours / Préparation</button>
                 <button class="filter-btn" data-filter="resolu">Validés / Résolus</button>
             </div>
             <span class="inc-date">
-                <i data-lucide="clock"></i> Mise à jour automatique selon les fenêtres d'intervention
+                <i data-lucide="radio"></i> Dernière transmission : 03/12/2026 à 16:31 (EVT-05)
             </span>
         </section>
 
-        <!-- Liste des incidents -->
+        <!-- Liste des événements -->
         <section class="log-board" id="incident-list"></section>
     </main>
 
@@ -182,15 +182,15 @@
     <script>
         lucide.createIcons();
 
-        // --- 1. SYNCHRONISATION AUTOMATIQUE DU MODE DÉGRADÉ (TEMPÊTE SOLAIRE EVT-04) ---
+        // --- 1. GESTION DU MODE DÉGRADÉ (TEMPÊTE EN DÉCROISSANCE JUSQU'À 22:01) ---
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
-        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+        const STORM_END_MS = new Date("2026-12-03T22:01:00").getTime();
 
         const disableDegradBtn = document.getElementById("disable-degrad-btn");
         const enableDegradBtn = document.getElementById("enable-degrad-btn");
         const bannerStormEta = document.getElementById("banner-storm-eta");
 
-        function formatRemainingTime(ms) {
+        function formatDuration(ms) {
             if (ms <= 0) return "00m 00s";
             const h = Math.floor(ms / (1000 * 60 * 60));
             const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
@@ -206,9 +206,7 @@
             const override = sessionStorage.getItem("alterra_com_override");
 
             if (!isStormActiveByTime) {
-                if (override === "off") {
-                    sessionStorage.removeItem("alterra_com_override");
-                }
+                if (override === "off") sessionStorage.removeItem("alterra_com_override");
                 const manualTest = override === "on";
                 document.body.classList.toggle("com-degrad", manualTest);
                 if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
@@ -223,8 +221,8 @@
 
             const shouldBeDegraded = override !== "off";
             document.body.classList.toggle("com-degrad", shouldBeDegraded);
-            if (bannerStormEta) bannerStormEta.textContent = formatRemainingTime(remainingMs);
-            enableDegradBtn.textContent = "Revenir au mode auto (tempête active)";
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            enableDegradBtn.textContent = "Revenir au mode auto (décroissance)";
             if (!shouldBeDegraded) {
                 document.querySelectorAll(".corrupt-text").forEach(el => {
                     el.textContent = el.dataset.clean;
@@ -248,33 +246,30 @@
             syncSolarStormState();
         });
 
-        // Corruption de texte intense toutes les 650 ms
+        // Interférences atténuées (phase de décroissance : 1 seul texte touché toutes les 1,5 s)
         const glitchChars = "#%01?/@*§$!&▓▒░";
         setInterval(() => {
             if (!document.body.classList.contains("com-degrad")) return;
             const targets = Array.from(document.querySelectorAll(".corrupt-text"));
             if (!targets.length) return;
 
-            const burstCount = Math.min(3, targets.length);
-            for (let b = 0; b < burstCount; b++) {
-                const el = targets[Math.floor(Math.random() * targets.length)];
-                const clean = el.dataset.clean;
-                let arr = clean.split("");
-                const numChanges = Math.max(2, Math.floor(clean.length * 0.25));
+            const el = targets[Math.floor(Math.random() * targets.length)];
+            const clean = el.dataset.clean;
+            let arr = clean.split("");
+            const numChanges = Math.max(1, Math.floor(clean.length * 0.12));
 
-                for (let i = 0; i < numChanges; i++) {
-                    const pos = Math.floor(Math.random() * arr.length);
-                    if (arr[pos] !== " ") {
-                        arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
-                    }
+            for (let i = 0; i < numChanges; i++) {
+                const pos = Math.floor(Math.random() * arr.length);
+                if (arr[pos] !== " ") {
+                    arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
                 }
-                el.textContent = arr.join("");
-
-                setTimeout(() => {
-                    if (el) el.textContent = el.dataset.clean;
-                }, 260);
             }
-        }, 650);
+            el.textContent = arr.join("");
+
+            setTimeout(() => {
+                if (el) el.textContent = el.dataset.clean;
+            }, 200);
+        }, 1500);
 
         // --- 2. GESTION DU CODE D'ACCÈS (Léviathan) ---
         const VALID_CODES = ["léviathan", "leviathan"];
@@ -351,27 +346,40 @@
             countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
         }
 
-        // --- 4. REGISTRE OFFICIEL DES INCIDENTS (EVT-04 & EVT-02) ---
+        // --- 4. REGISTRE OFFICIEL DES ÉVÉNEMENTS (EVT-05, EVT-04, EVT-02) ---
         const incidents = [
             {
+                id: "EVT-05",
+                category: "RESPIRATION · TRANSMISSION ODYSSEY IV",
+                startTime: "2026-12-03T16:31:00",
+                endTime: "2026-12-03T21:30:00",
+                durationLabel: "Préparation EVA ce soir",
+                nature: "Point d'étape — Rapport de fin de journée & Préparation EVA site Delta",
+                gravity: "info",
+                impact: "« CCA, rapport de fin de journée. Tempête solaire en décroissance, signal qui se stabilise. L'équipage va bien. Le capteur est réparé. On se prépare pour la suite : première EVA de reconnaissance sur le site Delta prévue ce soir. Laurent et Wong sont impatients. Bonne soirée, la Terre. »",
+                resolution: "Signal en cours de stabilisation (65 %). L'équipage (Cmdt. E. Ripley, S. Patel, E. Silva, N. Davis) finalise la check-list de sortie extravéhiculaire pour le Pilote EVA A. Laurent et l'Ingénieure de bord T. Wong sur le site Delta."
+            },
+            {
                 id: "EVT-04",
+                category: "MÉTÉO SPATIALE",
                 startTime: "2026-12-03T15:01:00",
-                durationHours: 7,
-                durationLabel: "6 à 8h",
-                nature: "Tempête solaire de classe M4 — Perturbation des communications",
-                gravity: "haute",
-                impact: "Débit de communication réduit à 10 % (impact prévu sous 45 min). Activation du mode économie de bande passante.",
-                resolution: "Protocole COM-DEGRAD activé par l'équipage de l'Odyssée IV et le Centre de Contrôle Alterra. Les transmissions longues sont suspendues au profit de paquets télémétriques courts et prioritaires jusqu'à dissipation de l'éruption solaire (durée estimée : 6 à 8 heures)."
+                endTime: "2026-12-03T22:01:00",
+                durationLabel: "En décroissance",
+                nature: "Tempête solaire de classe M4 — Phase de décroissance",
+                gravity: "moyenne",
+                impact: "Signal en cours de stabilisation (débit remonté de 10 % à 65 %). Aucun dommage matériel ni humain.",
+                resolution: "Décroissance confirmée par la transmission EVT-05 à 16:31. Retour complet à 100 % attendu d'ici 22:01."
             },
             {
                 id: "EVT-02",
+                category: "MAINTENANCE SYSTÈME",
                 startTime: "2026-12-03T11:01:00",
-                durationHours: 4,
-                durationLabel: "4h",
+                endTime: "2026-12-03T15:01:00",
+                durationLabel: "4h00",
                 nature: "Défaillance capteur thermique — Module 3",
                 gravity: "faible",
-                impact: "Négligeable — Le circuit de mesure redondant a pris le relais instantanément.",
-                resolution: "Intervention menée à bord par Davis et l'équipe technique. Après 18 mois de voyage, un capteur thermique principal du Module 3 a nécessité un remplacement et un recalibrage (durée estimée : 4h00). L'équipage et la trajectoire n'ont subi aucun impact."
+                impact: "Négligeable — Le circuit de mesure redondant a assuré la continuité des relevés.",
+                resolution: "Capteur thermique remplacé, recalibré et confirmé pleinement opérationnel dans le rapport de fin de journée EVT-05."
             }
         ];
 
@@ -392,18 +400,28 @@
             return `${day}/${month}/${year} à ${hours}:${mins}`;
         }
 
+        function formatRemainingTime(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
         function getGravityBadge(gravity) {
             const labels = {
+                info: { text: "Statut : Bulletin Mission", cls: "grav-low" },
                 faible: { text: "Gravité : Faible", cls: "grav-low" },
-                moyenne: { text: "Gravité : Moyenne", cls: "grav-med" },
+                moyenne: { text: "Gravité : Moyenne (Décroissance)", cls: "grav-med" },
                 haute: { text: "Gravité : Haute", cls: "grav-high" }
             };
-            return labels[gravity] || labels.faible;
+            return labels[gravity] || labels.info;
         }
 
         function getIncidentComputedState(inc, now) {
             const startMs = new Date(inc.startTime).getTime();
-            const endMs = startMs + inc.durationHours * 60 * 60 * 1000;
+            const endMs = new Date(inc.endTime).getTime();
             const remainingMs = endMs - now;
             const isResolved = remainingMs <= 0;
 
@@ -431,20 +449,9 @@
             countOngoingEl.textContent = String(ongoing).padStart(2, "0");
             countResolvedEl.textContent = String(resolved).padStart(2, "0");
 
-            const hasSolarStorm = enrichedIncidents.some(i => i.id === "EVT-04" && !i.computed.isResolved);
-            if (hasSolarStorm) {
-                shipGlobalStateEl.dataset.clean = "COM-DEGRAD (10%)";
-                shipGlobalStateEl.textContent = "COM-DEGRAD (10%)";
-                shipGlobalStateEl.className = "t-val text-coral corrupt-text";
-            } else if (ongoing === 0) {
-                shipGlobalStateEl.dataset.clean = "100% Opérationnel";
-                shipGlobalStateEl.textContent = "100% Opérationnel";
-                shipGlobalStateEl.className = "t-val text-emerald";
-            } else {
-                shipGlobalStateEl.dataset.clean = "Nominal (99.4%)";
-                shipGlobalStateEl.textContent = "Nominal (99.4%)";
-                shipGlobalStateEl.className = "t-val text-teal";
-            }
+            const stormActive = !getIncidentComputedState(incidents[1], now).isResolved;
+            shipGlobalStateEl.textContent = stormActive ? "65% (Décroissance)" : "100% Nominal";
+            shipGlobalStateEl.className = stormActive ? "t-val text-amber" : "t-val text-emerald";
 
             const filtered = enrichedIncidents.filter(item => {
                 if (currentFilter === "all") return true;
@@ -463,40 +470,37 @@
             incidentListEl.innerHTML = filtered.map(inc => {
                 const grav = getGravityBadge(inc.gravity);
                 const { startDate, endDate, remainingMs, isResolved } = inc.computed;
-                const durText = inc.durationLabel || `${inc.durationHours}h`;
+                const isBulletin = inc.id === "EVT-05";
 
                 return `
-                <article class="incident-card ${isResolved ? 'is-resolved' : 'is-ongoing'} ${inc.gravity === 'haute' && !isResolved ? 'is-high-alert' : ''}" data-id="${inc.id}">
+                <article class="incident-card ${isResolved ? 'is-resolved' : 'is-ongoing'}" style="${isBulletin ? 'border-left-color: var(--brand-lilac);' : ''}" data-id="${inc.id}">
                     <div class="incident-top">
                         <div class="incident-meta">
                             <span class="inc-code">${inc.id}</span>
-                            <span class="inc-date"><i data-lucide="calendar"></i> ${formatDateTime(startDate)} · Durée estimée : ${durText}</span>
+                            <span class="inc-date"><i data-lucide="calendar"></i> ${formatDateTime(startDate)} · ${inc.durationLabel}</span>
                             <span class="badge-gravity ${grav.cls}">${grav.text}</span>
                         </div>
 
                         <div>
-                            <span class="status-pill ${isResolved ? 'status-done' : 'status-progress'}">
-                                <span class="dot"></span>
+                            <span class="status-pill ${isResolved ? 'status-done' : 'status-progress'}" style="${isBulletin && !isResolved ? 'background: var(--accent-purple-soft); color: var(--brand-lilac);' : ''}">
+                                <span class="dot" style="${isBulletin && !isResolved ? 'background: var(--brand-lilac);' : ''}"></span>
                                 ${isResolved
                                     ? `Validé / Résolu (${formatDateTime(endDate).split(' à ')[1]})`
-                                    : `En cours — Fin prévue dans <strong class="live-eta" data-end="${endDate.getTime()}">${formatRemainingTime(remainingMs)}</strong>`
+                                    : `${isBulletin ? 'Début EVA prévu dans' : 'Fin estimée dans'} <strong class="live-eta" data-end="${endDate.getTime()}">${formatRemainingTime(remainingMs)}</strong>`
                                 }
                             </span>
                         </div>
                     </div>
 
-                    <h2 class="incident-title ${!isResolved ? 'glitch-target' : ''}" data-text="${inc.nature}">${inc.nature}</h2>
+                    <h2 class="incident-title">${inc.nature}</h2>
 
                     <div class="incident-details-grid">
                         <div class="detail-box">
-                            <span class="detail-label">Impact & Fenêtre prévue</span>
-                            <p>${inc.impact}</p>
-                            <p style="margin-top: 8px; color: #F8FAFC; font-size: 0.88rem;">
-                                Clôture prévue : <strong>${formatDateTime(endDate)}</strong>
-                            </p>
+                            <span class="detail-label">${isBulletin ? 'Transmission Odyssey IV' : 'Impact & Fenêtre'}</span>
+                            <p style="${isBulletin ? 'font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary);' : ''}">${inc.impact}</p>
                         </div>
                         <div class="detail-box">
-                            <span class="detail-label">Protocole & Résolution</span>
+                            <span class="detail-label">${isBulletin ? 'Opérations à venir (Site Delta)' : 'Protocole & Résolution'}</span>
                             <p>${inc.resolution}</p>
                         </div>
                     </div>
@@ -504,17 +508,17 @@
                     <div class="status-timeline">
                         <div class="step done">
                             <span class="step-dot"></span>
-                            <span>1. Signalement (${formatDateTime(startDate).split(' à ')[1]})</span>
+                            <span>1. ${isBulletin ? 'Transmission reçue' : 'Signalement'} (${formatDateTime(startDate).split(' à ')[1]})</span>
                         </div>
                         <div class="step-line ${isResolved ? 'done' : ''}"></div>
-                        <div class="step ${isResolved ? 'done' : 'active'}">
+                        <div class="step ${isResolved ? 'done' : 'active'}" style="${isBulletin && !isResolved ? 'color: var(--brand-lilac);' : ''}">
                             <span class="step-dot"></span>
-                            <span>2. Traitement en cours (${durText})</span>
+                            <span>2. ${isBulletin ? 'Préparation EVA Laurent & Wong' : `Décroissance (${inc.durationLabel})`}</span>
                         </div>
                         <div class="step-line ${isResolved ? 'done' : ''}"></div>
                         <div class="step ${isResolved ? 'done' : ''}">
                             <span class="step-dot"></span>
-                            <span>3. Validé / Système nominal (${formatDateTime(endDate).split(' à ')[1]})</span>
+                            <span>3. ${isBulletin ? 'Sortie site Delta (21:30)' : `Signal nominal (${formatDateTime(endDate).split(' à ')[1]})`}</span>
                         </div>
                     </div>
                 </article>

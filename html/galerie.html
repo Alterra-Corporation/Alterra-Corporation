@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie Kepler-452c — Alterra Corporation</title>
+    <link rel="stylesheet" href="../assets/css/font.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=16">
+    <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* =========================================================
+           GALERIE IMMERSIVE & LIGHTBOX (EVT01-C)
+           ========================================================= */
+        .gallery-intro-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .gallery-intro-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            padding: 5px 11px;
+            border-radius: 6px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .photo-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--brand-lilac);
+            box-shadow: 0 12px 32px rgba(73, 44, 120, 0.35);
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: linear-gradient(135deg, #133F4B 0%, #0B131A 60%, #492C78 100%);
+            overflow: hidden;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover .photo-frame img {
+            transform: scale(1.04);
+        }
+
+        /* Secours visuel élégant si l'image n'est pas encore déposée */
+        .photo-placeholder {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            background: radial-gradient(circle at 30% 30%, rgba(203, 133, 255, 0.2), rgba(19, 63, 75, 0.7));
+        }
+
+        .photo-frame.is-missing img {
+            display: none;
+        }
+
+        .photo-frame.is-missing .photo-placeholder {
+            display: flex;
+        }
+
+        .photo-zoom-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: rgba(11, 19, 26, 0.75);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(203, 133, 255, 0.3);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.85;
+            transition: background 0.2s ease;
+        }
+
+        .photo-card:hover .photo-zoom-badge {
+            background: var(--brand-purple);
+            opacity: 1;
+        }
+
+        .photo-zoom-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .photo-caption {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .photo-caption h3 {
+            font-family: var(--font-subtitle);
+            font-size: 1.02rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+
+        .photo-caption p {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            flex: 1;
+        }
+
+        .photo-meta-tags {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-hairline);
+            font-size: 0.82rem;
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+        }
+
+        .meta-row svg {
+            width: 14px;
+            height: 14px;
+            color: var(--brand-lilac);
+            flex-shrink: 0;
+        }
+
+        .meta-row strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* =========================================================
+           LIGHTBOX PLEIN ÉCRAN
+           ========================================================= */
+        .lightbox-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 12, 18, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 1100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox-container {
+            width: 100%;
+            max-width: 1040px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-top: 3px solid var(--brand-lilac);
+            border-radius: 16px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+            position: relative;
+        }
+
+        .lightbox-media {
+            background: #060A0F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 360px;
+        }
+
+        .lightbox-media img {
+            width: 100%;
+            height: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(11, 19, 26, 0.8);
+            border: 1px solid rgba(203, 133, 255, 0.35);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .lightbox-nav-btn:hover {
+            background: var(--brand-purple);
+        }
+
+        .lightbox-prev { left: 14px; }
+        .lightbox-next { right: 14px; }
+
+        .lightbox-details {
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .lightbox-close {
+            align-self: flex-end;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: var(--font-subtitle);
+            font-size: 0.72rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .lightbox-close:hover {
+            background: var(--brand-coral);
+            border-color: var(--brand-coral);
+        }
+
+        .lightbox-details h2 {
+            font-family: var(--font-subtitle);
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .lightbox-details p {
+            font-family: var(--font-body);
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            line-height: 1.7;
+        }
+
+        .lightbox-counter {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--brand-lilac);
+        }
+
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .lightbox-container {
+                grid-template-columns: 1fr;
+                max-height: 92vh;
+                overflow-y: auto;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Calques d'interférences électromagnétiques intenses -->
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — SECONDE TEMPÊTE SOLAIRE CLASSE M4 · PROTOCOLE COM-DEGRAD (DÉBIT 10 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                </span>
+            </div>
+            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
+                Forcer liaison nominale
+            </button>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="../index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Cellule de Communication">Cellule de Communication</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="a-propos.html"><i data-lucide="info"></i> À propos</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="galerie.html" class="active"><i data-lucide="image"></i> Galerie</a></li>
+                <li><a href="postes.html"><i data-lucide="radio"></i> Postes</a></li>
+                <li><a href="hero.html"><i data-lucide="users"></i> Héros</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <!-- Bouton discret pour réactiver le mode auto ou la simulation -->
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
+            Mode auto (tempête solaire)
+        </button>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+        <section class="page-header-box">
+            <div class="eyebrow">
+                <i data-lucide="aperture"></i>
+                <span class="corrupt-text" data-clean="Archives visuelles · Kepler-452c">Archives visuelles · Kepler-452c</span>
+            </div>
+            <h1 class="glitch-target" data-text="Premiers regards sur un nouveau monde">
+                Premiers regards sur un nouveau monde
+            </h1>
+            <p>
+                À 1 400 années-lumière de la Terre, l'équipage de l'<strong>Odyssée IV</strong> a capturé les premières images de <strong>Kepler-452c</strong>. Chaque cliché témoigne du silence minéral, des reliefs de la vallée d'Aurelia et de la lumière ambrée de son étoile. Cliquez sur une photographie pour l'explorer en haute définition.
+            </p>
+            <div class="gallery-intro-meta">
+                <span><i data-lucide="orbit" style="width: 14px; height: 14px; color: var(--brand-lilac);"></i> Secteur : Kepler-452c</span>
+                <span><i data-lucide="camera" style="width: 14px; height: 14px; color: var(--brand-amber);"></i> 3 clichés transmis avant protocole COM-DEGRAD</span>
+            </div>
+        </section>
+
+        <!-- GRILLE RESPONSIVE DES VISUELS -->
+        <section class="gallery-grid" id="gallery-grid" aria-label="Galerie photographique de Kepler-452c"></section>
+    </main>
+
+    <!-- LIGHTBOX PLEIN ÉCRAN -->
+    <div class="lightbox-modal hidden" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+        <div class="lightbox-container">
+            <div class="lightbox-media">
+                <img id="lb-img" src="" alt="">
+                <button type="button" class="lightbox-nav-btn lightbox-prev" id="lb-prev" aria-label="Image précédente">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <button type="button" class="lightbox-nav-btn lightbox-next" id="lb-next" aria-label="Image suivante">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+            </div>
+            <div class="lightbox-details">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+                        <span class="lightbox-counter" id="lb-counter">ARCHIVE 01 / 03</span>
+                        <button type="button" class="lightbox-close" id="lb-close">
+                            <i data-lucide="x" style="width: 14px; height: 14px;"></i> Fermer
+                        </button>
+                    </div>
+                    <h2 id="lb-title">Titre du cliché</h2>
+                    <p id="lb-desc">Description contemplative...</p>
+                </div>
+
+                <div class="photo-meta-tags">
+                    <div class="meta-row">
+                        <i data-lucide="map-pin"></i>
+                        <span>Lieu : <strong id="lb-location">--</strong></span>
+                    </div>
+                    <div class="meta-row">
+                        <i data-lucide="calendar"></i>
+                        <span>Date : <strong id="lb-date">--</strong></span>
+                    </div>
+                    <div class="meta-row">
+                        <i data-lucide="user-check"></i>
+                        <span>Astronaute : <strong id="lb-astronaut">--</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // =========================================================
+        // 1. DONNÉES DES 3 VISUELS DE KEPLER-452C (À REMPLACER PAR VOS IMAGES DANS assets/imgs/)
+        // =========================================================
+        const galleryPhotos = [
+            {
+                src: "../assets/imgs/kepler-1.jpg",
+                title: "Aube sur la Vallée d'Aurelia",
+                description: "Première lueur dorée perçant la brume atmosphérique au-dessus des crêtes basaltiques de la vallée d'Aurelia lors de la descente orbitale.",
+                location: "Vallée d'Aurelia · Secteur Alpha (Kepler-452c)",
+                date: "02/12/2026 à 08:42 UTC",
+                astronaut: "Cmdt. Elena Vance"
+            },
+            {
+                src: "../assets/imgs/kepler-2.jpg",
+                title: "Horizon cristallin des plaines australes",
+                description: "Étendue minérale baignée par la lumière chaude de Kepler-452, révélant des formations sédimentaires façonnées par d'anciens courants.",
+                location: "Plaines d'Helios · Latitude 14° Sud",
+                date: "02/12/2026 à 19:15 UTC",
+                astronaut: "Spéc. Mission Kaelen Thorne"
+            },
+            {
+                src: "../assets/imgs/kepler-3.jpg",
+                title: "Crépuscule violet depuis le module d'observation",
+                description: "Vue contemplative de la haute atmosphère au crépuscule, capturée juste avant l'arrivée de l'onde magnétique solaire.",
+                location: "Orbite basse · Périgée 320 km",
+                date: "03/12/2026 à 14:18 UTC",
+                astronaut: "Ing. Soren Lindqvist"
+            }
+        ];
+
+        const galleryGridEl = document.getElementById("gallery-grid");
+        const lightboxModal = document.getElementById("lightbox-modal");
+        const lbImg = document.getElementById("lb-img");
+        const lbTitle = document.getElementById("lb-title");
+        const lbDesc = document.getElementById("lb-desc");
+        const lbLocation = document.getElementById("lb-location");
+        const lbDate = document.getElementById("lb-date");
+        const lbAstronaut = document.getElementById("lb-astronaut");
+        const lbCounter = document.getElementById("lb-counter");
+
+        let currentIndex = 0;
+
+        function renderGallery() {
+            galleryGridEl.innerHTML = galleryPhotos.map((photo, index) => `
+                <article class="photo-card" data-index="${index}" tabindex="0" role="button" aria-label="Agrandir : ${photo.title}">
+                    <div class="photo-frame">
+                        <img
+                            src="${photo.src}"
+                            alt="${photo.title} — ${photo.location}"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.parentElement.classList.add('is-missing')"
+                        >
+                        <div class="photo-placeholder">
+                            <i data-lucide="image" style="width: 28px; height: 28px; color: var(--brand-lilac);"></i>
+                            <strong>Visuel ${index + 1} prêt à intégrer</strong>
+                            <span style="font-family: var(--font-mono); font-size: 0.72rem;">${photo.src.replace('../', '')}</span>
+                        </div>
+                        <span class="photo-zoom-badge" title="Agrandir">
+                            <i data-lucide="maximize-2"></i>
+                        </span>
+                    </div>
+
+                    <div class="photo-caption">
+                        <h3 class="corrupt-text" data-clean="${photo.title}">${photo.title}</h3>
+                        <p>${photo.description}</p>
+
+                        <div class="photo-meta-tags">
+                            <div class="meta-row">
+                                <i data-lucide="map-pin"></i>
+                                <span>Lieu : <strong>${photo.location}</strong></span>
+                            </div>
+                            <div class="meta-row">
+                                <i data-lucide="calendar"></i>
+                                <span>Date : <strong>${photo.date}</strong></span>
+                            </div>
+                            <div class="meta-row">
+                                <i data-lucide="user-check"></i>
+                                <span>Astronaute : <strong>${photo.astronaut}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+
+            lucide.createIcons();
+
+            document.querySelectorAll(".photo-card").forEach(card => {
+                card.addEventListener("click", () => openLightbox(Number(card.dataset.index)));
+                card.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openLightbox(Number(card.dataset.index));
+                    }
+                });
+            });
+        }
+
+        function updateLightboxContent(index) {
+            currentIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+            const photo = galleryPhotos[currentIndex];
+            lbImg.src = photo.src;
+            lbImg.alt = photo.title;
+            lbTitle.textContent = photo.title;
+            lbDesc.textContent = photo.description;
+            lbLocation.textContent = photo.location;
+            lbDate.textContent = photo.date;
+            lbAstronaut.textContent = photo.astronaut;
+            lbCounter.textContent = `ARCHIVE ${String(currentIndex + 1).padStart(2, "0")} / ${String(galleryPhotos.length).padStart(2, "0")}`;
+        }
+
+        function openLightbox(index) {
+            updateLightboxContent(index);
+            lightboxModal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            lucide.createIcons();
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        document.getElementById("lb-close").addEventListener("click", closeLightbox);
+        document.getElementById("lb-prev").addEventListener("click", () => updateLightboxContent(currentIndex - 1));
+        document.getElementById("lb-next").addEventListener("click", () => updateLightboxContent(currentIndex + 1));
+
+        lightboxModal.addEventListener("click", (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (lightboxModal.classList.contains("hidden")) return;
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowLeft") updateLightboxContent(currentIndex - 1);
+            if (e.key === "ArrowRight") updateLightboxContent(currentIndex + 1);
+        });
+
+        renderGallery();
+
+        // =========================================================
+        // 2. SYNCHRONISATION AUTOMATIQUE TEMPÊTE SOLAIRE (22:01)
+        // =========================================================
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+
+        const disableDegradBtn = document.getElementById("disable-degrad-btn");
+        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") {
+                    sessionStorage.removeItem("alterra_com_override");
+                }
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                if (!manualTest) {
+                    document.querySelectorAll(".corrupt-text").forEach(el => {
+                        el.textContent = el.dataset.clean;
+                    });
+                }
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            enableDegradBtn.textContent = "Revenir au mode auto (tempête active)";
+            if (!shouldBeDegraded) {
+                document.querySelectorAll(".corrupt-text").forEach(el => {
+                    el.textContent = el.dataset.clean;
+                });
+            }
+        }
+
+        disableDegradBtn.addEventListener("click", () => {
+            sessionStorage.setItem("alterra_com_override", "off");
+            syncSolarStormState();
+        });
+
+        enableDegradBtn.addEventListener("click", () => {
+            const now = Date.now();
+            const isStormActiveByTime = now >= STORM_START_MS && now < STORM_END_MS;
+            if (isStormActiveByTime) {
+                sessionStorage.removeItem("alterra_com_override");
+            } else {
+                sessionStorage.setItem("alterra_com_override", "on");
+            }
+            syncSolarStormState();
+        });
+
+        const glitchChars = "#%01?/@*§$!&▓▒░";
+        setInterval(() => {
+            if (!document.body.classList.contains("com-degrad")) return;
+            const targets = Array.from(document.querySelectorAll(".corrupt-text"));
+            if (!targets.length) return;
+
+            const burstCount = Math.min(3, targets.length);
+            for (let b = 0; b < burstCount; b++) {
+                const el = targets[Math.floor(Math.random() * targets.length)];
+                const clean = el.dataset.clean;
+                let arr = clean.split("");
+                const numChanges = Math.max(2, Math.floor(clean.length * 0.25));
+
+                for (let i = 0; i < numChanges; i++) {
+                    const pos = Math.floor(Math.random() * arr.length);
+                    if (arr[pos] !== " ") {
+                        arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
+                    }
+                }
+                el.textContent = arr.join("");
+
+                setTimeout(() => {
+                    if (el) el.textContent = el.dataset.clean;
+                }, 260);
+            }
+        }, 650);
+
+        // =========================================================
+        // 3. COMPTE À REBOURS FIN DE MISSION (4 DÉCEMBRE 2026 À 17H00)
+        // =========================================================
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function updateCountdown() {
+            const now = Date.now();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        function masterTick() {
+            syncSolarStormState();
+            updateCountdown();
+        }
+
+        masterTick();
+        setInterval(masterTick, 1000);
+    </script>
+</body>
+</html>
