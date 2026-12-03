@@ -3,36 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alterra Corporation</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <title>Alterra Corporation — Agence d'Expédition Spatiale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Righteous&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/font.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="icon" href="assets/favicon.ico">
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-    <body>
-        <section class="top-page">
-            <header class="header">
-                <div class="header-brand">
-                    <img src="assets/" alt="logoAlterra">
-                </div>                
-                <nav class="nav-accueil">
-                    <ul>
-                        <li><a href="index.html">Accueil</a></li>
-                        <li><a href="html/a-propos.html">À propos</a></li>
-                        <li><a href="html/postes.html">Poste</a></li>
-                        <li><a href="html/galerie.html">Galerie</a></li>
-                        <li><a href="html/contact.html">Contact</a></li>
-                        <li><a href="html/hero.html">Héros</a></li>
-                    </ul>
-                </nav>
-            </header>
-            <main>
-                t
-            </main>
-                <h1 class="big-title">Alterra Corporation</h1>
+<body>
+    <!-- Arrière-plan spatial (Étoiles + Nébuleuses Bleu/Violet) -->
+    <canvas id="space-canvas"></canvas>
+    <div class="cosmic-nebula"></div>
+
+    <!-- EN-TÊTE : Logo à gauche | Navigation au centre | Compte à rebours à droite -->
+    <header class="header">
+        <a href="index.html" class="header-brand">
+            <div class="logo-orb">
+                <img src="assets/img/logo.png" alt="Logo Alterra" onerror="this.style.display='none'">
+                <i data-lucide="orbit" class="logo-fallback"></i>
+            </div>
+            <div class="brand-info">
+                <span class="big-title">ALTERRA</span>
+                <span class="brand-tag">AGENCE SPATIALE</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="index.html" class="active"><i data-lucide="radar"></i> Accueil</a></li>
+                <li><a href="html/a-propos.html"><i data-lucide="compass"></i> À propos</a></li>
+                <li><a href="html/galerie.html"><i data-lucide="aperture"></i> Galerie</a></li>
+                <li><a href="html/contact.html"><i data-lucide="radio"></i> Contact</a></li>
+                <li><a href="html/hero.html"><i data-lucide="shield"></i> Héros</a></li>
+            </ul>
+        </nav>
+
+        <!-- Compteur jusqu'au 4 décembre 2026 à 17h00 -->
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">FIN DE MISSION</span>
+                <span class="countdown-timer" id="mission-countdown">--:--:--</span>
+            </div>
+            <span class="pulse-beacon"></span>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+        <!-- Section Hero de l'agence -->
+        <section class="hero-banner">
+            <div class="hero-badge-top">
+                <i data-lucide="sparkles"></i> PROGRAMME D'EXPLORATION INTERSTELLAIRE
+            </div>
+            <h1>Repousser les frontières de l'univers connu</h1>
+            <p>
+                Bienvenue sur le portail officiel d'<strong>Alterra Corporation</strong>, l'agence spatiale en charge de l'expédition <strong>Odyssée IV</strong>. Découvrez nos vaisseaux, nos pionniers et nos archives cosmiques.
+            </p>
+            <div class="hero-actions">
+                <a href="html/a-propos.html" class="btn-primary">
+                    <i data-lucide="rocket"></i> Découvrir la mission
+                </a>
+                <a href="html/galerie.html" class="btn-secondary">
+                    <i data-lucide="telescope"></i> Explorer la galerie
+                </a>
+            </div>
         </section>
 
-        <div id="footer-placeholder"></div>
-        <script src="js/include.js"></script>
-        <script src="js/index.js"></script>
-    </body>
+        <!-- Télémétrie rapide de l'expédition -->
+        <section class="telemetry-bar">
+            <div class="telemetry-item">
+                <span class="t-label">EXPÉDITION EN COURS</span>
+                <span class="t-val text-blue">ODYSSÉE IV</span>
+            </div>
+            <div class="telemetry-item">
+                <span class="t-label">SECTEUR CIBLE</span>
+                <span class="t-val text-purple">SYSTÈME KEPLER</span>
+            </div>
+            <div class="telemetry-item">
+                <span class="t-label">STATUT DE LA FLOTTE</span>
+                <span class="t-val text-blue">OPÉRATIONNELLE</span>
+            </div>
+            <div class="telemetry-item">
+                <span class="t-label">MEMBRES D'ÉQUIPE</span>
+                <span class="t-val text-purple">07 SPÉCIALISTES</span>
+            </div>
+        </section>
+
+        <!-- Accès rapides aux sections du site -->
+        <section class="modules-grid">
+            <a href="html/a-propos.html" class="module-card">
+                <div class="module-icon blue"><i data-lucide="globe"></i></div>
+                <h3>L'Agence & La Mission</h3>
+                <p>Histoire d'Alterra Corporation, objectifs scientifiques et feuille de route d'Odyssée IV.</p>
+                <span class="module-link">Explorer <i data-lucide="arrow-right"></i></span>
+            </a>
+
+            <a href="html/galerie.html" class="module-card">
+                <div class="module-icon purple"><i data-lucide="telescope"></i></div>
+                <h3>Galerie Spatiale</h3>
+                <p>Clichés haute résolution, relevés planétaires et archives visuelles de l'expédition.</p>
+                <span class="module-link">Ouvrir les archives <i data-lucide="arrow-right"></i></span>
+            </a>
+
+            <a href="html/hero.html" class="module-card">
+                <div class="module-icon blue"><i data-lucide="award"></i></div>
+                <h3>Nos Héros</h3>
+                <p>Les commandants et explorateurs qui ont marqué l'histoire d'Alterra.</p>
+                <span class="module-link">Découvrir l'équipage <i data-lucide="arrow-right"></i></span>
+            </a>
+
+            <a href="html/contact.html" class="module-card">
+                <div class="module-icon purple"><i data-lucide="radio"></i></div>
+                <h3>Centre de Communication</h3>
+                <p>Établissez une liaison directe avec le centre de contrôle d'Alterra Corporation.</p>
+                <span class="module-link">Nous contacter <i data-lucide="arrow-right"></i></span>
+            </a>
+        </section>
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- COMPTE À REBOURS JUSQU'AU 4 DÉCEMBRE 2026 À 17H00 ---
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                countdownEl.textContent = "00:00:00";
+                countdownBox.classList.add("finished");
+                return;
+            }
+
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const hh = String(totalHours).padStart(2, "0");
+            const mm = String(minutes).padStart(2, "0");
+            const ss = String(seconds).padStart(2, "0");
+
+            countdownEl.textContent = `${hh}h ${mm}m ${ss}s`;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // --- ANIMATION DE CHAMP D'ÉTOILES BLEU ET VIOLET ---
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const starColors = ['#ffffff', '#38bdf8', '#8b5cf6', '#a855f7', '#7dd3fc'];
+        for (let i = 0; i < 110; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 2 + 0.4,
+                speedY: Math.random() * 0.25 + 0.05,
+                alpha: Math.random() * 0.8 + 0.2,
+                color: starColors[Math.floor(Math.random() * starColors.length)]
+            });
+        }
+
+        function drawSpace() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const star of stars) {
+                star.y -= star.speedY;
+                if (star.y < 0) {
+                    star.y = canvas.height;
+                    star.x = Math.random() * canvas.width;
+                }
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fillStyle = star.color;
+                ctx.globalAlpha = star.alpha;
+                ctx.fill();
+            }
+            requestAnimationFrame(drawSpace);
+        }
+        drawSpace();
+    </script>
+    <script src="js/include.js"></script>
+    <script src="js/index.js"></script>
+</body>
 </html>
