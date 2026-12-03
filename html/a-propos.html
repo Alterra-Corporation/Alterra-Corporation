@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos — Alterra Corporation · Mission Odyssée IV</title>
+    <link rel="stylesheet" href="../assets/css/font.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* =========================================================
+           MISE EN PAGE SPÉCIFIQUE : À PROPOS
+           ========================================================= */
+        .about-grid-2 {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .about-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .about-card h2 {
+            font-family: var(--font-subtitle);
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-card h2 svg {
+            width: 20px;
+            height: 20px;
+            color: var(--brand-lilac);
+            flex-shrink: 0;
+        }
+
+        .about-card p {
+            font-family: var(--font-body);
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            line-height: 1.72;
+        }
+
+        .specs-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .specs-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .specs-list span {
+            color: var(--text-muted);
+        }
+
+        .specs-list strong {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--text-primary);
+            text-align: right;
+        }
+
+        /* Grille des 3 piliers de la mission */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .pillar-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pillar-card h3 {
+            font-family: var(--font-subtitle);
+            font-size: 0.98rem;
+            font-weight: 400;
+            color: var(--text-primary);
+        }
+
+        .pillar-card p {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* Grille de l'équipe au sol (7 membres) */
+        .ground-team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .ground-member-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-top: 2px solid var(--brand-lilac);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .ground-member-card:hover {
+            border-color: var(--brand-lilac);
+            transform: translateY(-3px);
+        }
+
+        .member-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .member-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: var(--accent-purple-soft);
+            border: 1px solid rgba(203, 133, 255, 0.3);
+            color: var(--brand-lilac);
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .member-name {
+            font-family: var(--font-subtitle);
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .member-role {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--brand-amber);
+        }
+
+        .member-desc {
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        @media (max-width: 1050px) {
+            .about-grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+            .ground-team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-card {
+                padding: 22px 18px;
+            }
+            .ground-team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Calques d'interférences électromagnétiques -->
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire (phase de décroissance EVT-05) -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                </span>
+            </div>
+            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
+                Forcer liaison nominale
+            </button>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="../index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Cellule de Communication">Cellule de Communication</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="a-propos.html" class="active"><i data-lucide="info"></i> À propos</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="galerie.html"><i data-lucide="image"></i> Galerie</a></li>
+                <li><a href="postes.html"><i data-lucide="radio"></i> Postes</a></li>
+                <li><a href="hero.html"><i data-lucide="users"></i> Héros</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <!-- Bouton discret pour réactiver le mode auto ou la simulation -->
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
+            Mode auto (décroissance tempête)
+        </button>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+        <!-- EN-TÊTE DE PAGE -->
+        <section class="page-header-box">
+            <div class="eyebrow">
+                <i data-lucide="globe"></i> <span class="corrupt-text" data-clean="Institution & Centre de Contrôle · Terre">Institution & Centre de Contrôle · Terre</span>
+            </div>
+            <h1 class="glitch-target" data-text="À propos d'Alterra Corporation">À propos d'Alterra Corporation</h1>
+            <p>
+                Fondée pour repousser les frontières de l'exploration spatiale habitée, <strong>Alterra Corporation</strong> pilote l'expédition scientifique <strong>Odyssée IV</strong> vers l'exoplanète Kepler-452c et coordonne en continu les échanges entre l'équipage en orbite et le Centre de Contrôle sur Terre.
+            </p>
+        </section>
+
+        <!-- PRÉSENTATION DE L'AGENCE & FICHE TECHNIQUE ODYSSÉE IV -->
+        <section class="about-grid-2">
+            <article class="about-card">
+                <h2><i data-lucide="radio"></i> Le rôle de la Cellule de Communication (CCA)</h2>
+                <p>
+                    À <strong>1 400 années-lumière</strong> de la Terre dans la constellation du Cygne, chaque paquet de données transmis par l'Odyssée IV traverse un environnement spatial exigeant. La <strong>Cellule de Communication d'Alterra (CCA)</strong> a pour mission de capter, décoder et rendre publiques en toute transparence les données télémétriques, les clichés haute résolution et les bulletins de bord de l'équipage.
+                </p>
+                <p>
+                    Même lors d'épisodes de météo spatiale sévère — comme la récente tempête solaire de classe M4 (<code>EVT-04</code>), actuellement en phase de décroissance — nos équipes au sol maintiennent un canal prioritaire avec le vaisseau pour accompagner les opérations critiques, dont la sortie extravéhiculaire sur le <strong>site Delta</strong>.
+                </p>
+            </article>
+
+            <aside class="about-card">
+                <h2><i data-lucide="cpu"></i> Paramètres de l'expédition</h2>
+                <ul class="specs-list">
+                    <li><span>Vaisseau amiral</span><strong>Odyssée IV</strong></li>
+                    <li><span>Cible planétaire</span><strong>Kepler-452c</strong></li>
+                    <li><span>Distance Terre</span><strong>1 400 al</strong></li>
+                    <li><span>Durée du transit</span><strong>18 mois</strong></li>
+                    <li><span>Secteurs d'étude</span><strong>Aurelia · Zone Alpha · Site Delta</strong></li>
+                    <li><span>Équipage embarqué</span><strong>6 astronautes</strong></li>
+                </ul>
+            </aside>
+        </section>
+
+        <!-- LES 3 PILIERS DE LA MISSION -->
+        <section>
+            <div class="section-header">
+                <div>
+                    <h2 class="glitch-target" data-text="Objectifs scientifiques de la mission">Objectifs scientifiques de la mission</h2>
+                    <p>Les trois axes prioritaires confiés à l'équipage d'Odyssée IV et aux analystes au sol.</p>
+                </div>
+            </div>
+
+            <div class="pillars-grid">
+                <article class="pillar-card">
+                    <div class="module-icon lilac"><i data-lucide="compass"></i></div>
+                    <h3 class="corrupt-text" data-clean="1. Cartographie planétaire">1. Cartographie planétaire</h3>
+                    <p>
+                        Relever la topographie complète de la vallée d'Aurelia et de la zone Alpha grâce aux capteurs optiques et thermiques embarqués afin d'identifier des zones d'atterrissage sûres.
+                    </p>
+                </article>
+
+                <article class="pillar-card">
+                    <div class="module-icon teal"><i data-lucide="footprints"></i></div>
+                    <h3 class="corrupt-text" data-clean="2. Reconnaissance site Delta">2. Reconnaissance site Delta</h3>
+                    <p>
+                        Déployer une première sortie extravéhiculaire (EVA) menée par A. Laurent et T. Wong pour analyser la composition minérale et atmosphérique au sol.
+                    </p>
+                </article>
+
+                <article class="pillar-card">
+                    <div class="module-icon amber"><i data-lucide="shield-check"></i></div>
+                    <h3 class="corrupt-text" data-clean="3. Transparence & Télémétrie">3. Transparence & Télémétrie</h3>
+                    <p>
+                        Consigner chaque événement technique (<code>EVT-02</code> à <code>EVT-05</code>) dans le journal de bord public et garantir l'intégrité du lien entre l'équipage et la Terre.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- L'ÉQUIPE SUR TERRE (CENTRE DE CONTRÔLE ALTERRA) -->
+        <section>
+            <div class="section-header">
+                <div>
+                    <h2 class="glitch-target" data-text="L'équipe au sol · Centre de Contrôle">L'équipe au sol · Centre de Contrôle</h2>
+                    <p>Les 7 membres de la Cellule de Communication d'Alterra Corporation mobilisés sur Terre.</p>
+                </div>
+                <a href="hero.html" class="btn-secondary">
+                    <i data-lucide="users"></i> Voir l'équipage spatial (6)
+                </a>
+            </div>
+
+            <div class="ground-team-grid">
+                <article class="ground-member-card">
+                    <div class="member-top">
+                        <div class="member-avatar">TH</div>
+                        <div>
+                            <h3 class="member-name">Thomas</h3>
+                            <span class="member-role">Architecture & Systèmes CCA</span>
+                        </div>
+                    </div>
+                    <p class="member-desc">
+                        Supervise l'infrastructure du portail de mission, l'intégration des flux télémétriques et le protocole de continuité en mode dégradé.
+                    </p>
+                </article>
+
+                <article class="ground-member-card">
+                    <div class="member-top">
+                        <div class="member-avatar">LY</div>
+                        <div>
+                            <h3 class="member-name">Lysandre</h3>
+                            <span class="member-role">Direction Éditoriale & Rapports</span>
+                        </div>
+                    </div>
+                    <p class="member-desc">
+                        Coordonne la rédaction des bulletins officiels du Centre de Contrôle et la retranscription des transmissions de bord.
+                    </p>
+                </article>
+
+                <article class="ground-member-card">
+                    <div class="member-top">
+                        <div class="member-avatar">RO</div>
+                        <div>
+                            <h3 class="member-name">Romain</h3>
+                            <span class="member-role">Télémétrie & Météo Spatiale</span>
+                        </div>
+                    </div>
+                    <p class="member-desc">
+                        Suit l'évolution de l'activité solaire autour de Kepler-452c et calcule les fenêtres de stabilisation du signal.
+                    </p>
+                </article>
+
+                <article class="ground-member-card">
+                    <div class="member-top">
+                        <div class="member-avatar">OÏ</div>
+                        <div>
+                            <h3 class="member-name">Oïhan</h3>
+                            <span class="member-role">Imagerie & Archives Visuelles</span>
+                        </div>
+                    </div>
+                    <p class="member-desc">
+                        Traite et calibre les relevés photographiques haute définition transmis depuis l'orbite et la vallée d'Aurelia.
+                    </p>
+                </article>
+
+                <article class="ground-member-card">
+                    <div class="member-top">
+                        <div class="member-avatar">NI</div>
+                        <div>
+                            <h3 class="member-name">Nicolas</h3>
+                            <span class="member-role">Accréditations & Sécurité</span>
+                        </div>
+                    </div>
+                    <p class="member-desc">
+                        Gère les protocoles d'accès au journal technique et la validation des badges officiels des six astronautes d'Odyssée IV.
+                    </p>
+                </article>
+
+                <article class="ground-member-card">
+                    <div class="member-top">
+                        <div class="member-avatar">MA</div>
+                        <div>
+                            <h3 class="member-name">Mathieu</h3>
+                            <span class="member-role">Liaison Sol-Orbite & EVA</span>
+                        </div>
+                    </div>
+                    <p class="member-desc">
+                        Assure le suivi opérationnel des sorties extravéhiculaires et la coordination avec le commandant de communication N. Davis.
+                    </p>
+                </article>
+
+                <article class="ground-member-card">
+                    <div class="member-top">
+                        <div class="member-avatar">GA</div>
+                        <div>
+                            <h3 class="member-name">Gauthier</h3>
+                            <span class="member-role">Identité Visuelle & Interface</span>
+                        </div>
+                    </div>
+                    <p class="member-desc">
+                        Garantit la cohérence graphique de la charte Alterra Corporation et la lisibilité des terminaux de suivi de mission.
+                    </p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- 1. FENÊTRE TEMPORELLE DE LA TEMPÊTE SOLAIRE EVT-04 (DÉCROISSANCE EVT-05) ---
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+
+        const disableDegradBtn = document.getElementById("disable-degrad-btn");
+        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") {
+                    sessionStorage.removeItem("alterra_com_override");
+                }
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                if (!manualTest) {
+                    document.querySelectorAll(".corrupt-text").forEach(el => {
+                        el.textContent = el.dataset.clean;
+                    });
+                }
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            enableDegradBtn.textContent = "Revenir au mode auto (décroissance)";
+            if (!shouldBeDegraded) {
+                document.querySelectorAll(".corrupt-text").forEach(el => {
+                    el.textContent = el.dataset.clean;
+                });
+            }
+        }
+
+        disableDegradBtn.addEventListener("click", () => {
+            sessionStorage.setItem("alterra_com_override", "off");
+            syncSolarStormState();
+        });
+
+        enableDegradBtn.addEventListener("click", () => {
+            const now = Date.now();
+            const isStormActiveByTime = now >= STORM_START_MS && now < STORM_END_MS;
+            if (isStormActiveByTime) {
+                sessionStorage.removeItem("alterra_com_override");
+            } else {
+                sessionStorage.setItem("alterra_com_override", "on");
+            }
+            syncSolarStormState();
+        });
+
+        // Corruption de texte atténuée (phase de décroissance)
+        const glitchChars = "#%01?/@*§$!&▓▒░";
+        setInterval(() => {
+            if (!document.body.classList.contains("com-degrad")) return;
+            const targets = Array.from(document.querySelectorAll(".corrupt-text"));
+            if (!targets.length) return;
+
+            const el = targets[Math.floor(Math.random() * targets.length)];
+            const clean = el.dataset.clean;
+            let arr = clean.split("");
+            const numChanges = Math.max(1, Math.floor(clean.length * 0.12));
+
+            for (let i = 0; i < numChanges; i++) {
+                const pos = Math.floor(Math.random() * arr.length);
+                if (arr[pos] !== " ") {
+                    arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
+                }
+            }
+            el.textContent = arr.join("");
+
+            setTimeout(() => {
+                if (el) el.textContent = el.dataset.clean;
+            }, 200);
+        }, 1500);
+
+        // --- 2. COMPTE À REBOURS FIN DE MISSION (4 DÉCEMBRE 2026 À 17H00) ---
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function updateCountdown() {
+            const now = Date.now();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        function masterTick() {
+            syncSolarStormState();
+            updateCountdown();
+        }
+
+        masterTick();
+        setInterval(masterTick, 1000);
+    </script>
+</body>
+</html>

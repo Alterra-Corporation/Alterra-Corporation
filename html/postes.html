@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postes & Documents — Alterra Corporation · Mission Odyssée IV</title>
+    <link rel="stylesheet" href="../assets/css/font.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- PDF.js pour un rendu propre des couvertures PDF sans barre de scroll -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        /* =========================================================
+           MISE EN PAGE SPÉCIFIQUE : POSTES & VISUELS PDF
+           ========================================================= */
+        .posts-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .posts-count {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .post-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-top: 3px solid var(--brand-lilac);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-card);
+            transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .post-card:hover {
+            background: var(--bg-surface-elevated);
+            border-color: var(--brand-lilac);
+            transform: translateY(-3px);
+        }
+
+        .post-card.type-communique { border-top-color: #5EEAD4; }
+        .post-card.type-alert { border-top-color: var(--brand-coral); }
+        .post-card.type-identite { border-top-color: var(--brand-lilac); }
+        .post-card.type-interne { border-top-color: var(--brand-amber); }
+
+        /* Zone d'aperçu visuel (Image ou Canvas PDF sans scrollbar) */
+        .post-preview-box {
+            position: relative;
+            width: 100%;
+            height: 225px;
+            background: #081218;
+            border-bottom: 1px solid var(--border-hairline);
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .post-preview-box img,
+        .post-preview-box canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .post-card:hover .post-preview-box img,
+        .post-card:hover .post-preview-box canvas {
+            transform: scale(1.03);
+        }
+
+        .pdf-loading-hint {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .preview-overlay-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(11, 19, 26, 0.9);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            padding: 4px 9px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 2;
+        }
+
+        .preview-overlay-badge svg {
+            width: 12px;
+            height: 12px;
+            color: var(--brand-lilac);
+        }
+
+        .post-body {
+            padding: 20px 22px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .post-meta-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .post-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 5px;
+        }
+
+        .post-tag svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .tag-communique { background: var(--accent-teal-soft); color: #5EEAD4; }
+        .tag-alert { background: var(--accent-coral-soft); color: var(--brand-coral); }
+        .tag-identite { background: var(--accent-purple-soft); color: var(--brand-lilac); }
+        .tag-interne { background: var(--accent-amber-soft); color: var(--brand-amber); }
+
+        .post-format {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .post-body h3 {
+            font-family: var(--font-subtitle);
+            font-size: 0.98rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+
+        .post-excerpt {
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .post-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .post-actions .btn-primary,
+        .post-actions .btn-secondary {
+            flex: 1;
+            justify-content: center;
+            padding: 8px 10px;
+            font-size: 0.72rem;
+        }
+
+        /* =========================================================
+           VISIONNEUSE PLEIN ÉCRAN (PDF & VISUELS HD)
+           ========================================================= */
+        .viewer-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 11, 16, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 1500;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .viewer-modal.open {
+            display: flex;
+        }
+
+        .viewer-content {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-top: 3px solid var(--brand-lilac);
+            border-radius: 16px;
+            max-width: 1020px;
+            width: 100%;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+        }
+
+        .viewer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 22px;
+            border-bottom: 1px solid var(--border-hairline);
+            background: var(--bg-canvas);
+        }
+
+        .viewer-title {
+            font-family: var(--font-subtitle);
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .viewer-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .viewer-close {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-primary);
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .viewer-close:hover {
+            background: var(--brand-coral);
+            border-color: var(--brand-coral);
+        }
+
+        .viewer-stage {
+            flex: 1;
+            width: 100%;
+            background: #070e14;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            padding: 16px;
+        }
+
+        .viewer-stage iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .viewer-stage img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .viewer-pdf-pages {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .viewer-pdf-pages canvas {
+            max-width: 100%;
+            height: auto !important;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        @media (max-width: 1050px) {
+            .posts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+            .viewer-modal {
+                padding: 10px;
+            }
+            .viewer-content {
+                height: 88vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Calques d'interférences électromagnétiques -->
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire (phase de décroissance EVT-05) -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                </span>
+            </div>
+            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
+                Forcer liaison nominale
+            </button>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="../index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Cellule de Communication">Cellule de Communication</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="a-propos.html"><i data-lucide="info"></i> À propos</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="galerie.html"><i data-lucide="image"></i> Galerie</a></li>
+                <li><a href="postes.html" class="active"><i data-lucide="radio"></i> Postes</a></li>
+                <li><a href="hero.html"><i data-lucide="users"></i> Héros</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <!-- Bouton discret pour réactiver le mode auto ou la simulation -->
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
+            Mode auto (décroissance tempête)
+        </button>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+        <!-- EN-TÊTE DE PAGE -->
+        <section class="page-header-box">
+            <div class="eyebrow">
+                <i data-lucide="folder-open"></i> <span class="corrupt-text" data-clean="Publications & Archives Visuelles · Cellule Alterra">Publications & Archives Visuelles · Cellule Alterra</span>
+            </div>
+            <h1 class="glitch-target" data-text="Postes & Documents Officiels">Postes & Documents Officiels</h1>
+            <p>
+                Consultez en plein écran ou téléchargez l'ensemble des communiqués graphiques, infographies, chartes et notes officielles diffusés par la <strong>Cellule de Communication d'Alterra</strong>.
+            </p>
+        </section>
+
+        <!-- BARRE DE FILTRES -->
+        <div class="posts-toolbar">
+            <div class="filter-group" role="tablist" aria-label="Filtrer les publications">
+                <button type="button" class="filter-btn active" data-filter="all">Tous (9)</button>
+                <button type="button" class="filter-btn" data-filter="communique">Communiqués & Réseaux</button>
+                <button type="button" class="filter-btn" data-filter="identite">Identité & Infographie</button>
+                <button type="button" class="filter-btn" data-filter="interne">Interne & Accès</button>
+            </div>
+            <span class="posts-count" id="posts-counter">Affichage : 9 publications</span>
+        </div>
+
+        <!-- GRILLE DES 9 DOCUMENTS DE assets/docs/ -->
+        <section class="posts-grid" id="posts-grid">
+
+            <!-- 1. Communique_EVT-04-communications_ralenties.png -->
+            <article class="post-card type-alert" data-category="communique">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="Communiqué EVT-04 — Communications ralenties"
+                     data-file="Communique_EVT-04-communications_ralenties.png"
+                     data-type="image">
+                    <img data-doc-src="Communique_EVT-04-communications_ralenties.png" alt="Communiqué EVT-04 Communications ralenties">
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Agrandir</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-alert"><i data-lucide="alert-triangle"></i> Alerte · EVT-04</span>
+                        <span class="post-format">PNG</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Communiqué EVT-04 : Communications ralenties">
+                        Communiqué EVT-04 : Communications ralenties
+                    </h3>
+                    <p class="post-excerpt">
+                        Alerte publique niveau information suite à la tempête solaire de classe M4 : débit à 10 %, protocole COM-DEGRAD et sécurité de l'équipage.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="Communiqué EVT-04 — Communications ralenties"
+                            data-file="Communique_EVT-04-communications_ralenties.png"
+                            data-type="image">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="Communique_EVT-04-communications_ralenties.png" download class="btn-secondary">
+                            <i data-lucide="download"></i> Télécharger
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. communiqué-premières images_HD_de_Kepler-452c.pdf -->
+            <article class="post-card type-communique" data-category="communique">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="Communiqué — Premières images HD de Kepler-452c"
+                     data-file="communiqué-premières images_HD_de_Kepler-452c.pdf"
+                     data-type="pdf">
+                    <span class="pdf-loading-hint">Chargement aperçu...</span>
+                    <canvas data-doc-pdf="communiqué-premières images_HD_de_Kepler-452c.pdf"></canvas>
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Ouvrir PDF</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-communique"><i data-lucide="image"></i> Communiqué Public</span>
+                        <span class="post-format">PDF</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Communiqué : Premières images HD de Kepler-452c">
+                        Communiqué : Premières images HD de Kepler-452c
+                    </h3>
+                    <p class="post-excerpt">
+                        Publication officielle du premier survol basse altitude de la zone Alpha et de la vallée d'Aurelia sur Kepler-452c.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="Communiqué — Premières images HD de Kepler-452c"
+                            data-file="communiqué-premières images_HD_de_Kepler-452c.pdf"
+                            data-type="pdf">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="communiqué-premières images_HD_de_Kepler-452c.pdf" download class="btn-secondary">
+                            <i data-lucide="download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. message_officiel–Dr_Silva.pdf -->
+            <article class="post-card type-communique" data-category="communique">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="Message officiel — Dr Silva : Une aventure humaine"
+                     data-file="message_officiel–Dr_Silva.pdf"
+                     data-type="pdf">
+                    <span class="pdf-loading-hint">Chargement aperçu...</span>
+                    <canvas data-doc-pdf="message_officiel–Dr_Silva.pdf"></canvas>
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Ouvrir PDF</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-communique"><i data-lucide="heart"></i> Message Officiel</span>
+                        <span class="post-format">PDF</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Message officiel : Dr Silva">
+                        Message officiel : Dr Silva
+                    </h3>
+                    <p class="post-excerpt">
+                        Réaction institutionnelle du Centre de Contrôle Aurora suite au partage du message personnel du Dr Silva à sa famille.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="Message officiel — Dr Silva : Une aventure humaine"
+                            data-file="message_officiel–Dr_Silva.pdf"
+                            data-type="pdf">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="message_officiel–Dr_Silva.pdf" download class="btn-secondary">
+                            <i data-lucide="download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. brief_interne_EVT-02-silence radio.png -->
+            <article class="post-card type-interne" data-category="interne">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="Brief interne EVT-02 — Silence radio"
+                     data-file="brief_interne_EVT-02-silence radio.png"
+                     data-type="image">
+                    <img data-doc-src="brief_interne_EVT-02-silence radio.png" alt="Brief interne EVT-02 Silence radio">
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Agrandir</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-interne"><i data-lucide="lock"></i> Brief Interne · EVT-02</span>
+                        <span class="post-format">PNG</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Brief interne EVT-02 : Silence radio">
+                        Brief interne EVT-02 : Silence radio
+                    </h3>
+                    <p class="post-excerpt">
+                        Note de briefing interne concernant la défaillance du capteur thermique du module 3 et l'intervention de N. Davis.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="Brief interne EVT-02 — Silence radio"
+                            data-file="brief_interne_EVT-02-silence radio.png"
+                            data-type="image">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="brief_interne_EVT-02-silence radio.png" download class="btn-secondary">
+                            <i data-lucide="download"></i> Télécharger
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. carte.pdf -->
+            <article class="post-card type-interne" data-category="interne">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="Cartes d'accès officielles — Équipage Odyssée IV"
+                     data-file="carte.pdf"
+                     data-type="pdf">
+                    <span class="pdf-loading-hint">Chargement aperçu...</span>
+                    <canvas data-doc-pdf="carte.pdf"></canvas>
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Ouvrir PDF</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-interne"><i data-lucide="id-card"></i> Accréditations</span>
+                        <span class="post-format">PDF</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Cartes d'accès officielles de l'équipage">
+                        Cartes d'accès officielles de l'équipage
+                    </h3>
+                    <p class="post-excerpt">
+                        Les 6 badges d'accréditation officiels de l'équipage d'Odyssée IV (commandement, science, pilotage et opérations EVA).
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="Cartes d'accès officielles — Équipage Odyssée IV"
+                            data-file="carte.pdf"
+                            data-type="pdf">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="carte.pdf" download class="btn-secondary">
+                            <i data-lucide="download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. Identité_graphique-SOC-01.png -->
+            <article class="post-card type-identite" data-category="identite">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="Identité graphique — SOC-01"
+                     data-file="Identité_graphique-SOC-01.png"
+                     data-type="image">
+                    <img data-doc-src="Identité_graphique-SOC-01.png" alt="Charte graphique Alterra Corporation">
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Agrandir</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-identite"><i data-lucide="palette"></i> Identité · SOC-01</span>
+                        <span class="post-format">PNG</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Identité graphique : SOC-01">
+                        Identité graphique : SOC-01
+                    </h3>
+                    <p class="post-excerpt">
+                        Planche de référence officielle : logotype Alterra, gamme colorimétrique (#CB85FF, #492C78, #133F4B, #FA724C) et typographies.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="Identité graphique — SOC-01"
+                            data-file="Identité_graphique-SOC-01.png"
+                            data-type="image">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="Identité_graphique-SOC-01.png" download class="btn-secondary">
+                            <i data-lucide="download"></i> Télécharger
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 7. Infographie_odyssée.png -->
+            <article class="post-card type-identite" data-category="identite">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="Infographie officielle — Vaisseau Odyssey IV"
+                     data-file="Infographie_odyssée.png"
+                     data-type="image">
+                    <img data-doc-src="Infographie_odyssée.png" alt="Infographie Odyssey IV">
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Agrandir</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-identite"><i data-lucide="cpu"></i> Infographie</span>
+                        <span class="post-format">PNG</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Infographie : Vaisseau Odyssey IV">
+                        Infographie : Vaisseau Odyssey IV
+                    </h3>
+                    <p class="post-excerpt">
+                        Coupe architecturale du vaisseau : Module 1 (commandement & navigation longue portée) et Module 2 (habitation & laboratoires).
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="Infographie officielle — Vaisseau Odyssey IV"
+                            data-file="Infographie_odyssée.png"
+                            data-type="image">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="Infographie_odyssée.png" download class="btn-secondary">
+                            <i data-lucide="download"></i> Télécharger
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 8. visuel_citation-Dr_Silva_(version_falaise).pdf -->
+            <article class="post-card type-communique" data-category="communique">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="Visuel citation — Dr Silva (version falaise)"
+                     data-file="visuel_citation-Dr_Silva_(version_falaise).pdf"
+                     data-type="pdf">
+                    <span class="pdf-loading-hint">Chargement aperçu...</span>
+                    <canvas data-doc-pdf="visuel_citation-Dr_Silva_(version_falaise).pdf"></canvas>
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Ouvrir PDF</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-communique"><i data-lucide="quote"></i> Visuel Réseaux</span>
+                        <span class="post-format">PDF</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Visuel citation : Dr Silva (version falaise)">
+                        Visuel citation : Dr Silva (version falaise)
+                    </h3>
+                    <p class="post-excerpt">
+                        « Quand je regarde par le hublot et que je vois cette planète qu'aucun humain... » — Visuel éditorial de la mission.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="Visuel citation — Dr Silva (version falaise)"
+                            data-file="visuel_citation-Dr_Silva_(version_falaise).pdf"
+                            data-type="pdf">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="visuel_citation-Dr_Silva_(version_falaise).pdf" download class="btn-secondary">
+                            <i data-lucide="download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 9. visuel_réseaux–alerte_tempête_solaire.pdf -->
+            <article class="post-card type-alert" data-category="communique">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="Visuel réseaux — Alerte tempête solaire"
+                     data-file="visuel_réseaux–alerte_tempête_solaire.pdf"
+                     data-type="pdf">
+                    <span class="pdf-loading-hint">Chargement aperçu...</span>
+                    <canvas data-doc-pdf="visuel_réseaux–alerte_tempête_solaire.pdf"></canvas>
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Ouvrir PDF</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-alert"><i data-lucide="share-2"></i> Visuel Réseaux</span>
+                        <span class="post-format">PDF</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Visuel réseaux : Alerte tempête solaire">
+                        Visuel réseaux : Alerte tempête solaire
+                    </h3>
+                    <p class="post-excerpt">
+                        Format court destiné aux réseaux officiels d'Alterra pour relayer l'état des communications avec l'Odyssée IV.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="Visuel réseaux — Alerte tempête solaire"
+                            data-file="visuel_réseaux–alerte_tempête_solaire.pdf"
+                            data-type="pdf">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="visuel_réseaux–alerte_tempête_solaire.pdf" download class="btn-secondary">
+                            <i data-lucide="download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- VISIONNEUSE PLEIN ÉCRAN (PDF & IMAGES HD) -->
+    <div class="viewer-modal" id="viewer-modal" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+        <div class="viewer-content">
+            <div class="viewer-header">
+                <h2 class="viewer-title" id="viewer-title">Aperçu du document</h2>
+                <div class="viewer-header-actions">
+                    <a href="#" download class="btn-primary" id="viewer-download" style="padding: 7px 14px; font-size: 0.75rem;">
+                        <i data-lucide="download"></i> Télécharger
+                    </a>
+                    <button type="button" class="viewer-close" id="viewer-close" aria-label="Fermer">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="viewer-stage" id="viewer-stage"></div>
+        </div>
+    </div>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        }
+
+        // --- 0. RÉSOLUTION INTELLIGENTE DES FICHIERS (NFC / NFD / VARIANTES TIRET) ---
+        const DOCS_BASE = "../assets/docs/";
+        const resolvedUrlCache = new Map();
+
+        async function resolveDocUrl(filename) {
+            if (resolvedUrlCache.has(filename)) {
+                return resolvedUrlCache.get(filename);
+            }
+
+            const variants = [
+                filename,
+                filename.normalize("NFC"),
+                filename.normalize("NFD"),
+                filename.replace(/–/g, "-"),
+                filename.replace(/–/g, "-").normalize("NFD"),
+                filename.replace(/-/g, "–")
+            ];
+
+            const uniqueNames = [...new Set(variants)];
+
+            for (const name of uniqueNames) {
+                const url = DOCS_BASE + encodeURIComponent(name);
+                try {
+                    const res = await fetch(url, { method: "HEAD" });
+                    if (res.ok) {
+                        resolvedUrlCache.set(filename, url);
+                        return url;
+                    }
+                } catch (_) {}
+            }
+
+            const fallback = DOCS_BASE + encodeURIComponent(filename);
+            resolvedUrlCache.set(filename, fallback);
+            return fallback;
+        }
+
+        // Chargement des images PNG
+        document.querySelectorAll("[data-doc-src]").forEach(async (img) => {
+            img.src = await resolveDocUrl(img.dataset.docSrc);
+        });
+
+        // Mise à jour des liens de téléchargement
+        document.querySelectorAll("[data-doc-href]").forEach(async (link) => {
+            const filename = link.dataset.docHref;
+            link.href = await resolveDocUrl(filename);
+            link.setAttribute("download", filename);
+        });
+
+        // Rendu des couvertures PDF sur <canvas> (zéro barre de défilement)
+        document.querySelectorAll("canvas[data-doc-pdf]").forEach(async (canvas) => {
+            const filename = canvas.dataset.docPdf;
+            const hint = canvas.parentElement.querySelector(".pdf-loading-hint");
+            try {
+                const url = await resolveDocUrl(filename);
+                const pdf = await pdfjsLib.getDocument(url).promise;
+                const page = await pdf.getPage(1);
+                const viewport = page.getViewport({ scale: 1.35 });
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+                if (hint) hint.remove();
+            } catch (err) {
+                if (hint) hint.textContent = "Aperçu PDF disponible en plein écran";
+            }
+        });
+
+        // --- 1. FILTRAGE DES PUBLICATIONS ---
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const postCards = document.querySelectorAll(".post-card");
+        const postsCounter = document.getElementById("posts-counter");
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                const filter = btn.dataset.filter;
+                let visibleCount = 0;
+
+                postCards.forEach(card => {
+                    const categories = card.dataset.category.split(" ");
+                    const match = filter === "all" || categories.includes(filter);
+                    card.classList.toggle("hidden", !match);
+                    if (match) visibleCount++;
+                });
+
+                postsCounter.textContent = `Affichage : ${visibleCount} publication${visibleCount > 1 ? "s" : ""}`;
+            });
+        });
+
+        // --- 2. VISIONNEUSE PLEIN ÉCRAN (PDF & IMAGES) ---
+        const viewerModal = document.getElementById("viewer-modal");
+        const viewerTitle = document.getElementById("viewer-title");
+        const viewerStage = document.getElementById("viewer-stage");
+        const viewerDownload = document.getElementById("viewer-download");
+        const viewerClose = document.getElementById("viewer-close");
+
+        document.querySelectorAll(".open-viewer-trigger").forEach(el => {
+            el.addEventListener("click", async () => {
+                const filename = el.dataset.file;
+                const type = el.dataset.type;
+                const resolvedUrl = await resolveDocUrl(filename);
+
+                viewerTitle.textContent = el.dataset.title;
+                viewerDownload.href = resolvedUrl;
+                viewerDownload.setAttribute("download", filename);
+                viewerModal.classList.add("open");
+
+                if (type === "pdf" && window.pdfjsLib) {
+                    viewerStage.innerHTML = `<div class="viewer-pdf-pages" id="viewer-pdf-pages"><span style="color:#94A3B8;font-family:var(--font-mono);font-size:0.85rem;">Chargement du document...</span></div>`;
+                    try {
+                        const pdf = await pdfjsLib.getDocument(resolvedUrl).promise;
+                        const container = document.getElementById("viewer-pdf-pages");
+                        container.innerHTML = "";
+                        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                            const page = await pdf.getPage(pageNum);
+                            const viewport = page.getViewport({ scale: 1.6 });
+                            const canvas = document.createElement("canvas");
+                            canvas.width = viewport.width;
+                            canvas.height = viewport.height;
+                            await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+                            container.appendChild(canvas);
+                        }
+                    } catch (_) {
+                        viewerStage.innerHTML = `<iframe src="${resolvedUrl}" title="${el.dataset.title}"></iframe>`;
+                    }
+                } else {
+                    viewerStage.innerHTML = `<img src="${resolvedUrl}" alt="${el.dataset.title}">`;
+                }
+            });
+        });
+
+        function closeViewer() {
+            viewerModal.classList.remove("open");
+            viewerStage.innerHTML = "";
+        }
+
+        viewerClose.addEventListener("click", closeViewer);
+        viewerModal.addEventListener("click", (e) => {
+            if (e.target === viewerModal) closeViewer();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeViewer();
+        });
+
+        // --- 3. FENÊTRE TEMPORELLE DE LA TEMPÊTE SOLAIRE EVT-04 (DÉCROISSANCE EVT-05) ---
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+
+        const disableDegradBtn = document.getElementById("disable-degrad-btn");
+        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") {
+                    sessionStorage.removeItem("alterra_com_override");
+                }
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                if (!manualTest) {
+                    document.querySelectorAll(".corrupt-text").forEach(el => {
+                        el.textContent = el.dataset.clean;
+                    });
+                }
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            enableDegradBtn.textContent = "Revenir au mode auto (décroissance)";
+            if (!shouldBeDegraded) {
+                document.querySelectorAll(".corrupt-text").forEach(el => {
+                    el.textContent = el.dataset.clean;
+                });
+            }
+        }
+
+        disableDegradBtn.addEventListener("click", () => {
+            sessionStorage.setItem("alterra_com_override", "off");
+            syncSolarStormState();
+        });
+
+        enableDegradBtn.addEventListener("click", () => {
+            const now = Date.now();
+            const isStormActiveByTime = now >= STORM_START_MS && now < STORM_END_MS;
+            if (isStormActiveByTime) {
+                sessionStorage.removeItem("alterra_com_override");
+            } else {
+                sessionStorage.setItem("alterra_com_override", "on");
+            }
+            syncSolarStormState();
+        });
+
+        // Corruption de texte atténuée (phase de décroissance)
+        const glitchChars = "#%01?/@*§$!&▓▒░";
+        setInterval(() => {
+            if (!document.body.classList.contains("com-degrad")) return;
+            const targets = Array.from(document.querySelectorAll(".corrupt-text"));
+            if (!targets.length) return;
+
+            const el = targets[Math.floor(Math.random() * targets.length)];
+            const clean = el.dataset.clean;
+            let arr = clean.split("");
+            const numChanges = Math.max(1, Math.floor(clean.length * 0.12));
+
+            for (let i = 0; i < numChanges; i++) {
+                const pos = Math.floor(Math.random() * arr.length);
+                if (arr[pos] !== " ") {
+                    arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
+                }
+            }
+            el.textContent = arr.join("");
+
+            setTimeout(() => {
+                if (el) el.textContent = el.dataset.clean;
+            }, 200);
+        }, 1500);
+
+        // --- 4. COMPTE À REBOURS FIN DE MISSION (4 DÉCEMBRE 2026 À 17H00) ---
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function updateCountdown() {
+            const now = Date.now();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        function masterTick() {
+            syncSolarStormState();
+            updateCountdown();
+        }
+
+        masterTick();
+        setInterval(masterTick, 1000);
+    </script>
+</body>
+</html>
