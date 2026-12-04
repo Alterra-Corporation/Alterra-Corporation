@@ -6,11 +6,23 @@
     <title>Postes & Documents — Alterra Corporation · Mission Odyssée IV</title>
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="stylesheet" href="../assets/css/light-mode.css">
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- PDF.js pour un rendu propre des couvertures PDF sans barre de scroll -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <style>
+        .com-restore-bar {
+            position: fixed !important;
+            bottom: 20px !important;
+            right: 24px !important;
+            z-index: 9999 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        body.com-degrad .com-restore-bar { display: block !important; }
+        .com-alert-banner .com-toggle-btn { display: none !important; }
+
         /* =========================================================
            MISE EN PAGE SPÉCIFIQUE : POSTES & VISUELS PDF
            ========================================================= */
@@ -104,7 +116,7 @@
             right: 10px;
             background: rgba(11, 19, 26, 0.9);
             border: 1px solid var(--border-strong);
-            color: var(--text-primary);
+            color: #F8FAFC;
             font-family: var(--font-mono);
             font-size: 0.7rem;
             padding: 4px 9px;
@@ -266,6 +278,7 @@
         .viewer-close:hover {
             background: var(--brand-coral);
             border-color: var(--brand-coral);
+            color: #FFFFFF;
         }
 
         .viewer-stage {
@@ -309,6 +322,96 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
+        /* =========================================================
+           HARMONISATION MODE CLAIR — POSTES & DOCUMENTS
+           ========================================================= */
+        body.light-mode .post-card {
+            background: #FFFFFF !important;
+            border-color: rgba(73, 44, 120, 0.16) !important;
+        }
+
+        body.light-mode .post-card:hover {
+            background: #FAF9FF !important;
+            border-color: #6D28D9 !important;
+        }
+
+        body.light-mode .post-card.type-communique { border-top-color: #0D9488 !important; }
+        body.light-mode .post-card.type-alert { border-top-color: #DC2626 !important; }
+        body.light-mode .post-card.type-identite { border-top-color: #6D28D9 !important; }
+        body.light-mode .post-card.type-interne { border-top-color: #D97706 !important; }
+
+        body.light-mode .post-preview-box {
+            background: #F4F6FB !important;
+            border-bottom-color: rgba(73, 44, 120, 0.14) !important;
+        }
+
+        body.light-mode .preview-overlay-badge {
+            background: rgba(255, 255, 255, 0.94) !important;
+            color: #141226 !important;
+            border-color: rgba(73, 44, 120, 0.25) !important;
+            box-shadow: 0 4px 12px rgba(20, 18, 38, 0.10);
+        }
+
+        body.light-mode .preview-overlay-badge svg {
+            color: #6D28D9 !important;
+        }
+
+        body.light-mode .tag-communique {
+            background: rgba(13, 148, 136, 0.12) !important;
+            color: #0F766E !important;
+        }
+
+        body.light-mode .tag-alert {
+            background: rgba(220, 38, 38, 0.12) !important;
+            color: #B91C1C !important;
+        }
+
+        body.light-mode .tag-identite {
+            background: rgba(109, 40, 217, 0.12) !important;
+            color: #5B21B6 !important;
+        }
+
+        body.light-mode .tag-interne {
+            background: rgba(217, 119, 6, 0.12) !important;
+            color: #B45309 !important;
+        }
+
+        body.light-mode .filter-btn {
+            background: #F4F1FC !important;
+            color: #3D425B !important;
+            border-color: rgba(73, 44, 120, 0.22) !important;
+        }
+
+        body.light-mode .filter-btn.active,
+        body.light-mode .filter-btn:hover {
+            background: #6D28D9 !important;
+            color: #FFFFFF !important;
+            border-color: #6D28D9 !important;
+        }
+
+        body.light-mode .viewer-modal {
+            background: rgba(20, 18, 38, 0.78) !important;
+        }
+
+        body.light-mode .viewer-content {
+            background: #FFFFFF !important;
+            border-color: rgba(73, 44, 120, 0.25) !important;
+        }
+
+        body.light-mode .viewer-header {
+            background: #F6F7FC !important;
+        }
+
+        body.light-mode .viewer-stage {
+            background: #EEF1F8 !important;
+        }
+
+        body.light-mode .viewer-close {
+            background: #FFFFFF !important;
+            color: #141226 !important;
+            border-color: rgba(73, 44, 120, 0.22) !important;
+        }
+
         @media (max-width: 1050px) {
             .posts-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -342,9 +445,6 @@
                     ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
                 </span>
             </div>
-            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
-                Forcer liaison nominale
-            </button>
         </div>
     </div>
 
@@ -383,10 +483,10 @@
         </div>
     </header>
 
-    <!-- Bouton discret pour réactiver le mode auto ou la simulation -->
+    <!-- Bouton discret unifié en bas à droite -->
     <div class="com-restore-bar">
-        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
-            Mode auto (décroissance tempête)
+        <button type="button" class="com-toggle-btn" id="toggle-degrad-btn">
+            Simuler mode COM-DEGRAD
         </button>
     </div>
 
@@ -577,4 +677,404 @@
                     <div class="post-actions">
                         <button type="button" class="btn-primary open-viewer-trigger"
                             data-title="EVT-02 — Infographie : Anatomie de l'Odyssey IV"
-                            data-file
+                            data-file="Infographie_odyssée.png"
+                            data-type="image">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="Infographie_odyssée.png" download class="btn-secondary">
+                            <i data-lucide="download"></i> Télécharger
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. EVT-03 : DÉCOUVERTE SCIENTIFIQUE — COMMUNIQUÉ KEPLER-452c -->
+            <article class="post-card type-communique" data-category="evenements">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="EVT-03 — Communiqué scientifique : Kepler-452c"
+                     data-file="communiqué_de_presse_Kepler.pdf"
+                     data-type="pdf">
+                    <span class="pdf-loading-hint">Chargement aperçu...</span>
+                    <canvas data-doc-pdf="communiqué_de_presse_Kepler.pdf"></canvas>
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Ouvrir PDF</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-communique"><i data-lucide="sparkles"></i> 06 · EVT-03</span>
+                        <span class="post-format">PDF · 03/12 13:30</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Communiqué scientifique : Découverte Kepler-452c">
+                        Communiqué scientifique : Découverte Kepler-452c
+                    </h3>
+                    <p class="post-excerpt">
+                        Publication officielle des relevés atmosphériques (78 % N₂, 20 % O₂) et confirmation des bassins liquides stables en surface.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="EVT-03 — Communiqué scientifique : Kepler-452c"
+                            data-file="communiqué_de_presse_Kepler.pdf"
+                            data-type="pdf">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="communiqué_de_presse_Kepler.pdf" download class="btn-secondary">
+                            <i data-lucide="download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 7. EVT-03 : VISUEL RÉSEAUX SOCIAUX — ANNONCE DÉCOUVERTE -->
+            <article class="post-card type-communique" data-category="evenements">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="EVT-03 — Visuel officiel de découverte (Réseaux)"
+                     data-file="visuel_decouverte_kepler.png"
+                     data-type="image">
+                    <img data-doc-src="visuel_decouverte_kepler.png" alt="Visuel découverte Kepler-452c">
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Agrandir</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-communique"><i data-lucide="share-2"></i> 07 · EVT-03</span>
+                        <span class="post-format">PNG · 03/12 13:45</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Visuel officiel : Eau liquide confirmée">
+                        Visuel officiel : Eau liquide confirmée
+                    </h3>
+                    <p class="post-excerpt">
+                        Visuel grand public diffusé par la Cellule de Communication synthétisant les paramètres d'habitabilité de Kepler-452c.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="EVT-03 — Visuel officiel de découverte (Réseaux)"
+                            data-file="visuel_decouverte_kepler.png"
+                            data-type="image">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="visuel_decouverte_kepler.png" download class="btn-secondary">
+                            <i data-lucide="download"></i> Télécharger
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 8. EVT-04 : ALERTE TEMPÊTE SOLAIRE — COMMUNIQUÉ D'URGENCE -->
+            <article class="post-card type-alert" data-category="evenements">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="EVT-04 — Bulletin d'alerte : Tempête solaire M4"
+                     data-file="bulletin_alerte_tempete_solaire.pdf"
+                     data-type="pdf">
+                    <span class="pdf-loading-hint">Chargement aperçu...</span>
+                    <canvas data-doc-pdf="bulletin_alerte_tempete_solaire.pdf"></canvas>
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Ouvrir PDF</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-alert"><i data-lucide="alert-triangle"></i> 08 · EVT-04</span>
+                        <span class="post-format">PDF · 03/12 15:01</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Bulletin d'alerte : Tempête solaire classe M4">
+                        Bulletin d'alerte : Tempête solaire classe M4
+                    </h3>
+                    <p class="post-excerpt">
+                        Communiqué de crise détaillant le passage en mode COM-DEGRAD, la protection de l'équipage et l'état nominal des systèmes vitaux.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="EVT-04 — Bulletin d'alerte : Tempête solaire M4"
+                            data-file="bulletin_alerte_tempete_solaire.pdf"
+                            data-type="pdf">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="bulletin_alerte_tempete_solaire.pdf" download class="btn-secondary">
+                            <i data-lucide="download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 9. EVT-04 : INFOGRAPHIE PÉDAGOGIQUE — COMPRENDRE LE MODE COM-DEGRAD -->
+            <article class="post-card type-alert" data-category="evenements">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="EVT-04 — Infographie : Liaison Terre-Orbite & COM-DEGRAD"
+                     data-file="infographie_com_degrad.png"
+                     data-type="image">
+                    <img data-doc-src="infographie_com_degrad.png" alt="Infographie mode COM-DEGRAD">
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Agrandir</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-alert"><i data-lucide="radio"></i> 09 · EVT-04</span>
+                        <span class="post-format">PNG · 03/12 15:20</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Infographie : Liaison Terre-Orbite & COM-DEGRAD">
+                        Infographie : Liaison Terre-Orbite & COM-DEGRAD
+                    </h3>
+                    <p class="post-excerpt">
+                        Schéma explicatif destiné au public sur l'impact des éruptions solaires sur la télémétrie et la procédure de retour nominal.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="EVT-04 — Infographie : Liaison Terre-Orbite & COM-DEGRAD"
+                            data-file="infographie_com_degrad.png"
+                            data-type="image">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="infographie_com_degrad.png" download class="btn-secondary">
+                            <i data-lucide="download"></i> Télécharger
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- VISIONNEUSE PLEIN ÉCRAN -->
+    <div class="viewer-modal" id="viewer-modal" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+        <div class="viewer-content">
+            <div class="viewer-header">
+                <span class="viewer-title" id="viewer-title">Document Officiel</span>
+                <div class="viewer-header-actions">
+                    <a href="#" download class="btn-secondary" id="viewer-download-btn" style="padding: 6px 12px; font-size: 0.72rem;">
+                        <i data-lucide="download"></i> Télécharger
+                    </a>
+                    <button type="button" class="viewer-close" id="viewer-close-btn" aria-label="Fermer la visionneuse">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="viewer-stage" id="viewer-stage"></div>
+        </div>
+    </div>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- 1. CHEMINS D'ACCÈS AUX DOCUMENTS ---
+        const DOCS_BASE_PATH = "../assets/docs/";
+
+        document.querySelectorAll("[data-doc-src]").forEach(img => {
+            img.src = DOCS_BASE_PATH + encodeURIComponent(img.dataset.docSrc);
+        });
+
+        document.querySelectorAll("[data-doc-href]").forEach(link => {
+            link.href = DOCS_BASE_PATH + encodeURIComponent(link.dataset.docHref);
+        });
+
+        // --- 2. RENDU DES APERÇUS PDF VIA PDF.JS ---
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+            document.querySelectorAll("canvas[data-doc-pdf]").forEach(async canvas => {
+                const fileName = canvas.dataset.docPdf;
+                const url = DOCS_BASE_PATH + encodeURIComponent(fileName);
+                const hint = canvas.parentElement.querySelector(".pdf-loading-hint");
+
+                try {
+                    const pdf = await pdfjsLib.getDocument(url).promise;
+                    const page = await pdf.getPage(1);
+                    const viewport = page.getViewport({ scale: 1.2 });
+                    const context = canvas.getContext("2d");
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    await page.render({ canvasContext: context, viewport }).promise;
+                    if (hint) hint.style.display = "none";
+                } catch (err) {
+                    if (hint) hint.textContent = "Aperçu PDF disponible à l'ouverture";
+                }
+            });
+        }
+
+        // --- 3. FILTRES CHRONOLOGIQUES ---
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const postCards = document.querySelectorAll(".post-card");
+        const postsCounter = document.getElementById("posts-counter");
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                const filter = btn.dataset.filter;
+                let visibleCount = 0;
+
+                postCards.forEach(card => {
+                    const show = filter === "all" || card.dataset.category === filter;
+                    card.style.display = show ? "flex" : "none";
+                    if (show) visibleCount++;
+                });
+
+                postsCounter.textContent = `Affichage : ${visibleCount} document${visibleCount > 1 ? "s" : ""} dans l'ordre`;
+            });
+        });
+
+        // --- 4. VISIONNEUSE MODALE (IMAGE & PDF) ---
+        const viewerModal = document.getElementById("viewer-modal");
+        const viewerTitle = document.getElementById("viewer-title");
+        const viewerStage = document.getElementById("viewer-stage");
+        const viewerDownloadBtn = document.getElementById("viewer-download-btn");
+        const viewerCloseBtn = document.getElementById("viewer-close-btn");
+
+        async function openViewer(title, file, type) {
+            const url = DOCS_BASE_PATH + encodeURIComponent(file);
+            viewerTitle.textContent = title;
+            viewerDownloadBtn.href = url;
+            viewerDownloadBtn.setAttribute("download", file);
+            viewerStage.innerHTML = "";
+            viewerModal.classList.add("open");
+
+            if (type === "image") {
+                const img = document.createElement("img");
+                img.src = url;
+                img.alt = title;
+                viewerStage.appendChild(img);
+            } else if (type === "pdf" && window.pdfjsLib) {
+                const pagesWrap = document.createElement("div");
+                pagesWrap.className = "viewer-pdf-pages";
+                viewerStage.appendChild(pagesWrap);
+
+                try {
+                    const pdf = await pdfjsLib.getDocument(url).promise;
+                    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                        const page = await pdf.getPage(pageNum);
+                        const viewport = page.getViewport({ scale: 1.5 });
+                        const canvas = document.createElement("canvas");
+                        canvas.width = viewport.width;
+                        canvas.height = viewport.height;
+                        pagesWrap.appendChild(canvas);
+                        await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+                    }
+                } catch (e) {
+                    viewerStage.innerHTML = `<iframe src="${url}" title="${title}"></iframe>`;
+                }
+            } else {
+                viewerStage.innerHTML = `<iframe src="${url}" title="${title}"></iframe>`;
+            }
+        }
+
+        document.querySelectorAll(".open-viewer-trigger").forEach(trigger => {
+            trigger.addEventListener("click", () => {
+                openViewer(trigger.dataset.title, trigger.dataset.file, trigger.dataset.type);
+            });
+        });
+
+        function closeViewer() {
+            viewerModal.classList.remove("open");
+            viewerStage.innerHTML = "";
+        }
+
+        viewerCloseBtn.addEventListener("click", closeViewer);
+        viewerModal.addEventListener("click", (e) => {
+            if (e.target === viewerModal) closeViewer();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && viewerModal.classList.contains("open")) closeViewer();
+        });
+
+        // --- 5. MODE COM-DEGRAD & COMPTE À REBOURS FIN DE MISSION ---
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+        const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            return h > 0 ? `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s` : `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") sessionStorage.removeItem("alterra_com_override");
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                if (!manualTest) {
+                    document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
+                }
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            if (!shouldBeDegraded) {
+                document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
+            }
+        }
+
+        toggleDegradBtn.addEventListener("click", () => {
+            const isCurrentlyDegraded = document.body.classList.contains("com-degrad");
+            sessionStorage.setItem("alterra_com_override", isCurrentlyDegraded ? "off" : "on");
+            syncSolarStormState();
+        });
+
+        const glitchChars = "#%01?/@*§$!&▓▒░";
+        setInterval(() => {
+            if (!document.body.classList.contains("com-degrad")) return;
+            const targets = Array.from(document.querySelectorAll(".corrupt-text"));
+            if (!targets.length) return;
+            const el = targets[Math.floor(Math.random() * targets.length)];
+            const clean = el.dataset.clean;
+            let arr = clean.split("");
+            const numChanges = Math.max(1, Math.floor(clean.length * 0.12));
+            for (let i = 0; i < numChanges; i++) {
+                const pos = Math.floor(Math.random() * arr.length);
+                if (arr[pos] !== " ") arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
+            }
+            el.textContent = arr.join("");
+            setTimeout(() => { if (el) el.textContent = el.dataset.clean; }, 200);
+        }, 1500);
+
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function masterTick() {
+            syncSolarStormState();
+            const distance = targetDate - Date.now();
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        masterTick();
+        setInterval(masterTick, 1000);
+    </script>
+    <script src="../assets/js/theme-toggle.js"></script>
+</body>
+</html>

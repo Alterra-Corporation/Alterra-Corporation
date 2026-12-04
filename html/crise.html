@@ -6,15 +6,26 @@
     <title>Centre de Crise & Informations Vérifiées — Alterra Corporation</title>
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="stylesheet" href="../assets/css/light-mode.css">
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        .com-restore-bar {
+            position: fixed !important;
+            bottom: 20px !important;
+            right: 24px !important;
+            z-index: 9999 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        body.com-degrad .com-restore-bar { display: block !important; }
+        .com-alert-banner .com-toggle-btn { display: none !important; }
+
         /* =========================================================
            EVT11-D — CENTRE DE CRISE EN LIGNE (DESIGN SOBRE & CLAIR)
            ========================================================= */
-        /* Désactivation volontaire des effets visuels parasites sur la page de crise */
-        body.crisis-clean-mode .static-noise-overlay,
-        body.crisis-clean-mode .scan-tear-bar {
+        body.crisis-clean-mode:not(.com-degrad) .static-noise-overlay,
+        body.crisis-clean-mode:not(.com-degrad) .scan-tear-bar {
             display: none !important;
         }
 
@@ -29,6 +40,11 @@
             align-items: center;
             gap: 16px;
             flex-wrap: wrap;
+        }
+
+        .crisis-priority-eyebrow {
+            color: var(--brand-coral);
+            margin-bottom: 2px;
         }
 
         .crisis-priority-title {
@@ -181,14 +197,20 @@
             background: rgba(94, 234, 212, 0.28);
         }
 
+        .video-status-text {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: #CBD5E1;
+        }
+
         .video-subtitle-bar {
             background: rgba(6, 14, 20, 0.9);
-            border: 1px solid var(--border-hairline);
+            border: 1px solid rgba(94, 234, 212, 0.22);
             border-radius: 8px;
             padding: 9px 14px;
             font-family: var(--font-body);
             font-size: 0.84rem;
-            color: var(--text-primary);
+            color: #F8FAFC;
             text-align: center;
             z-index: 2;
         }
@@ -287,6 +309,99 @@
             line-height: 1.55;
         }
 
+        .crisis-inline-link {
+            color: #5EEAD4;
+            text-decoration: underline;
+        }
+
+        /* =========================================================
+           HARMONISATION MODE CLAIR — CENTRE DE CRISE
+           ========================================================= */
+        body.light-mode .crisis-priority-strip {
+            background: rgba(220, 38, 38, 0.07) !important;
+            border-color: rgba(220, 38, 38, 0.28) !important;
+            border-left: 4px solid #DC2626 !important;
+        }
+
+        body.light-mode .crisis-priority-eyebrow {
+            color: #B91C1C !important;
+        }
+
+        body.light-mode .crisis-timestamp-badge {
+            background: #FFFFFF !important;
+            color: #B91C1C !important;
+            border-color: rgba(220, 38, 38, 0.30) !important;
+        }
+
+        body.light-mode .crisis-card-head h2 svg {
+            color: #0F766E !important;
+        }
+
+        body.light-mode .official-denial-box {
+            background: #F6FBF9 !important;
+            border-color: rgba(5, 150, 105, 0.24) !important;
+            border-left: 3px solid #059669 !important;
+        }
+
+        body.light-mode .official-denial-box h3 {
+            color: #047857 !important;
+        }
+
+        /* Lecteur vidéo adapté au mode clair */
+        body.light-mode .crew-video-frame {
+            background: radial-gradient(circle at 50% 35%, rgba(109, 40, 217, 0.07), transparent 70%),
+                        #F4F6FB !important;
+            border-color: rgba(73, 44, 120, 0.22) !important;
+        }
+
+        body.light-mode .video-hud-top {
+            color: #5B21B6 !important;
+            font-weight: 600;
+        }
+
+        body.light-mode .video-play-circle {
+            background: rgba(13, 148, 136, 0.12) !important;
+            border-color: #0D9488 !important;
+            color: #0F766E !important;
+        }
+
+        body.light-mode .video-play-circle:hover {
+            background: rgba(13, 148, 136, 0.22) !important;
+        }
+
+        body.light-mode .video-status-text {
+            color: #3D425B !important;
+            font-weight: 500;
+        }
+
+        body.light-mode .video-subtitle-bar {
+            background: #FFFFFF !important;
+            border-color: rgba(73, 44, 120, 0.20) !important;
+            color: #141226 !important;
+            box-shadow: 0 4px 12px rgba(20, 18, 38, 0.06);
+        }
+
+        /* Bouton principal violet Alterra */
+        body.light-mode .crisis-card .btn-primary {
+            background: #6D28D9 !important;
+            border-color: #6D28D9 !important;
+            color: #FFFFFF !important;
+        }
+
+        body.light-mode .crisis-card .btn-primary:hover {
+            background: #5B21B6 !important;
+            border-color: #5B21B6 !important;
+        }
+
+        body.light-mode .proof-code {
+            color: #0F766E !important;
+        }
+
+        body.light-mode .crisis-inline-link {
+            color: #5B21B6 !important;
+            font-weight: 600;
+        }
+
         @media (max-width: 960px) {
             .crisis-grid {
                 grid-template-columns: 1fr;
@@ -295,6 +410,22 @@
     </style>
 </head>
 <body class="crisis-clean-mode">
+    <!-- Calques d'interférences électromagnétiques -->
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                </span>
+            </div>
+        </div>
+    </div>
+
     <!-- EN-TÊTE SOBRE -->
     <header class="header">
         <a href="../index.html" class="header-brand">
@@ -302,8 +433,8 @@
                 <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
             </div>
             <div class="brand-info">
-                <span class="big-title">ALTERRA</span>
-                <span class="brand-tag">Centre de Crise · Cellule Officielle</span>
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Centre de Crise · Cellule Officielle">Centre de Crise · Cellule Officielle</span>
             </div>
         </a>
 
@@ -316,7 +447,7 @@
                 <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
                 <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
                 <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
-                <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
+                <li><a href="crise.html" class="active"><i data-lucide="siren"></i> Crise</a></li>
                 <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
             </ul>
         </nav>
@@ -330,12 +461,18 @@
         </div>
     </header>
 
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="toggle-degrad-btn">
+            Simuler mode COM-DEGRAD
+        </button>
+    </div>
+
     <!-- CONTENU PRINCIPAL -->
     <main class="main-container">
         <!-- BANNIÈRE D'ACCÈS PRIORITAIRE -->
         <section class="crisis-priority-strip" role="region" aria-label="Bulletin officiel de situation">
             <div>
-                <span class="eyebrow" style="color: var(--brand-coral); margin-bottom: 2px;">
+                <span class="eyebrow crisis-priority-eyebrow">
                     <i data-lucide="shield-alert"></i> BULLETIN OFFICIEL DU CENTRE DE CONTRÔLE AURORA
                 </span>
                 <h1 class="crisis-priority-title">Centre de crise en ligne — Informations vérifiées & démentis officiels</h1>
@@ -395,7 +532,7 @@
                         <button type="button" class="video-play-circle" id="play-crew-video-btn" aria-label="Lire le message vidéo de l'équipage">
                             <i data-lucide="play"></i>
                         </button>
-                        <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-secondary);" id="video-status-label">
+                        <span class="video-status-text" id="video-status-label">
                             Message de la Commandante E. Ripley & Dr M. Patel
                         </span>
                     </div>
@@ -474,7 +611,7 @@
 
                     <article class="crisis-faq-item">
                         <h3>Où signaler une fausse information circulant en ligne ?</h3>
-                        <p>Vous pouvez consulter et partager les fiches vérifiées depuis notre page dédiée au <a href="fact-checking.html" style="color: #5EEAD4; text-decoration: underline;">Fact-Checking officiel</a>.</p>
+                        <p>Vous pouvez consulter et partager les fiches vérifiées depuis notre page dédiée au <a href="fact-checking.html" class="crisis-inline-link">Fact-Checking officiel</a>.</p>
                     </article>
                 </div>
             </div>
@@ -548,12 +685,76 @@
             }, 3200);
         });
 
-        // --- 2. COMPTE À REBOURS FIN DE MISSION (4 DÉCEMBRE 2026 À 17H00) ---
+        // --- 2. MODE COM-DEGRAD & COMPTE À REBOURS FIN DE MISSION ---
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+        const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            return h > 0 ? `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s` : `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") sessionStorage.removeItem("alterra_com_override");
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                if (!manualTest) {
+                    document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
+                }
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            if (!shouldBeDegraded) {
+                document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
+            }
+        }
+
+        toggleDegradBtn.addEventListener("click", () => {
+            const isCurrentlyDegraded = document.body.classList.contains("com-degrad");
+            sessionStorage.setItem("alterra_com_override", isCurrentlyDegraded ? "off" : "on");
+            syncSolarStormState();
+        });
+
+        const glitchChars = "#%01?/@*§$!&▓▒░";
+        setInterval(() => {
+            if (!document.body.classList.contains("com-degrad")) return;
+            const targets = Array.from(document.querySelectorAll(".corrupt-text"));
+            if (!targets.length) return;
+            const el = targets[Math.floor(Math.random() * targets.length)];
+            const clean = el.dataset.clean;
+            let arr = clean.split("");
+            const numChanges = Math.max(1, Math.floor(clean.length * 0.12));
+            for (let i = 0; i < numChanges; i++) {
+                const pos = Math.floor(Math.random() * arr.length);
+                if (arr[pos] !== " ") arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
+            }
+            el.textContent = arr.join("");
+            setTimeout(() => { if (el) el.textContent = el.dataset.clean; }, 200);
+        }, 1500);
+
         const targetDate = new Date("2026-12-04T17:00:00").getTime();
         const countdownEl = document.getElementById("mission-countdown");
         const countdownBox = document.querySelector(".header-countdown");
 
-        function updateCountdown() {
+        function masterTick() {
+            syncSolarStormState();
             const distance = targetDate - Date.now();
             if (distance <= 0) {
                 countdownEl.textContent = "00h 00m 00s";
@@ -566,8 +767,9 @@
             countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
         }
 
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
+        masterTick();
+        setInterval(masterTick, 1000);
     </script>
+    <script src="../assets/js/theme-toggle.js"></script>
 </body>
 </html>

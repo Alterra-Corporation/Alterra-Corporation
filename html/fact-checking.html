@@ -6,9 +6,21 @@
     <title>Fact-Checking & Vérification — Alterra Corporation · Mission Odyssée IV</title>
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="stylesheet" href="../assets/css/light-mode.css">
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        .com-restore-bar {
+            position: fixed !important;
+            bottom: 20px !important;
+            right: 24px !important;
+            z-index: 9999 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        body.com-degrad .com-restore-bar { display: block !important; }
+        .com-alert-banner .com-toggle-btn { display: none !important; }
+
         /* =========================================================
            EVT10-D — PAGE DE FACT-CHECKING INTERACTIVE (CARTES FLIP)
            ========================================================= */
@@ -264,6 +276,105 @@
             margin-bottom: 12px;
         }
 
+        /* =========================================================
+           HARMONISATION MODE CLAIR — FACT-CHECKING
+           ========================================================= */
+        body.light-mode .fc-stat-pill,
+        body.light-mode .fc-add-panel {
+            background: #FFFFFF !important;
+            border-color: rgba(73, 44, 120, 0.16) !important;
+            color: #141226 !important;
+        }
+
+        body.light-mode .fc-card {
+            background: transparent !important;
+        }
+
+        body.light-mode .fc-front {
+            background: #FFFFFF !important;
+            border-color: rgba(73, 44, 120, 0.18) !important;
+            border-top: 3px solid #6D28D9 !important;
+        }
+
+        body.light-mode .fc-front:hover {
+            background: #FAF8FF !important;
+        }
+
+        body.light-mode .fc-back {
+            background: #F8FAFC !important;
+            border-color: rgba(73, 44, 120, 0.22) !important;
+        }
+
+        body.light-mode .fc-back[data-verdict="faux"] { border-top: 3px solid #DC2626 !important; }
+        body.light-mode .fc-back[data-verdict="trompeur"] { border-top: 3px solid #D97706 !important; }
+        body.light-mode .fc-back[data-verdict="vrai"] { border-top: 3px solid #059669 !important; }
+
+        body.light-mode .fc-rumor-tag {
+            background: rgba(109, 40, 217, 0.10) !important;
+            color: #5B21B6 !important;
+            border-color: rgba(109, 40, 217, 0.28) !important;
+        }
+
+        body.light-mode .fc-front-hint {
+            color: #0F766E !important;
+            font-weight: 600;
+        }
+
+        body.light-mode .verdict-faux {
+            background: rgba(220, 38, 38, 0.11) !important;
+            color: #B91C1C !important;
+            border-color: rgba(220, 38, 38, 0.35) !important;
+        }
+
+        body.light-mode .verdict-trompeur {
+            background: rgba(217, 119, 6, 0.12) !important;
+            color: #B45309 !important;
+            border-color: rgba(217, 119, 6, 0.35) !important;
+        }
+
+        body.light-mode .verdict-vrai {
+            background: rgba(5, 150, 105, 0.12) !important;
+            color: #047857 !important;
+            border-color: rgba(5, 150, 105, 0.35) !important;
+        }
+
+        body.light-mode .fc-source-box {
+            background: #EEF2F9 !important;
+            border-left-color: #0D9488 !important;
+            color: #141226 !important;
+        }
+
+        body.light-mode .fc-mini-btn {
+            background: #FFFFFF !important;
+            border-color: rgba(73, 44, 120, 0.26) !important;
+            color: #492C78 !important;
+        }
+
+        body.light-mode .fc-mini-btn:hover {
+            background: #F4F1FC !important;
+        }
+
+        body.light-mode .fc-input,
+        body.light-mode .fc-select,
+        body.light-mode .fc-textarea {
+            background: #F6F7FC !important;
+            border-color: rgba(73, 44, 120, 0.24) !important;
+            color: #141226 !important;
+        }
+
+        body.light-mode .filter-btn {
+            background: #F4F1FC !important;
+            color: #3D425B !important;
+            border-color: rgba(73, 44, 120, 0.22) !important;
+        }
+
+        body.light-mode .filter-btn.active,
+        body.light-mode .filter-btn:hover {
+            background: #6D28D9 !important;
+            color: #FFFFFF !important;
+            border-color: #6D28D9 !important;
+        }
+
         @media (max-width: 920px) {
             .fc-grid {
                 grid-template-columns: 1fr;
@@ -288,9 +399,6 @@
                     ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
                 </span>
             </div>
-            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
-                Forcer liaison nominale
-            </button>
         </div>
     </div>
 
@@ -314,7 +422,7 @@
                 <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
                 <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
                 <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
-                <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
+                <li><a href="fact-checking.html" class="active"><i data-lucide="shield-check"></i> Fact-Check</a></li>
                 <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
                 <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
             </ul>
@@ -330,8 +438,8 @@
     </header>
 
     <div class="com-restore-bar">
-        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
-            Mode auto (décroissance tempête)
+        <button type="button" class="com-toggle-btn" id="toggle-degrad-btn">
+            Simuler mode COM-DEGRAD
         </button>
     </div>
 
@@ -339,7 +447,7 @@
     <main class="main-container">
         <section class="page-header-box">
             <div class="eyebrow">
-                <i data-lucide="shield-check"></i> CELLULE DE VÉRIFICATION · CENTRE DE CONTRÔLE AURORA
+                <i data-lucide="shield-check"></i> <span class="corrupt-text" data-clean="Cellule de Vérification · Centre de Contrôle Aurora">Cellule de Vérification · Centre de Contrôle Aurora</span>
             </div>
             <h1 class="glitch-target" data-text="Fact-Checking & Lutte contre la Désinformation">
                 Fact-Checking & Lutte contre la Désinformation
@@ -528,7 +636,6 @@
                     </div>
                 `;
 
-                // Interaction flip au clic
                 const frontFace = card.querySelector(".fc-front");
                 frontFace.addEventListener("click", () => card.classList.add("flipped"));
                 frontFace.addEventListener("keydown", (e) => {
@@ -542,7 +649,6 @@
                     card.classList.remove("flipped");
                 });
 
-                // Bouton de partage (copie du lien avec ancre)
                 const shareBtn = card.querySelector(".share-card-btn");
                 shareBtn.addEventListener("click", async () => {
                     const shareUrl = `${window.location.origin}${window.location.pathname}#${item.id}`;
@@ -560,7 +666,6 @@
                 fcGrid.appendChild(card);
             });
 
-            // Si une ancre #rumeur-X est présente dans l'URL, retourne automatiquement la carte cible
             if (window.location.hash) {
                 const targetCard = document.querySelector(window.location.hash);
                 if (targetCard) targetCard.classList.add("flipped");
@@ -610,8 +715,7 @@
         // --- 2. TEMPÊTE SOLAIRE & COMPTE À REBOURS MISSION ---
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
         const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
-        const disableDegradBtn = document.getElementById("disable-degrad-btn");
-        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
         const bannerStormEta = document.getElementById("banner-storm-eta");
 
         function formatDuration(ms) {
@@ -633,31 +737,45 @@
                 if (override === "off") sessionStorage.removeItem("alterra_com_override");
                 const manualTest = override === "on";
                 document.body.classList.toggle("com-degrad", manualTest);
+                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
                 if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
-                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                if (!manualTest) {
+                    document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
+                }
                 return;
             }
 
             const shouldBeDegraded = override !== "off";
             document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
             if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
-            enableDegradBtn.textContent = "Revenir au mode auto (décroissance)";
+            if (!shouldBeDegraded) {
+                document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
+            }
         }
 
-        disableDegradBtn.addEventListener("click", () => {
-            sessionStorage.setItem("alterra_com_override", "off");
+        toggleDegradBtn.addEventListener("click", () => {
+            const isCurrentlyDegraded = document.body.classList.contains("com-degrad");
+            sessionStorage.setItem("alterra_com_override", isCurrentlyDegraded ? "off" : "on");
             syncSolarStormState();
         });
 
-        enableDegradBtn.addEventListener("click", () => {
-            const now = Date.now();
-            if (now >= STORM_START_MS && now < STORM_END_MS) {
-                sessionStorage.removeItem("alterra_com_override");
-            } else {
-                sessionStorage.setItem("alterra_com_override", "on");
+        const glitchChars = "#%01?/@*§$!&▓▒░";
+        setInterval(() => {
+            if (!document.body.classList.contains("com-degrad")) return;
+            const targets = Array.from(document.querySelectorAll(".corrupt-text"));
+            if (!targets.length) return;
+            const el = targets[Math.floor(Math.random() * targets.length)];
+            const clean = el.dataset.clean;
+            let arr = clean.split("");
+            const numChanges = Math.max(1, Math.floor(clean.length * 0.12));
+            for (let i = 0; i < numChanges; i++) {
+                const pos = Math.floor(Math.random() * arr.length);
+                if (arr[pos] !== " ") arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
             }
-            syncSolarStormState();
-        });
+            el.textContent = arr.join("");
+            setTimeout(() => { if (el) el.textContent = el.dataset.clean; }, 200);
+        }, 1500);
 
         const targetDate = new Date("2026-12-04T17:00:00").getTime();
         const countdownEl = document.getElementById("mission-countdown");
@@ -680,5 +798,6 @@
         masterTick();
         setInterval(masterTick, 1000);
     </script>
+    <script src="../assets/js/theme-toggle.js"></script>
 </body>
 </html>

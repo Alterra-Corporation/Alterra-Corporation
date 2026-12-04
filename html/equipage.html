@@ -6,9 +6,21 @@
     <title>Statut de l'Équipage en Temps Réel — Alterra Corporation · Odyssée IV</title>
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="stylesheet" href="../assets/css/light-mode.css">
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        .com-restore-bar {
+            position: fixed !important;
+            bottom: 20px !important;
+            right: 24px !important;
+            z-index: 9999 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        body.com-degrad .com-restore-bar { display: block !important; }
+        .com-alert-banner .com-toggle-btn { display: none !important; }
+
         /* =========================================================
            EVT11-E — STATUT DE L'ÉQUIPAGE EN TEMPS RÉEL (JSON)
            ========================================================= */
@@ -187,6 +199,67 @@
             color: #34D399;
         }
 
+        /* =========================================================
+           HARMONISATION MODE CLAIR — PAGE ÉQUIPAGE
+           ========================================================= */
+        body.light-mode .crew-status-toolbar,
+        body.light-mode .astronaut-card {
+            background: #FFFFFF !important;
+            border-color: rgba(73, 44, 120, 0.16) !important;
+            color: #141226 !important;
+        }
+
+        body.light-mode .astronaut-card[data-status="eva"] { border-top-color: #0D9488 !important; }
+        body.light-mode .astronaut-card[data-status="mission"] { border-top-color: #6D28D9 !important; }
+        body.light-mode .astronaut-card[data-status="repos"] { border-top-color: #D97706 !important; }
+
+        body.light-mode .crew-privacy-note {
+            background: rgba(13, 148, 136, 0.10) !important;
+            color: #0F766E !important;
+            border-color: rgba(13, 148, 136, 0.30) !important;
+        }
+
+        body.light-mode .status-pill.eva {
+            background: rgba(13, 148, 136, 0.12) !important;
+            color: #0F766E !important;
+            border-color: rgba(13, 148, 136, 0.35) !important;
+        }
+
+        body.light-mode .status-pill.mission {
+            background: rgba(109, 40, 217, 0.12) !important;
+            color: #5B21B6 !important;
+            border-color: rgba(109, 40, 217, 0.35) !important;
+        }
+
+        body.light-mode .status-pill.repos {
+            background: rgba(217, 119, 6, 0.12) !important;
+            color: #B45309 !important;
+            border-color: rgba(217, 119, 6, 0.35) !important;
+        }
+
+        body.light-mode .astronaut-details {
+            background: #F6F7FC !important;
+            border-color: rgba(73, 44, 120, 0.14) !important;
+        }
+
+        body.light-mode .detail-value.mono {
+            color: #047857 !important;
+            font-weight: 600;
+        }
+
+        body.light-mode .filter-btn {
+            background: #F4F1FC !important;
+            color: #3D425B !important;
+            border-color: rgba(73, 44, 120, 0.22) !important;
+        }
+
+        body.light-mode .filter-btn.active,
+        body.light-mode .filter-btn:hover {
+            background: #6D28D9 !important;
+            color: #FFFFFF !important;
+            border-color: #6D28D9 !important;
+        }
+
         @media (max-width: 1020px) {
             .crew-cards-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -214,9 +287,6 @@
                     ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
                 </span>
             </div>
-            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
-                Forcer liaison nominale
-            </button>
         </div>
     </div>
 
@@ -242,7 +312,7 @@
                 <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
                 <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
                 <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
-                <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
+                <li><a href="equipage.html" class="active"><i data-lucide="users"></i> Équipage</a></li>
             </ul>
         </nav>
 
@@ -256,8 +326,8 @@
     </header>
 
     <div class="com-restore-bar">
-        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
-            Mode auto (décroissance tempête)
+        <button type="button" class="com-toggle-btn" id="toggle-degrad-btn">
+            Simuler mode COM-DEGRAD
         </button>
     </div>
 
@@ -265,7 +335,7 @@
     <main class="main-container">
         <section class="page-header-box">
             <div class="eyebrow">
-                <i data-lucide="users"></i> TÉLÉMÉTRIE ÉQUIPAGE · MISSION ODYSSÉE IV
+                <i data-lucide="users"></i> <span class="corrupt-text" data-clean="Télémétrie Équipage · Mission Odyssée IV">Télémétrie Équipage · Mission Odyssée IV</span>
             </div>
             <h1 class="glitch-target" data-text="Statut de l'équipage en temps réel">
                 Statut de l'équipage en temps réel
@@ -475,8 +545,7 @@
         // --- 2. TEMPÊTE SOLAIRE & COMPTE À REBOURS MISSION ---
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
         const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
-        const disableDegradBtn = document.getElementById("disable-degrad-btn");
-        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
         const bannerStormEta = document.getElementById("banner-storm-eta");
 
         function formatDuration(ms) {
@@ -498,31 +567,45 @@
                 if (override === "off") sessionStorage.removeItem("alterra_com_override");
                 const manualTest = override === "on";
                 document.body.classList.toggle("com-degrad", manualTest);
+                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
                 if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
-                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                if (!manualTest) {
+                    document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
+                }
                 return;
             }
 
             const shouldBeDegraded = override !== "off";
             document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
             if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
-            enableDegradBtn.textContent = "Revenir au mode auto (décroissance)";
+            if (!shouldBeDegraded) {
+                document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
+            }
         }
 
-        disableDegradBtn.addEventListener("click", () => {
-            sessionStorage.setItem("alterra_com_override", "off");
+        toggleDegradBtn.addEventListener("click", () => {
+            const isCurrentlyDegraded = document.body.classList.contains("com-degrad");
+            sessionStorage.setItem("alterra_com_override", isCurrentlyDegraded ? "off" : "on");
             syncSolarStormState();
         });
 
-        enableDegradBtn.addEventListener("click", () => {
-            const now = Date.now();
-            if (now >= STORM_START_MS && now < STORM_END_MS) {
-                sessionStorage.removeItem("alterra_com_override");
-            } else {
-                sessionStorage.setItem("alterra_com_override", "on");
+        const glitchChars = "#%01?/@*§$!&▓▒░";
+        setInterval(() => {
+            if (!document.body.classList.contains("com-degrad")) return;
+            const targets = Array.from(document.querySelectorAll(".corrupt-text"));
+            if (!targets.length) return;
+            const el = targets[Math.floor(Math.random() * targets.length)];
+            const clean = el.dataset.clean;
+            let arr = clean.split("");
+            const numChanges = Math.max(1, Math.floor(clean.length * 0.12));
+            for (let i = 0; i < numChanges; i++) {
+                const pos = Math.floor(Math.random() * arr.length);
+                if (arr[pos] !== " ") arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
             }
-            syncSolarStormState();
-        });
+            el.textContent = arr.join("");
+            setTimeout(() => { if (el) el.textContent = el.dataset.clean; }, 200);
+        }, 1500);
 
         const targetDate = new Date("2026-12-04T17:00:00").getTime();
         const countdownEl = document.getElementById("mission-countdown");
@@ -545,5 +628,6 @@
         masterTick();
         setInterval(masterTick, 1000);
     </script>
+    <script src="../assets/js/theme-toggle.js"></script>
 </body>
 </html>

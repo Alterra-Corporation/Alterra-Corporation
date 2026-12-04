@@ -5,9 +5,120 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Journal de bord technique — Alterra Corporation</title>
     <link rel="stylesheet" href="../assets/css/font.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=21">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="stylesheet" href="../assets/css/light-mode.css">
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .com-restore-bar {
+            position: fixed !important;
+            bottom: 20px !important;
+            right: 24px !important;
+            z-index: 9999 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        body.com-degrad .com-restore-bar { display: block !important; }
+        .com-alert-banner .com-toggle-btn { display: none !important; }
+
+        /* =========================================================
+           HARMONISATION MODE CLAIR — JOURNAL DE BORD TECHNIQUE
+           ========================================================= */
+        body.light-mode .auth-card {
+            background: #FFFFFF !important;
+            border-color: rgba(73, 44, 120, 0.20) !important;
+            color: #141226 !important;
+        }
+
+        body.light-mode .auth-icon {
+            background: rgba(109, 40, 217, 0.10) !important;
+            border-color: rgba(109, 40, 217, 0.28) !important;
+            color: #6D28D9 !important;
+        }
+
+        body.light-mode .auth-input-wrapper input {
+            background: #F6F7FC !important;
+            border-color: rgba(73, 44, 120, 0.24) !important;
+            color: #141226 !important;
+        }
+
+        body.light-mode .auth-input-wrapper input:focus {
+            border-color: #6D28D9 !important;
+            background: #FFFFFF !important;
+        }
+
+        body.light-mode .toggle-pwd-btn {
+            color: #5C6280 !important;
+        }
+
+        body.light-mode .telemetry-bar,
+        body.light-mode .incident-card,
+        body.light-mode .detail-box {
+            background: #FFFFFF !important;
+            border-color: rgba(73, 44, 120, 0.16) !important;
+        }
+
+        body.light-mode .detail-box {
+            background: #F6F7FC !important;
+        }
+
+        body.light-mode .text-lilac { color: #6D28D9 !important; }
+        body.light-mode .text-teal { color: #0F766E !important; }
+        body.light-mode .text-amber { color: #B45309 !important; }
+        body.light-mode .text-emerald { color: #047857 !important; }
+
+        body.light-mode .inc-code {
+            background: rgba(109, 40, 217, 0.10) !important;
+            color: #5B21B6 !important;
+            border-color: rgba(109, 40, 217, 0.25) !important;
+        }
+
+        body.light-mode .grav-low {
+            background: rgba(13, 148, 136, 0.12) !important;
+            color: #0F766E !important;
+        }
+
+        body.light-mode .grav-med {
+            background: rgba(217, 119, 6, 0.14) !important;
+            color: #B45309 !important;
+        }
+
+        body.light-mode .grav-high {
+            background: rgba(220, 38, 38, 0.12) !important;
+            color: #B91C1C !important;
+        }
+
+        body.light-mode .status-done {
+            background: rgba(5, 150, 105, 0.12) !important;
+            color: #047857 !important;
+        }
+
+        body.light-mode .status-progress {
+            background: rgba(217, 119, 6, 0.12) !important;
+            color: #B45309 !important;
+        }
+
+        body.light-mode .status-timeline .step.done {
+            color: #047857 !important;
+        }
+
+        body.light-mode .status-timeline .step.active {
+            color: #6D28D9 !important;
+        }
+
+        body.light-mode .filter-btn {
+            background: #F4F1FC !important;
+            color: #3D425B !important;
+            border-color: rgba(73, 44, 120, 0.22) !important;
+        }
+
+        body.light-mode .filter-btn.active,
+        body.light-mode .filter-btn:hover {
+            background: #6D28D9 !important;
+            color: #FFFFFF !important;
+            border-color: #6D28D9 !important;
+        }
+    </style>
 </head>
 <body>
     <!-- Calques d'interférences électromagnétiques -->
@@ -23,9 +134,6 @@
                     ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Fin estimée dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
                 </span>
             </div>
-            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
-                Forcer liaison nominale
-            </button>
         </div>
     </div>
 
@@ -45,7 +153,7 @@
             <ul>
                 <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
                 <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
-                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="journal.html" class="active"><i data-lucide="activity"></i> Journal de bord</a></li>
                 <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
                 <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
                 <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
@@ -64,10 +172,10 @@
         </div>
     </header>
 
-    <!-- Bouton discret pour réactiver le mode auto ou la simulation -->
+    <!-- Bouton discret unifié en bas à droite -->
     <div class="com-restore-bar">
-        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
-            Mode auto (décroissance tempête)
+        <button type="button" class="com-toggle-btn" id="toggle-degrad-btn">
+            Simuler mode COM-DEGRAD
         </button>
     </div>
 
@@ -189,8 +297,7 @@
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
         const STORM_END_MS = new Date("2026-12-03T22:01:00").getTime();
 
-        const disableDegradBtn = document.getElementById("disable-degrad-btn");
-        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
         const bannerStormEta = document.getElementById("banner-storm-eta");
 
         function formatDuration(ms) {
@@ -212,8 +319,8 @@
                 if (override === "off") sessionStorage.removeItem("alterra_com_override");
                 const manualTest = override === "on";
                 document.body.classList.toggle("com-degrad", manualTest);
+                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
                 if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
-                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
                 if (!manualTest) {
                     document.querySelectorAll(".corrupt-text").forEach(el => {
                         el.textContent = el.dataset.clean;
@@ -224,8 +331,8 @@
 
             const shouldBeDegraded = override !== "off";
             document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
             if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
-            enableDegradBtn.textContent = "Revenir au mode auto (décroissance)";
             if (!shouldBeDegraded) {
                 document.querySelectorAll(".corrupt-text").forEach(el => {
                     el.textContent = el.dataset.clean;
@@ -233,19 +340,9 @@
             }
         }
 
-        disableDegradBtn.addEventListener("click", () => {
-            sessionStorage.setItem("alterra_com_override", "off");
-            syncSolarStormState();
-        });
-
-        enableDegradBtn.addEventListener("click", () => {
-            const now = Date.now();
-            const isStormActiveByTime = now >= STORM_START_MS && now < STORM_END_MS;
-            if (isStormActiveByTime) {
-                sessionStorage.removeItem("alterra_com_override");
-            } else {
-                sessionStorage.setItem("alterra_com_override", "on");
-            }
+        toggleDegradBtn.addEventListener("click", () => {
+            const isCurrentlyDegraded = document.body.classList.contains("com-degrad");
+            sessionStorage.setItem("alterra_com_override", isCurrentlyDegraded ? "off" : "on");
             syncSolarStormState();
         });
 
@@ -568,5 +665,6 @@
         tick();
         setInterval(tick, 1000);
     </script>
+    <script src="../assets/js/theme-toggle.js"></script>
 </body>
 </html>

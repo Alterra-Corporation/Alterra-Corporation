@@ -7,8 +7,21 @@
     <link rel="stylesheet" href="assets/css/font.css">
     <link rel="stylesheet" href="assets/css/styles.css?v=25">
     <link rel="stylesheet" href="assets/css/alerte-veille.css">
+    <link rel="stylesheet" href="assets/css/light-mode.css">
     <link rel="icon" href="assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .com-restore-bar {
+            position: fixed !important;
+            bottom: 20px !important;
+            right: 24px !important;
+            z-index: 9999 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        body.com-degrad .com-restore-bar { display: block !important; }
+        .com-alert-banner .com-toggle-btn { display: none !important; }
+    </style>
 </head>
 <body>
     <!-- Calques d'interférences électromagnétiques -->
@@ -24,9 +37,6 @@
                     ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
                 </span>
             </div>
-            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
-                Forcer liaison nominale
-            </button>
         </div>
     </div>
 
@@ -65,10 +75,10 @@
         </div>
     </header>
 
-    <!-- Bouton discret pour réactiver le mode auto ou la simulation -->
+    <!-- Bouton fixe unique en bas à droite pour basculer le mode COM-DEGRAD -->
     <div class="com-restore-bar">
-        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
-            Mode auto (décroissance tempête)
+        <button type="button" class="com-toggle-btn" id="toggle-degrad-btn">
+            Simuler mode COM-DEGRAD
         </button>
     </div>
 
@@ -138,6 +148,13 @@
             </div>
 
             <div class="modules-grid">
+                <a href="html/dashboard.html" class="module-card">
+                    <div class="module-icon lilac"><i data-lucide="layout-dashboard"></i></div>
+                    <h3 class="corrupt-text" data-clean="Tableau de bord synthétique">Tableau de bord synthétique</h3>
+                    <p>Vue exécutive de la mission, indicateurs clés, avancement global (94 %) et santé des systèmes.</p>
+                    <span class="module-link">Ouvrir la synthèse <i data-lucide="arrow-right"></i></span>
+                </a>
+
                 <a href="html/eva.html" class="module-card">
                     <div class="module-icon teal"><i data-lucide="navigation"></i></div>
                     <h3 class="corrupt-text" data-clean="Suivi EVA en direct">Suivi EVA en direct</h3>
@@ -150,6 +167,13 @@
                     <h3 class="corrupt-text" data-clean="Découverte & Signal 47s">Découverte & Signal 47s</h3>
                     <p>Visualiseur oscilloscopique du signal cristallin, chronologie scientifique et Protocole NOVA.</p>
                     <span class="module-link">Explorer la découverte <i data-lucide="arrow-right"></i></span>
+                </a>
+
+                <a href="html/decodeur.html" class="module-card">
+                    <div class="module-icon teal"><i data-lucide="binary"></i></div>
+                    <h3 class="corrupt-text" data-clean="Décodeur du message (4,7s)">Décodeur du message (4,7s)</h3>
+                    <p>Outil interactif de décodage progressif de la séquence accélérée captée dans le Secteur 7.</p>
+                    <span class="module-link">Lancer le décodeur <i data-lucide="arrow-right"></i></span>
                 </a>
 
                 <a href="html/fact-checking.html" class="module-card">
@@ -166,32 +190,18 @@
                     <span class="module-link">Consulter le bulletin <i data-lucide="arrow-right"></i></span>
                 </a>
 
+                <a href="html/equipage.html" class="module-card">
+                    <div class="module-icon amber"><i data-lucide="users"></i></div>
+                    <h3 class="corrupt-text" data-clean="Statut de l'équipage">Statut de l'équipage</h3>
+                    <p>Suivez en direct l'affectation et le dernier signe de vie horodaté des 6 membres de l'Odyssée IV.</p>
+                    <span class="module-link">Voir l'équipage <i data-lucide="arrow-right"></i></span>
+                </a>
+
                 <a href="html/journal.html" class="module-card">
                     <div class="module-icon lilac"><i data-lucide="activity"></i></div>
                     <h3 class="corrupt-text" data-clean="Journal de bord technique">Journal de bord technique</h3>
                     <p>Suivi transparent des opérations de maintenance, de la tempête EVT-04 et du point d'étape EVT-05.</p>
                     <span class="module-link">Voir les rapports <i data-lucide="arrow-right"></i></span>
-                </a>
-
-                <a href="html/galerie.html" class="module-card">
-                    <div class="module-icon teal"><i data-lucide="image"></i></div>
-                    <h3 class="corrupt-text" data-clean="Galerie & Premières images">Galerie & Premières images</h3>
-                    <p>Les clichés haute résolution transmis lors du survol basse altitude de la zone Alpha.</p>
-                    <span class="module-link">Parcourir la galerie <i data-lucide="arrow-right"></i></span>
-                </a>
-
-                <a href="html/hero.html" class="module-card">
-                    <div class="module-icon amber"><i data-lucide="users"></i></div>
-                    <h3 class="corrupt-text" data-clean="L'équipage & Nos Héros">L'équipage & Nos Héros</h3>
-                    <p>Découvrez les femmes et les hommes qui mènent cette expédition scientifique à 1 400 années-lumière.</p>
-                    <span class="module-link">Rencontrer l'équipe <i data-lucide="arrow-right"></i></span>
-                </a>
-
-                <a href="html/postes.html" class="module-card">
-                    <div class="module-icon coral"><i data-lucide="radio"></i></div>
-                    <h3 class="corrupt-text" data-clean="Postes & Transmissions">Postes & Transmissions</h3>
-                    <p>Suivez les communiqués officiels du Centre de Contrôle et les bulletins de la cellule au sol.</p>
-                    <span class="module-link">Consulter les postes <i data-lucide="arrow-right"></i></span>
                 </a>
             </div>
         </section>
@@ -322,12 +332,11 @@
             renderSignalWatch();
         })();
 
-        // --- 1. FENÊTRE TEMPORELLE DE LA TEMPÊTE SOLAIRE EVT-04 (DÉCROISSANCE EVT-05) ---
+        // --- 1. GESTION UNIFIÉE DU MODE COM-DEGRAD ---
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
         const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
 
-        const disableDegradBtn = document.getElementById("disable-degrad-btn");
-        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
         const bannerStormEta = document.getElementById("banner-storm-eta");
         const briefStatusBadge = document.getElementById("brief-status-badge");
         const briefBandwidth = document.getElementById("brief-bandwidth");
@@ -345,6 +354,7 @@
         function setDegradedUI(isActive, remainingMs) {
             if (isActive) {
                 document.body.classList.add("com-degrad");
+                toggleDegradBtn.textContent = "Forcer liaison nominale";
                 if (bannerStormEta) {
                     bannerStormEta.textContent = remainingMs > 0 ? formatDuration(remainingMs) : "Simulation manuelle";
                 }
@@ -359,6 +369,7 @@
                 }
             } else {
                 document.body.classList.remove("com-degrad");
+                toggleDegradBtn.textContent = "Simuler mode COM-DEGRAD";
                 if (briefStatusBadge) briefStatusBadge.textContent = "Nominal · En orbite";
                 if (briefBandwidth) {
                     briefBandwidth.textContent = "100 % (Nominale)";
@@ -381,37 +392,22 @@
             const override = sessionStorage.getItem("alterra_com_override");
 
             if (!isStormActiveByTime) {
-                if (override === "off") {
-                    sessionStorage.removeItem("alterra_com_override");
-                }
+                if (override === "off") sessionStorage.removeItem("alterra_com_override");
                 const manualTest = override === "on";
                 setDegradedUI(manualTest, 0);
-                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
                 return;
             }
 
             const shouldBeDegraded = override !== "off";
             setDegradedUI(shouldBeDegraded, remainingMs);
-            enableDegradBtn.textContent = "Revenir au mode auto (décroissance)";
         }
 
-        disableDegradBtn.addEventListener("click", () => {
-            sessionStorage.setItem("alterra_com_override", "off");
+        toggleDegradBtn.addEventListener("click", () => {
+            const isCurrentlyDegraded = document.body.classList.contains("com-degrad");
+            sessionStorage.setItem("alterra_com_override", isCurrentlyDegraded ? "off" : "on");
             syncSolarStormState();
         });
 
-        enableDegradBtn.addEventListener("click", () => {
-            const now = Date.now();
-            const isStormActiveByTime = now >= STORM_START_MS && now < STORM_END_MS;
-            if (isStormActiveByTime) {
-                sessionStorage.removeItem("alterra_com_override");
-            } else {
-                sessionStorage.setItem("alterra_com_override", "on");
-            }
-            syncSolarStormState();
-        });
-
-        // Corruption de texte atténuée (phase de décroissance)
         const glitchChars = "#%01?/@*§$!&▓▒░";
         setInterval(() => {
             if (!document.body.classList.contains("com-degrad")) return;
@@ -466,5 +462,6 @@
         masterTick();
         setInterval(masterTick, 1000);
     </script>
+    <script src="assets/js/theme-toggle.js"></script>
 </body>
 </html>

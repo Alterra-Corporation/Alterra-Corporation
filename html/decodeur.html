@@ -6,12 +6,10 @@
     <title>Décodeur du Message (Séquence 4,7s) — Alterra Corporation · Odyssée IV</title>
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="stylesheet" href="../assets/css/light-mode.css">
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        /* =========================================================
-           EVT13-C — DÉCODEUR INTERACTIF DU MESSAGE (47s -> 4,7s)
-           ========================================================= */
         .com-restore-bar {
             position: fixed !important;
             bottom: 20px !important;
@@ -82,7 +80,11 @@
             margin-right: 6px;
         }
 
-        /* Grille principale : Oscilloscope 4,7s + Étapes de décodage */
+        .freq-shift-sub {
+            font-size: 0.72rem;
+            color: #CB85FF;
+        }
+
         .decoder-workspace {
             display: grid;
             grid-template-columns: 1.2fr 1fr;
@@ -126,7 +128,13 @@
             color: var(--brand-lilac);
         }
 
-        /* Canvas séquence 4,7s */
+        .dec-progress-tag {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: #5EEAD4;
+            font-weight: 600;
+        }
+
         .seq-canvas-box {
             position: relative;
             background: #060e14;
@@ -154,7 +162,6 @@
             pointer-events: none;
         }
 
-        /* Matrice hexadécimale / binaire en cours de décodage */
         .matrix-stream {
             background: #060e14;
             border: 1px solid var(--border-hairline);
@@ -176,7 +183,6 @@
             border-radius: 4px;
         }
 
-        /* Étapes interactives de décodage */
         .steps-stack {
             display: flex;
             flex-direction: column;
@@ -226,7 +232,7 @@
             font-size: 0.68rem;
             padding: 3px 8px;
             border-radius: 5px;
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(128, 128, 128, 0.12);
             color: var(--text-muted);
         }
 
@@ -254,6 +260,14 @@
             accent-color: var(--brand-lilac);
         }
 
+        .step1-readout {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: #5EEAD4;
+            min-width: 48px;
+            font-weight: 600;
+        }
+
         .step-action-btn {
             background: rgba(203, 133, 255, 0.16);
             border: 1px solid var(--brand-lilac);
@@ -275,7 +289,6 @@
             cursor: not-allowed;
         }
 
-        /* Révélation finale du message + Protocole NOVA */
         .revealed-message-box {
             background: radial-gradient(circle at 50% 0%, rgba(94, 234, 212, 0.14), transparent 70%),
                         #071118;
@@ -297,6 +310,12 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        .revealed-nova-tag {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: #5EEAD4;
+        }
+
         .decoded-output-banner {
             background: rgba(94, 234, 212, 0.08);
             border-left: 4px solid #5EEAD4;
@@ -316,6 +335,13 @@
             font-size: 1.05rem;
             color: #F8FAFC;
             line-height: 1.6;
+        }
+
+        .revealed-summary-text {
+            font-size: 0.9rem;
+            color: #CBD5E1;
+            line-height: 1.65;
+            margin: 0;
         }
 
         .hypotheses-grid {
@@ -353,22 +379,109 @@
             line-height: 1.5;
         }
 
+        /* =========================================================
+           HARMONISATION MODE CLAIR — DÉCODEUR SECTEUR 7
+           ========================================================= */
+        body.light-mode .decoder-hero {
+            border-top-color: #0D9488 !important;
+        }
+
+        body.light-mode .freq-shift-badge {
+            background: #F4F1FC !important;
+            border-color: rgba(109, 40, 217, 0.28) !important;
+        }
+
+        body.light-mode .freq-shift-label {
+            color: #5C6280 !important;
+        }
+
+        body.light-mode .freq-shift-values {
+            color: #0F766E !important;
+        }
+
+        body.light-mode .freq-shift-values s {
+            color: #DC2626 !important;
+        }
+
+        body.light-mode .freq-shift-sub {
+            color: #5B21B6 !important;
+            font-weight: 600;
+        }
+
+        body.light-mode .dec-progress-tag,
+        body.light-mode .step1-readout {
+            color: #0F766E !important;
+        }
+
+        body.light-mode .seq-canvas-box {
+            background: #F4F6FB !important;
+            border-color: rgba(73, 44, 120, 0.25) !important;
+        }
+
+        body.light-mode .seq-hud {
+            color: #5B21B6 !important;
+        }
+
+        body.light-mode .matrix-stream {
+            background: #F4F6FB !important;
+            border-color: rgba(73, 44, 120, 0.22) !important;
+            color: #2B3048 !important;
+        }
+
+        body.light-mode .matrix-stream .decoded-token {
+            background: rgba(13, 148, 136, 0.14) !important;
+            color: #0F766E !important;
+        }
+
+        body.light-mode .decode-step.done {
+            border-left-color: #059669 !important;
+        }
+
+        body.light-mode .decode-step.done .step-badge {
+            background: rgba(5, 150, 105, 0.14) !important;
+            color: #047857 !important;
+        }
+
+        body.light-mode .revealed-message-box {
+            background: radial-gradient(circle at 50% 0%, rgba(13, 148, 136, 0.10), transparent 70%),
+                        #FFFFFF !important;
+            border-color: rgba(13, 148, 136, 0.35) !important;
+        }
+
+        body.light-mode .revealed-nova-tag {
+            color: #0F766E !important;
+            font-weight: 600;
+        }
+
+        body.light-mode .decoded-output-banner {
+            background: rgba(13, 148, 136, 0.08) !important;
+            border-left-color: #0D9488 !important;
+        }
+
+        body.light-mode .decoded-output-banner .seq-label {
+            color: #0F766E !important;
+            font-weight: 600;
+        }
+
+        body.light-mode .decoded-output-banner .seq-content {
+            color: #141226 !important;
+            font-weight: 600;
+        }
+
+        body.light-mode .revealed-summary-text {
+            color: #3D425B !important;
+        }
+
         @media (max-width: 960px) {
-            .decoder-workspace {
-                grid-template-columns: 1fr;
-            }
-            .hypotheses-grid {
-                grid-template-columns: 1fr;
-            }
+            .decoder-workspace { grid-template-columns: 1fr; }
+            .hypotheses-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <!-- Calques d'interférences électromagnétiques -->
     <div class="static-noise-overlay" aria-hidden="true"></div>
     <div class="scan-tear-bar" aria-hidden="true"></div>
 
-    <!-- Bandeau d'alerte Tempête Solaire -->
     <div class="com-alert-banner" role="alert">
         <div class="com-alert-inner">
             <div class="com-alert-text">
@@ -380,7 +493,6 @@
         </div>
     </div>
 
-    <!-- EN-TÊTE -->
     <header class="header">
         <a href="../index.html" class="header-brand">
             <div class="logo-wrapper">
@@ -399,7 +511,7 @@
                 <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
                 <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
                 <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
-                <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
+                <li><a href="decodeur.html" class="active"><i data-lucide="binary"></i> Décodeur</a></li>
                 <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
                 <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
                 <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
@@ -415,16 +527,13 @@
         </div>
     </header>
 
-    <!-- Bouton fixe unique en bas à droite -->
     <div class="com-restore-bar">
         <button type="button" class="com-toggle-btn" id="toggle-degrad-btn">
             Simuler mode COM-DEGRAD
         </button>
     </div>
 
-    <!-- CONTENU PRINCIPAL -->
     <main class="main-container">
-        <!-- EN-TÊTE DE MISSION EVT13-C -->
         <section class="decoder-hero">
             <div>
                 <div class="eyebrow">
@@ -443,17 +552,15 @@
                 <div class="freq-shift-values">
                     <s>47,0 s</s> → 4,70 s (×10)
                 </div>
-                <span style="font-size: 0.72rem; color: var(--brand-lilac);">● Trame structurée détectée</span>
+                <span class="freq-shift-sub">● Trame structurée détectée</span>
             </div>
         </section>
 
-        <!-- ESPACE DE TRAVAIL : VISUALISATION 4,7s + ÉTAPES DE DÉCODAGE -->
         <section class="decoder-workspace">
-            <!-- GAUCHE : VISUALISATION TEMPS RÉEL DE LA SÉQUENCE 4,7s -->
             <div class="dec-panel">
                 <div class="dec-panel-head">
                     <h2><i data-lucide="activity"></i> Séquence accélérée (cycle 4,7 s)</h2>
-                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #5EEAD4;" id="decode-progress-label">PROGRESSION : 0 %</span>
+                    <span class="dec-progress-tag" id="decode-progress-label">PROGRESSION : 0 %</span>
                 </div>
 
                 <div class="seq-canvas-box">
@@ -474,17 +581,15 @@
                 </div>
             </div>
 
-            <!-- DROITE : MÉCANISME DE DÉCODAGE PROGRESSIF (4 ÉTAPES) -->
             <div class="dec-panel">
                 <div class="dec-panel-head">
                     <h2><i data-lucide="sliders"></i> Protocole de décodage progressif</h2>
-                    <button type="button" class="step-action-btn" id="reset-decoder-btn" style="background: transparent; border-color: var(--border-strong); font-size: 0.68rem;">
+                    <button type="button" class="step-action-btn" id="reset-decoder-btn" style="font-size: 0.68rem;">
                         Réinitialiser
                     </button>
                 </div>
 
                 <div class="steps-stack">
-                    <!-- ÉTAPE 1 -->
                     <div class="decode-step active" id="step-card-1">
                         <div class="step-top">
                             <span class="step-title">Étape 1 · Verrouillage sur la période 4,7 s</span>
@@ -493,12 +598,11 @@
                         <p class="step-desc">Ajustez le modulateur temporel sur <strong>4,7 s</strong> pour synchroniser les impulsions rapprochées.</p>
                         <div class="step-control-row">
                             <input type="range" class="step-slider" id="step1-slider" min="1.0" max="10.0" step="0.1" value="8.2">
-                            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: #5EEAD4; min-width: 48px;" id="step1-val">8.2 s</span>
+                            <span class="step1-readout" id="step1-val">8.2 s</span>
                             <button type="button" class="step-action-btn" id="step1-btn">Verrouiller 4,7 s</button>
                         </div>
                     </div>
 
-                    <!-- ÉTAPE 2 -->
                     <div class="decode-step locked" id="step-card-2">
                         <div class="step-top">
                             <span class="step-title">Étape 2 · Filtrage des résidus solaires (EVT-04)</span>
@@ -510,7 +614,6 @@
                         </div>
                     </div>
 
-                    <!-- ÉTAPE 3 -->
                     <div class="decode-step locked" id="step-card-3">
                         <div class="step-top">
                             <span class="step-title">Étape 3 · Segmentation des groupes harmoniques</span>
@@ -522,7 +625,6 @@
                         </div>
                     </div>
 
-                    <!-- ÉTAPE 4 -->
                     <div class="decode-step locked" id="step-card-4">
                         <div class="step-top">
                             <span class="step-title">Étape 4 · Reconstitution de la séquence finale</span>
@@ -537,11 +639,10 @@
             </div>
         </section>
 
-        <!-- SECTION DE RÉVÉLATION FINALE + HYPOTHÈSES PROTOCOLE NOVA -->
         <section class="revealed-message-box" id="revealed-message-box" aria-live="polite">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                 <span class="eyebrow" style="margin: 0;"><i data-lucide="check-circle"></i> SÉQUENCE RECONSTITUÉE · VALIDATION CCA</span>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #5EEAD4;">PROTOCOLE NOVA · ANALYSE PRUDENTE</span>
+                <span class="revealed-nova-tag">PROTOCOLE NOVA · ANALYSE PRUDENTE</span>
             </div>
 
             <div class="decoded-output-banner">
@@ -551,7 +652,7 @@
                 </div>
             </div>
 
-            <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; margin: 0;">
+            <p class="revealed-summary-text">
                 La séquence répétée toutes les <strong>4,7 secondes</strong> ne contient pas de langage articulé, mais une <strong>signature mathématique ordonnée</strong> (suite des six premiers nombres premiers suivie d'un repère géométrique pointant vers le sous-sol immédiat de l'anomalie S7-X). Conformément au <strong>Protocole NOVA</strong>, le Centre de Contrôle Aurora présente les trois hypothèses scientifiques actuellement à l'étude :
             </p>
 
@@ -598,11 +699,10 @@
     <script>
         lucide.createIcons();
 
-        // --- 1. OSCILLOSCOPE SÉQUENCE 4,7 SECONDES (EVT13-C) ---
         const canvas = document.getElementById("decoder-canvas");
         const ctx = canvas.getContext("2d");
         const seqCycleTimerEl = document.getElementById("seq-cycle-timer");
-        let decodeStage = 0; // 0 à 4
+        let decodeStage = 0;
         let tSim = 0;
         let prevTs = performance.now();
 
@@ -611,6 +711,7 @@
             prevTs = nowTs;
             tSim += dt;
 
+            const isLight = document.body.classList.contains("light-mode");
             const cycle = 4.7;
             const pos = tSim % cycle;
             seqCycleTimerEl.textContent = `CYCLE : ${(cycle - pos).toFixed(2)} s`;
@@ -619,27 +720,28 @@
             const h = canvas.height;
             const mid = h / 2;
 
-            ctx.fillStyle = "#060e14";
+            ctx.fillStyle = isLight ? "#F4F6FB" : "#060e14";
             ctx.fillRect(0, 0, w, h);
 
-            ctx.strokeStyle = "rgba(94, 234, 212, 0.08)";
+            ctx.strokeStyle = isLight ? "rgba(73, 44, 120, 0.08)" : "rgba(94, 234, 212, 0.08)";
             ctx.lineWidth = 1;
             for (let x = 0; x < w; x += 40) {
                 ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
             }
 
             ctx.beginPath();
-            ctx.lineWidth = 2.3;
-            ctx.strokeStyle = decodeStage >= 3 ? "#5EEAD4" : "#CB85FF";
+            ctx.lineWidth = 2.4;
+            if (isLight) {
+                ctx.strokeStyle = decodeStage >= 3 ? "#0F766E" : "#6D28D9";
+            } else {
+                ctx.strokeStyle = decodeStage >= 3 ? "#5EEAD4" : "#CB85FF";
+            }
 
-            // Plus decodeStage avance, plus le bruit diminue et les impulsions carrées apparaissent
             const noiseAmp = Math.max(2, 22 - decodeStage * 5.5);
             const pulseSharpness = 1 + decodeStage * 1.4;
 
             for (let x = 0; x < w; x++) {
                 const nx = x / w;
-                const phase = (nx * 4.7 + tSim) % 4.7;
-                // Paquets d'impulsions structurées (2, 3, 5...)
                 const packet = Math.sin(nx * 28 - tSim * 6) > 0.45 ? 36 * (pulseSharpness / 4) : 0;
                 const noise = (Math.sin(nx * 130 + tSim * 25) + Math.cos(nx * 87 - tSim * 19)) * (noiseAmp * 0.45);
                 const y = mid - (packet + noise);
@@ -652,7 +754,6 @@
         }
         requestAnimationFrame(drawDecoderWave);
 
-        // --- 2. MÉCANISME DE DÉCODAGE PROGRESSIF EN 4 ÉTAPES ---
         const step1Slider = document.getElementById("step1-slider");
         const step1Val = document.getElementById("step1-val");
         const step1Btn = document.getElementById("step1-btn");
@@ -740,7 +841,6 @@
             });
         });
 
-        // --- 3. BOUTON FIXE COM-DEGRAD & COMPTE À REBOURS MISSION ---
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
         const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
         const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
@@ -802,5 +902,6 @@
         masterTick();
         setInterval(masterTick, 1000);
     </script>
+    <script src="../assets/js/theme-toggle.js"></script>
 </body>
 </html>

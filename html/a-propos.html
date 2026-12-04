@@ -6,9 +6,21 @@
     <title>À propos — Alterra Corporation · Mission Odyssée IV</title>
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="stylesheet" href="../assets/css/light-mode.css">
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        .com-restore-bar {
+            position: fixed !important;
+            bottom: 20px !important;
+            right: 24px !important;
+            z-index: 9999 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        body.com-degrad .com-restore-bar { display: block !important; }
+        .com-alert-banner .com-toggle-btn { display: none !important; }
+
         /* =========================================================
            MISE EN PAGE SPÉCIFIQUE : À PROPOS
            ========================================================= */
@@ -180,6 +192,29 @@
             line-height: 1.55;
         }
 
+        /* Harmonisation Mode Clair */
+        body.light-mode .about-card,
+        body.light-mode .pillar-card,
+        body.light-mode .ground-member-card {
+            background: #FFFFFF !important;
+            border-color: rgba(73, 44, 120, 0.16) !important;
+        }
+
+        body.light-mode .specs-list li {
+            background: #F6F7FC !important;
+            border-color: rgba(73, 44, 120, 0.16) !important;
+        }
+
+        body.light-mode .member-avatar {
+            background: rgba(109, 40, 217, 0.12) !important;
+            border-color: rgba(109, 40, 217, 0.30) !important;
+            color: #5B21B6 !important;
+        }
+
+        body.light-mode .member-role {
+            color: #C2410C !important;
+        }
+
         @media (max-width: 1050px) {
             .about-grid-2 {
                 grid-template-columns: 1fr;
@@ -216,9 +251,6 @@
                     ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
                 </span>
             </div>
-            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
-                Forcer liaison nominale
-            </button>
         </div>
     </div>
 
@@ -257,10 +289,10 @@
         </div>
     </header>
 
-    <!-- Bouton discret pour réactiver le mode auto ou la simulation -->
+    <!-- Bouton flottant contrôle liaison -->
     <div class="com-restore-bar">
-        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
-            Mode auto (décroissance tempête)
+        <button type="button" class="com-toggle-btn" id="toggle-degrad-btn">
+            Simuler mode COM-DEGRAD
         </button>
     </div>
 
@@ -345,7 +377,7 @@
                     <h2 class="glitch-target" data-text="L'équipe au sol · Centre de Contrôle">L'équipe au sol · Centre de Contrôle</h2>
                     <p>Les 7 membres de la Cellule de Communication d'Alterra Corporation mobilisés sur Terre.</p>
                 </div>
-                <a href="hero.html" class="btn-secondary">
+                <a href="equipage.html" class="btn-secondary">
                     <i data-lucide="users"></i> Voir l'équipage spatial (6)
                 </a>
             </div>
@@ -471,8 +503,7 @@
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
         const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
 
-        const disableDegradBtn = document.getElementById("disable-degrad-btn");
-        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
         const bannerStormEta = document.getElementById("banner-storm-eta");
 
         function formatDuration(ms) {
@@ -497,7 +528,7 @@
                 const manualTest = override === "on";
                 document.body.classList.toggle("com-degrad", manualTest);
                 if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
-                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
                 if (!manualTest) {
                     document.querySelectorAll(".corrupt-text").forEach(el => {
                         el.textContent = el.dataset.clean;
@@ -509,7 +540,7 @@
             const shouldBeDegraded = override !== "off";
             document.body.classList.toggle("com-degrad", shouldBeDegraded);
             if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
-            enableDegradBtn.textContent = "Revenir au mode auto (décroissance)";
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
             if (!shouldBeDegraded) {
                 document.querySelectorAll(".corrupt-text").forEach(el => {
                     el.textContent = el.dataset.clean;
@@ -517,19 +548,9 @@
             }
         }
 
-        disableDegradBtn.addEventListener("click", () => {
-            sessionStorage.setItem("alterra_com_override", "off");
-            syncSolarStormState();
-        });
-
-        enableDegradBtn.addEventListener("click", () => {
-            const now = Date.now();
-            const isStormActiveByTime = now >= STORM_START_MS && now < STORM_END_MS;
-            if (isStormActiveByTime) {
-                sessionStorage.removeItem("alterra_com_override");
-            } else {
-                sessionStorage.setItem("alterra_com_override", "on");
-            }
+        toggleDegradBtn.addEventListener("click", () => {
+            const isCurrentlyDegraded = document.body.classList.contains("com-degrad");
+            sessionStorage.setItem("alterra_com_override", isCurrentlyDegraded ? "off" : "on");
             syncSolarStormState();
         });
 
@@ -588,5 +609,6 @@
         masterTick();
         setInterval(masterTick, 1000);
     </script>
+    <script src="../assets/js/theme-toggle.js"></script>
 </body>
 </html>
