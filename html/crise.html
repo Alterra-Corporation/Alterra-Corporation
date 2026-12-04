@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre de Crise & Informations Vérifiées — Alterra Corporation</title>
+    <link rel="stylesheet" href="../assets/css/font.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* =========================================================
+           EVT11-D — CENTRE DE CRISE EN LIGNE (DESIGN SOBRE & CLAIR)
+           ========================================================= */
+        /* Désactivation volontaire des effets visuels parasites sur la page de crise */
+        body.crisis-clean-mode .static-noise-overlay,
+        body.crisis-clean-mode .scan-tear-bar {
+            display: none !important;
+        }
+
+        .crisis-priority-strip {
+            background: rgba(250, 114, 76, 0.12);
+            border: 1px solid rgba(250, 114, 76, 0.45);
+            border-left: 4px solid var(--brand-coral);
+            border-radius: 14px;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .crisis-priority-title {
+            font-family: var(--font-subtitle);
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            margin: 4px 0 0;
+        }
+
+        .crisis-timestamp-badge {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--brand-coral);
+            background: rgba(8, 18, 24, 0.85);
+            border: 1px solid rgba(250, 114, 76, 0.35);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .crisis-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 22px;
+        }
+
+        .crisis-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 24px 26px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .crisis-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .crisis-card-head h2 {
+            font-family: var(--font-subtitle);
+            font-size: 1.08rem;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .crisis-card-head h2 svg {
+            width: 18px;
+            height: 18px;
+            color: #5EEAD4;
+        }
+
+        .time-stamp {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            background: var(--bg-canvas);
+            padding: 4px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--border-hairline);
+        }
+
+        /* Démenti officiel */
+        .official-denial-box {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-strong);
+            border-left: 3px solid #34D399;
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .official-denial-box h3 {
+            font-family: var(--font-subtitle);
+            font-size: 0.98rem;
+            color: #34D399;
+            margin: 0;
+        }
+
+        .official-denial-box p {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* Lecteur vidéo / transmission équipage */
+        .crew-video-frame {
+            position: relative;
+            background: #060e14;
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 16px;
+        }
+
+        .video-hud-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: #5EEAD4;
+            z-index: 2;
+        }
+
+        .video-center-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .video-play-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: rgba(94, 234, 212, 0.16);
+            border: 2px solid #5EEAD4;
+            color: #5EEAD4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .video-play-circle:hover {
+            transform: scale(1.06);
+            background: rgba(94, 234, 212, 0.28);
+        }
+
+        .video-subtitle-bar {
+            background: rgba(6, 14, 20, 0.9);
+            border: 1px solid var(--border-hairline);
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-family: var(--font-body);
+            font-size: 0.84rem;
+            color: var(--text-primary);
+            text-align: center;
+            z-index: 2;
+        }
+
+        .transcript-details {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .transcript-details summary {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--brand-lilac);
+            cursor: pointer;
+        }
+
+        /* Liste des preuves horodatées */
+        .proof-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .proof-item {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .proof-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+        }
+
+        .proof-code {
+            color: #5EEAD4;
+            font-weight: 600;
+        }
+
+        .proof-time {
+            color: var(--text-muted);
+        }
+
+        .proof-item h3 {
+            font-family: var(--font-subtitle);
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .proof-item p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* FAQ de crise */
+        .crisis-faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .crisis-faq-item {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 14px 18px;
+        }
+
+        .crisis-faq-item h3 {
+            font-family: var(--font-subtitle);
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            margin: 0 0 6px;
+        }
+
+        .crisis-faq-item p {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        @media (max-width: 960px) {
+            .crisis-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="crisis-clean-mode">
+    <!-- EN-TÊTE SOBRE -->
+    <header class="header">
+        <a href="../index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title">ALTERRA</span>
+                <span class="brand-tag">Centre de Crise · Cellule Officielle</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
+                <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
+                <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
+                <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
+                <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
+                <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+        <!-- BANNIÈRE D'ACCÈS PRIORITAIRE -->
+        <section class="crisis-priority-strip" role="region" aria-label="Bulletin officiel de situation">
+            <div>
+                <span class="eyebrow" style="color: var(--brand-coral); margin-bottom: 2px;">
+                    <i data-lucide="shield-alert"></i> BULLETIN OFFICIEL DU CENTRE DE CONTRÔLE AURORA
+                </span>
+                <h1 class="crisis-priority-title">Centre de crise en ligne — Informations vérifiées & démentis officiels</h1>
+            </div>
+            <span class="crisis-timestamp-badge">DERNIÈRE VÉRIFICATION : 04 DÉC. 2026 · 10:40 CET</span>
+        </section>
+
+        <!-- GRILLE PRINCIPALE : DÉMENTI + VIDÉO ÉQUIPAGE -->
+        <section class="crisis-grid">
+            <!-- DÉMENTI OFFICIEL -->
+            <div class="crisis-card">
+                <div class="crisis-card-head">
+                    <h2><i data-lucide="file-check"></i> Démenti officiel d'Alterra Corporation</h2>
+                    <span class="time-stamp">HORODATAGE : 04/12 · 10:15</span>
+                </div>
+
+                <div class="official-denial-box">
+                    <h3>COMMUNIQUÉ DE CLARIFICATION — ÉTAT DE L'ÉQUIPAGE ET DE LA MISSION</h3>
+                    <p>
+                        Face aux rumeurs infondées circulant sur les réseaux sociaux faisant état d'une perte de contrôle de l'<strong>Odyssée IV</strong> ou d'un danger biologique dans le Secteur 7, la direction d'<strong>Alterra Corporation</strong> apporte un démenti formel et catégorique.
+                    </p>
+                    <p>
+                        <strong>1. Intégrité de l'équipage :</strong> Les six membres de la mission sont en parfaite santé. La sortie extravéhiculaire EVA-02 menée par A. Laurent et T. Wong se déroule selon le protocole nominal.
+                    </p>
+                    <p>
+                        <strong>2. Nature du signal (47s) :</strong> La pulsation électromagnétique détectée dans le Secteur 7 correspond à un phénomène géophysique cristallin naturel, sans aucun risque radiologique ou environnemental.
+                    </p>
+                    <p>
+                        <strong>3. Liaison Terre-Orbite :</strong> La tempête solaire EVT-04 est en phase finale de décroissance. Les télémesures et flux vidéo fonctionnent de manière continue.
+                    </p>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="fact-checking.html" class="btn-primary">
+                        <i data-lucide="shield-check"></i> Consulter toutes les vérifications
+                    </a>
+                    <a href="eva.html" class="btn-secondary">
+                        <i data-lucide="navigation"></i> Voir le suivi EVA en direct
+                    </a>
+                </div>
+            </div>
+
+            <!-- VIDÉO / MESSAGE DE L'ÉQUIPAGE -->
+            <div class="crisis-card">
+                <div class="crisis-card-head">
+                    <h2><i data-lucide="video"></i> Transmission vidéo de l'équipage</h2>
+                    <span class="time-stamp">CAPTÉ : 04/12 · 09:58</span>
+                </div>
+
+                <div class="crew-video-frame">
+                    <div class="video-hud-top">
+                        <span>CAM-PASSERELLE-01 · ODYSSÉE IV</span>
+                        <span>00:42 · AUTHENTIFIÉ CCA</span>
+                    </div>
+
+                    <div class="video-center-visual">
+                        <button type="button" class="video-play-circle" id="play-crew-video-btn" aria-label="Lire le message vidéo de l'équipage">
+                            <i data-lucide="play"></i>
+                        </button>
+                        <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-secondary);" id="video-status-label">
+                            Message de la Commandante E. Ripley & Dr M. Patel
+                        </span>
+                    </div>
+
+                    <div class="video-subtitle-bar" id="video-subtitle-bar">
+                        « Ici la passerelle de l'Odyssée IV. Tout est nominal à bord et nos équipes travaillent sereinement. »
+                    </div>
+                </div>
+
+                <details class="transcript-details">
+                    <summary>Lire la transcription horodatée complète</summary>
+                    <p style="margin-top: 8px;">
+                        <strong>[00:00 — Cmdt E. Ripley] :</strong> « Bonjour à toutes et à tous sur Terre, et particulièrement à nos familles. Nous savons que les ralentissements liés à la tempête solaire d'hier ont suscité des inquiétudes. Je vous confirme que l'équipage complet de l'Odyssée IV est sain et sauf. »<br>
+                        <strong>[00:21 — Dr M. Patel] :</strong> « Nos systèmes médicaux et environnementaux sont au vert. L'équipe en sortie dans le Secteur 7 poursuit ses relevés minéraux en toute sécurité. Merci pour votre confiance. »
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <!-- PREUVES HORODATÉES & FAQ DE CRISE -->
+        <section class="crisis-grid">
+            <!-- PREUVES TÉLÉMÉTRIQUES -->
+            <div class="crisis-card">
+                <div class="crisis-card-head">
+                    <h2><i data-lucide="check-square"></i> Preuves & journaux télémétriques</h2>
+                    <span class="time-stamp">ARCHIVES CERTIFIÉES</span>
+                </div>
+
+                <div class="proof-list">
+                    <article class="proof-item">
+                        <div class="proof-top">
+                            <span class="proof-code">PREUVE #01 · TÉLÉMÉTRIE BIOMÉTRIQUE</span>
+                            <span class="proof-time">04/12 · 10:35</span>
+                        </div>
+                        <h3>Constantes vitales nominales des 6 astronautes</h3>
+                        <p>Relevés continus de fréquence cardiaque, pression atmosphérique de cabine (101,3 kPa) et réserves d'oxygène à 98 %.</p>
+                    </article>
+
+                    <article class="proof-item">
+                        <div class="proof-top">
+                            <span class="proof-code">PREUVE #02 · SPECTROMÉTRIE SECTEUR 7</span>
+                            <span class="proof-time">04/12 · 10:28</span>
+                        </div>
+                        <h3>Signature piézoélectrique confirmée (47,002 s)</h3>
+                        <p>Les relevés de T. Wong démontrent une origine minérale naturelle (silicates hydratés), écartant toute menace technologique.</p>
+                    </article>
+
+                    <article class="proof-item">
+                        <div class="proof-top">
+                            <span class="proof-code">PREUVE #03 · DIAGNOSTIC MODULE 3</span>
+                            <span class="proof-time">03/12 · 12:45</span>
+                        </div>
+                        <h3>Capteur thermique remplacé et validé</h3>
+                        <p>Le rapport de maintenance de N. Davis atteste le retour à 100 % des capacités de régulation thermique depuis hier midi.</p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- FAQ D'URGENCE -->
+            <div class="crisis-card">
+                <div class="crisis-card-head">
+                    <h2><i data-lucide="help-circle"></i> FAQ — Réponses aux inquiétudes du public</h2>
+                    <span class="time-stamp">MIS À JOUR : 10:30</span>
+                </div>
+
+                <div class="crisis-faq-list">
+                    <article class="crisis-faq-item">
+                        <h3>Les familles des astronautes sont-elles informées en priorité ?</h3>
+                        <p>Oui. Une cellule dédiée du Centre de Contrôle Aurora maintient un canal direct permanent avec les proches des six membres d'équipage.</p>
+                    </article>
+
+                    <article class="crisis-faq-item">
+                        <h3>Pourquoi certaines pages affichaient-elles des interférences visuelles ?</h3>
+                        <p>La tempête solaire EVT-04 a temporairement perturbé la bande passante terre-orbite. La liaison est désormais stabilisée et cette page reste volontairement épurée pour garantir un accès immédiat aux faits.</p>
+                    </article>
+
+                    <article class="crisis-faq-item">
+                        <h3>Où signaler une fausse information circulant en ligne ?</h3>
+                        <p>Vous pouvez consulter et partager les fiches vérifiées depuis notre page dédiée au <a href="fact-checking.html" style="color: #5EEAD4; text-decoration: underline;">Fact-Checking officiel</a>.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- 1. LECTEUR INTERACTIF DE LA TRANSMISSION VIDÉO ÉQUIPAGE ---
+        const playBtn = document.getElementById("play-crew-video-btn");
+        const subtitleBar = document.getElementById("video-subtitle-bar");
+        const videoStatusLabel = document.getElementById("video-status-label");
+
+        const SUBTITLES_SEQUENCE = [
+            "« Bonjour à toutes et à tous sur Terre, et particulièrement à nos familles. » — Cmdt E. Ripley",
+            "« Nous vous confirmons que les six membres de l'Odyssée IV sont sains et saufs. » — Cmdt E. Ripley",
+            "« Nos systèmes médicaux et environnementaux sont au vert. » — Dr M. Patel",
+            "« L'équipe dans le Secteur 7 poursuit ses relevés minéraux en toute sécurité. » — Dr M. Patel"
+        ];
+
+        let subtitleInterval = null;
+        let isPlaying = false;
+
+        playBtn.addEventListener("click", () => {
+            if (isPlaying) {
+                clearInterval(subtitleInterval);
+                isPlaying = false;
+                playBtn.innerHTML = `<i data-lucide="play"></i>`;
+                videoStatusLabel.textContent = "Transmission en pause · Cliquez pour relire";
+                lucide.createIcons();
+                return;
+            }
+
+            isPlaying = true;
+            let idx = 0;
+            playBtn.innerHTML = `<i data-lucide="pause"></i>`;
+            videoStatusLabel.textContent = "● LECTURE EN COURS · FLUX AUTHENTIFIÉ";
+            subtitleBar.textContent = SUBTITLES_SEQUENCE[0];
+            lucide.createIcons();
+
+            subtitleInterval = setInterval(() => {
+                idx++;
+                if (idx >= SUBTITLES_SEQUENCE.length) {
+                    clearInterval(subtitleInterval);
+                    isPlaying = false;
+                    playBtn.innerHTML = `<i data-lucide="rotate-ccw"></i>`;
+                    videoStatusLabel.textContent = "Fin de la transmission (00:42) · Cliquez pour rejouer";
+                    lucide.createIcons();
+                    return;
+                }
+                subtitleBar.textContent = SUBTITLES_SEQUENCE[idx];
+            }, 3200);
+        });
+
+        // --- 2. COMPTE À REBOURS FIN DE MISSION (4 DÉCEMBRE 2026 À 17H00) ---
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function updateCountdown() {
+            const distance = targetDate - Date.now();
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi EVA en direct — Alterra Corporation · Mission Odyssée IV</title>
+    <link rel="stylesheet" href="../assets/css/font.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* =========================================================
+           EVT08-C — TABLEAU DE BORD & SUIVI EVA EN DIRECT (SECTEUR 7)
+           ========================================================= */
+        .eva-status-banner {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-left: 4px solid #5EEAD4;
+            border-radius: 16px;
+            padding: 22px 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow-card);
+            transition: border-color 0.3s ease;
+        }
+
+        .eva-status-banner[data-eva-state="completed"] {
+            border-left-color: var(--brand-lilac);
+        }
+
+        .eva-live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .eva-beacon {
+            position: relative;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #5EEAD4;
+            flex-shrink: 0;
+        }
+
+        .eva-beacon::after {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid #5EEAD4;
+            animation: evaPulse 1.8s ease-out infinite;
+        }
+
+        .eva-status-banner[data-eva-state="completed"] .eva-beacon {
+            background: var(--brand-lilac);
+        }
+
+        .eva-status-banner[data-eva-state="completed"] .eva-beacon::after {
+            animation: none;
+            opacity: 0;
+        }
+
+        @keyframes evaPulse {
+            0% { transform: scale(0.75); opacity: 0.95; }
+            100% { transform: scale(2.3); opacity: 0; }
+        }
+
+        .eva-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #5EEAD4;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .eva-status-banner[data-eva-state="completed"] .eva-eyebrow {
+            color: var(--brand-lilac);
+        }
+
+        .eva-main-status {
+            font-family: var(--font-subtitle);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .eva-status-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .eva-timer-box {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .eva-timer-box strong {
+            color: #5EEAD4;
+            font-size: 0.92rem;
+        }
+
+        .eva-toggle-state-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            padding: 9px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .eva-toggle-state-btn:hover {
+            background: rgba(203, 133, 255, 0.18);
+            border-color: var(--brand-lilac);
+        }
+
+        /* Grille principale : Carte Secteur 7 + Télémétrie Équipage */
+        .eva-cockpit-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 22px;
+        }
+
+        .eva-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 22px 24px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .panel-title {
+            font-family: var(--font-subtitle);
+            font-size: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+        }
+
+        .panel-title svg {
+            width: 18px;
+            height: 18px;
+            color: var(--brand-lilac);
+        }
+
+        .panel-tag {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            background: var(--bg-canvas);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-hairline);
+        }
+
+        /* Carte tactique SVG du Secteur 7 */
+        .sector-map-wrapper {
+            position: relative;
+            background: #071118;
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .sector-map-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .map-poi {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .map-poi:hover circle.poi-core {
+            r: 8;
+        }
+
+        .map-poi-detail {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-left: 3px solid var(--brand-lilac);
+            border-radius: 10px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .map-poi-detail strong {
+            font-family: var(--font-subtitle);
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .map-poi-detail span {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .map-poi-coords {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: #5EEAD4;
+            background: rgba(94, 234, 212, 0.1);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* Cartes télémétrie combinaison */
+        .suit-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .suit-card {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .suit-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .suit-astronaut {
+            font-family: var(--font-subtitle);
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .suit-role {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .suit-status-pill {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(94, 234, 212, 0.14);
+            color: #5EEAD4;
+            border: 1px solid rgba(94, 234, 212, 0.35);
+        }
+
+        .suit-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .metric-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+
+        .metric-label {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .metric-val {
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Section inférieure : Fil horodaté + Données & Images terrain */
+        .eva-bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 22px;
+        }
+
+        .eva-feed-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 460px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .feed-entry {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-left: 3px solid #5EEAD4;
+            border-radius: 10px;
+            padding: 12px 15px;
+        }
+
+        .feed-entry.alert-entry {
+            border-left-color: var(--brand-lilac);
+        }
+
+        .feed-entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+        }
+
+        .feed-time {
+            color: #5EEAD4;
+            font-weight: 600;
+        }
+
+        .feed-entry.alert-entry .feed-time {
+            color: var(--brand-lilac);
+        }
+
+        .feed-author {
+            color: var(--text-muted);
+        }
+
+        .feed-text {
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .feed-add-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .feed-add-input {
+            flex: 1;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            padding: 9px 12px;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.86rem;
+        }
+
+        .feed-add-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Grille d'images et relevés terrain */
+        .field-captures-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .capture-card {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .capture-visual {
+            height: 135px;
+            background: #061017;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .capture-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .capture-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(8, 18, 24, 0.88);
+            border: 1px solid var(--border-strong);
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            color: var(--brand-lilac);
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        .capture-info {
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .capture-title {
+            font-family: var(--font-subtitle);
+            font-size: 0.86rem;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .capture-meta {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 980px) {
+            .eva-cockpit-grid,
+            .eva-bottom-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .field-captures-grid {
+                grid-template-columns: 1fr;
+            }
+            .suit-metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Calques d'interférences électromagnétiques -->
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                </span>
+            </div>
+            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
+                Forcer liaison nominale
+            </button>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="../index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Cellule de Communication">Cellule de Communication</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
+                <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
+                <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
+                <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
+                <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
+                <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <!-- Bouton discret mode COM-DEGRAD -->
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
+            Mode auto (décroissance tempête)
+        </button>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+        <!-- EN-TÊTE DE PAGE -->
+        <section class="page-header-box">
+            <div class="eyebrow">
+                <i data-lucide="navigation"></i> <span class="corrupt-text" data-clean="Télémétrie Surface · Secteur 7 · Kepler-452c">Télémétrie Surface · Secteur 7 · Kepler-452c</span>
+            </div>
+            <h1 class="glitch-target" data-text="Suivi EVA en direct — Secteur 7">Suivi EVA en direct — Secteur 7</h1>
+            <p>
+                Suivez en temps réel la sortie extravéhiculaire menée par <strong>A. Laurent</strong> et <strong>T. Wong</strong> dans la vallée d'Aurelia : position GPS sur la carte du Secteur 7, constantes de combinaison, journal de progression et relevés scientifiques.
+            </p>
+        </section>
+
+        <!-- BANDEAU DE STATUT EVA (EN COURS / TERMINÉE) -->
+        <section class="eva-status-banner" id="eva-status-banner" data-eva-state="active">
+            <div class="eva-live-indicator">
+                <span class="eva-beacon" aria-hidden="true"></span>
+                <div>
+                    <span class="eva-eyebrow" id="eva-state-eyebrow">SORTIE EXTRAVÉHICULAIRE EN COURS · LIAISON DIRECTE</span>
+                    <h2 class="eva-main-status" id="eva-state-title">Statut : EVA-02 Active — Progression vers la crête Nord du Secteur 7</h2>
+                </div>
+            </div>
+            <div class="eva-status-controls">
+                <div class="eva-timer-box">
+                    Durée écoulée : <strong id="eva-elapsed-timer">01h 42m 18s</strong>
+                </div>
+                <button type="button" class="eva-toggle-state-btn" id="toggle-eva-state-btn">
+                    Marquer l'EVA comme terminée
+                </button>
+            </div>
+        </section>
+
+        <!-- COCKPIT : CARTE DU SECTEUR 7 + CONSTANTES COMBINAISONS -->
+        <section class="eva-cockpit-grid">
+            <!-- CARTE DU SECTEUR 7 -->
+            <div class="eva-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i data-lucide="map"></i> Carte topographique · Secteur 7</h2>
+                    <span class="panel-tag">ÉCHELLE : 1 CARRÉ = 250 M</span>
+                </div>
+
+                <div class="sector-map-wrapper">
+                    <svg class="sector-map-svg" viewBox="0 0 680 390" role="img" aria-label="Carte topographique du Secteur 7 avec trajet EVA">
+                        <defs>
+                            <pattern id="sectorGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(94, 234, 212, 0.08)" stroke-width="1"/>
+                            </pattern>
+                            <radialGradient id="signalGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#CB85FF" stop-opacity="0.45"/>
+                                <stop offset="100%" stop-color="#CB85FF" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Fond et grille -->
+                        <rect width="680" height="390" fill="#071118"/>
+                        <rect width="680" height="390" fill="url(#sectorGrid)"/>
+
+                        <!-- Courbes topographiques vallée d'Aurelia -->
+                        <path d="M -20 90 Q 160 40, 320 110 T 700 80" fill="none" stroke="rgba(203, 133, 255, 0.16)" stroke-width="1.5"/>
+                        <path d="M -20 170 Q 190 120, 360 190 T 700 165" fill="none" stroke="rgba(203, 133, 255, 0.12)" stroke-width="1.5"/>
+                        <path d="M -20 270 Q 220 230, 410 290 T 700 260" fill="none" stroke="rgba(94, 234, 212, 0.12)" stroke-width="1.5"/>
+
+                        <!-- Zone d'anomalie magnétique (Structure cristalline) -->
+                        <circle cx="515" cy="128" r="68" fill="url(#signalGlow)"/>
+                        <circle cx="515" cy="128" r="46" fill="none" stroke="#CB85FF" stroke-width="1" stroke-dasharray="4 4"/>
+
+                        <!-- Tracé de l'EVA (parcouru + prévisionnel) -->
+                        <path d="M 125 295 L 220 245 L 315 215 L 405 172" fill="none" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M 405 172 L 515 128" fill="none" stroke="#F19422" stroke-width="2" stroke-dasharray="6 5"/>
+
+                        <!-- POI 1 : Module Atterrisseur -->
+                        <g class="map-poi" data-name="Module Atterrisseur Odyssée-Land" data-desc="Point d'ancrage principal et relais de communication sol-orbite." data-coords="14°22'S · 71°04'E">
+                            <circle cx="125" cy="295" r="14" fill="rgba(94, 234, 212, 0.15)"/>
+                            <circle class="poi-core" cx="125" cy="295" r="6" fill="#5EEAD4"/>
+                            <text x="142" y="299" fill="#E2E8F0" font-family="monospace" font-size="11">BASE ATTERRISSEUR</text>
+                        </g>
+
+                        <!-- POI 2 : Balise Relais Alpha -->
+                        <g class="map-poi" data-name="Balise Relais S7-A" data-desc="Répéteur télémétrique déployé à +420 m de la base pour stabiliser la liaison." data-coords="14°21'S · 71°08'E">
+                            <circle cx="220" cy="245" r="12" fill="rgba(241, 148, 34, 0.16)"/>
+                            <circle class="poi-core" cx="220" cy="245" r="5.5" fill="#F19422"/>
+                            <text x="234" y="249" fill="#CBD5E1" font-family="monospace" font-size="10.5">RELAIS S7-A</text>
+                        </g>
+
+                        <!-- POI 3 : Équipe EVA en direct -->
+                        <g class="map-poi" id="eva-team-marker" data-name="Équipe EVA (A. Laurent & T. Wong)" data-desc="Progression pédestre à 1,4 km au nord-est de la base. Prélèvement spectrométrique en cours." data-coords="14°19'S · 71°14'E">
+                            <circle cx="405" cy="172" r="18" fill="rgba(94, 234, 212, 0.22)"/>
+                            <circle class="poi-core" cx="405" cy="172" r="7" fill="#5EEAD4" stroke="#071118" stroke-width="2"/>
+                            <text x="355" y="150" fill="#5EEAD4" font-family="monospace" font-size="11" font-weight="bold">● ÉQUIPE EVA (LIVE)</text>
+                        </g>
+
+                        <!-- POI 4 : Anomalie / Structure Cristalline -->
+                        <g class="map-poi" data-name="Point d'intérêt · Source du signal (Secteur 7)" data-desc="Formation minérale cristalline émettant une pulsation toutes les 47 secondes." data-coords="14°18'S · 71°19'E">
+                            <circle cx="515" cy="128" r="15" fill="rgba(203, 133, 255, 0.25)"/>
+                            <circle class="poi-core" cx="515" cy="128" r="6.5" fill="#CB85FF"/>
+                            <text x="458" y="106" fill="#CB85FF" font-family="monospace" font-size="11" font-weight="bold">ANOMALIE S7-X</text>
+                        </g>
+
+                        <!-- Légende en bas à gauche -->
+                        <text x="16" y="372" fill="#64748B" font-family="monospace" font-size="10">SECTEUR 7 · VALLÉE D'AURELIA · CLIQUEZ SUR UN POINT POUR INSPECTER</text>
+                    </svg>
+                </div>
+
+                <!-- Détail du point sélectionné sur la carte -->
+                <div class="map-poi-detail" id="map-poi-detail">
+                    <div>
+                        <strong id="poi-detail-title">Équipe EVA (A. Laurent & T. Wong)</strong>
+                        <span id="poi-detail-desc">Progression pédestre à 1,4 km au nord-est de la base. Prélèvement spectrométrique en cours.</span>
+                    </div>
+                    <span class="map-poi-coords" id="poi-detail-coords">14°19'S · 71°14'E</span>
+                </div>
+            </div>
+
+            <!-- TÉLÉMÉTRIE DES COMBINAISONS -->
+            <div class="eva-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i data-lucide="activity"></i> Télémétrie combinaisons</h2>
+                    <span class="panel-tag">NOMINAL</span>
+                </div>
+
+                <div class="suit-cards">
+                    <!-- Astronaute 1 -->
+                    <div class="suit-card">
+                        <div class="suit-card-top">
+                            <div>
+                                <div class="suit-astronaut">A. Laurent</div>
+                                <div class="suit-role">Spécialiste EVA · Géologie</div>
+                            </div>
+                            <span class="suit-status-pill" id="suit-status-1">EN SORTIE</span>
+                        </div>
+                        <div class="suit-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">OXYGÈNE (O₂)</span>
+                                <span class="metric-val" style="color: #5EEAD4;">84 %</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">BATTERIE</span>
+                                <span class="metric-val">79 %</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">TEMP. EXT.</span>
+                                <span class="metric-val">+14.2 °C</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Astronaute 2 -->
+                    <div class="suit-card">
+                        <div class="suit-card-top">
+                            <div>
+                                <div class="suit-astronaut">T. Wong</div>
+                                <div class="suit-role">Ingénieur Systèmes · Capteurs</div>
+                            </div>
+                            <span class="suit-status-pill" id="suit-status-2">EN SORTIE</span>
+                        </div>
+                        <div class="suit-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">OXYGÈNE (O₂)</span>
+                                <span class="metric-val" style="color: #5EEAD4;">86 %</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">BATTERIE</span>
+                                <span class="metric-val">82 %</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">LIAISON</span>
+                                <span class="metric-val" style="color: #CB85FF;">98 dB</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conditions environnementales Secteur 7 -->
+                    <div class="suit-card">
+                        <div class="suit-card-top">
+                            <div>
+                                <div class="suit-astronaut">Atmosphère · Secteur 7</div>
+                                <div class="suit-role">Capteurs environnementaux</div>
+                            </div>
+                            <span class="panel-tag">STABLE</span>
+                        </div>
+                        <div class="suit-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">PRESSION</span>
+                                <span class="metric-val">1.18 bar</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">VENT</span>
+                                <span class="metric-val">12 km/h</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">RADIATIONS</span>
+                                <span class="metric-val" style="color: #34D399;">Faibles</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION INFÉRIEURE : FIL HORODATÉ + IMAGES & DONNÉES TERRAIN -->
+        <section class="eva-bottom-grid">
+            <!-- FIL DE MISES À JOUR HORODATÉ -->
+            <div class="eva-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i data-lucide="radio"></i> Fil de mises à jour EVA</h2>
+                    <span class="panel-tag" id="feed-count-badge">6 entrées</span>
+                </div>
+
+                <div class="eva-feed-list" id="eva-feed-list">
+                    <article class="feed-entry alert-entry">
+                        <div class="feed-entry-head">
+                            <span class="feed-time">10:28 · LIVE</span>
+                            <span class="feed-author">T. Wong · Spectromètre</span>
+                        </div>
+                        <p class="feed-text">
+                            Approche à moins de 350 m de l'anomalie S7-X. Le détecteur magnétique confirme une résonance cristalline régulière toutes les 47 secondes.
+                        </p>
+                    </article>
+
+                    <article class="feed-entry">
+                        <div class="feed-entry-head">
+                            <span class="feed-time">10:14</span>
+                            <span class="feed-author">A. Laurent · Surface</span>
+                        </div>
+                        <p class="feed-text">
+                            Carottage géologique n°2 effectué sur la strate de silicates hydratés. Échantillon scellé dans le conteneur hermétique B.
+                        </p>
+                    </article>
+
+                    <article class="feed-entry">
+                        <div class="feed-entry-head">
+                            <span class="feed-time">09:52</span>
+                            <span class="feed-author">N. Davis · Passerelle</span>
+                        </div>
+                        <p class="feed-text">
+                            Balise relais S7-A opérationnelle. La bande passante vidéo et télémétrique entre le Secteur 7 et l'orbite est nominalement verrouillée.
+                        </p>
+                    </article>
+
+                    <article class="feed-entry">
+                        <div class="feed-entry-head">
+                            <span class="feed-time">09:26</span>
+                            <span class="feed-author">T. Wong · Surface</span>
+                        </div>
+                        <p class="feed-text">
+                            Franchissement du thalweg nord de la vallée d'Aurelia. Gravité locale estimée à 1,12 G, progression fluide.
+                        </p>
+                    </article>
+
+                    <article class="feed-entry">
+                        <div class="feed-entry-head">
+                            <span class="feed-time">08:46</span>
+                            <span class="feed-author">E. Ripley · Commandement</span>
+                        </div>
+                        <p class="feed-text">
+                            Dépressurisation du sas et sortie confirmée pour A. Laurent et T. Wong. Début officiel de l'EVA-02 dans le Secteur 7.
+                        </p>
+                    </article>
+                </div>
+
+                <!-- Ajout rapide d'une mise à jour horodatée -->
+                <form class="feed-add-form" id="feed-add-form">
+                    <input type="text" class="feed-add-input" id="feed-add-input" placeholder="Publier une nouvelle mise à jour télémétrique..." required>
+                    <button type="submit" class="btn-primary" style="padding: 9px 14px; font-size: 0.76rem;">
+                        <i data-lucide="send"></i> Publier
+                    </button>
+                </form>
+            </div>
+
+            <!-- IMAGES & DONNÉES RECUEILLIES AU FUR ET À MESURE -->
+            <div class="eva-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i data-lucide="camera"></i> Images & données terrain</h2>
+                    <span class="panel-tag">FLUX ENRICHI</span>
+                </div>
+
+                <div class="field-captures-grid">
+                    <article class="capture-card">
+                        <div class="capture-visual">
+                            <img src="../assets/imgs/kepler-surface.jpg" onerror="this.src='../assets/imgs/Logo.svg'; this.style.padding='28px'; this.style.objectFit='contain';" alt="Panorama Secteur 7">
+                            <span class="capture-badge">CAM-EVA-01 · 10:19</span>
+                        </div>
+                        <div class="capture-info">
+                            <h3 class="capture-title">Crête Nord · Secteur 7</h3>
+                            <span class="capture-meta">Optique HD · Azimut 042°</span>
+                        </div>
+                    </article>
+
+                    <article class="capture-card">
+                        <div class="capture-visual">
+                            <!-- Graphique spectrométrique SVG -->
+                            <svg viewBox="0 0 260 120" width="100%" height="100%">
+                                <rect width="260" height="120" fill="#061017"/>
+                                <path d="M 10 95 L 45 92 L 60 32 L 75 94 L 115 91 L 130 22 L 145 93 L 185 90 L 200 28 L 215 94 L 250 92" fill="none" stroke="#CB85FF" stroke-width="2.2"/>
+                                <text x="12" y="18" fill="#5EEAD4" font-family="monospace" font-size="9">PIC RÉSONANCE : 47.00s</text>
+                            </svg>
+                            <span class="capture-badge">SPECTRO-S7 · 10:25</span>
+                        </div>
+                        <div class="capture-info">
+                            <h3 class="capture-title">Relevé magnétique S7-X</h3>
+                            <span class="capture-meta">Fréquence stable · Harmonie 3</span>
+                        </div>
+                    </article>
+
+                    <article class="capture-card">
+                        <div class="capture-visual">
+                            <svg viewBox="0 0 260 120" width="100%" height="100%">
+                                <rect width="260" height="120" fill="#061017"/>
+                                <circle cx="130" cy="60" r="36" fill="none" stroke="#5EEAD4" stroke-width="1.5" stroke-dasharray="4 3"/>
+                                <circle cx="130" cy="60" r="18" fill="rgba(203, 133, 255, 0.25)" stroke="#CB85FF" stroke-width="1.5"/>
+                                <text x="12" y="18" fill="#F19422" font-family="monospace" font-size="9">CAROTTE #02 · SILICATES</text>
+                            </svg>
+                            <span class="capture-badge">LAB-BIO · 10:14</span>
+                        </div>
+                        <div class="capture-info">
+                            <h3 class="capture-title">Analyse minérale #02</h3>
+                            <span class="capture-meta">Silicates hydratés · 94.2 %</span>
+                        </div>
+                    </article>
+
+                    <article class="capture-card">
+                        <div class="capture-visual">
+                            <svg viewBox="0 0 260 120" width="100%" height="100%">
+                                <rect width="260" height="120" fill="#061017"/>
+                                <polyline points="15,85 65,70 115,75 165,48 215,35 245,30" fill="none" stroke="#34D399" stroke-width="2.5"/>
+                                <text x="12" y="18" fill="#94A3B8" font-family="monospace" font-size="9">ALTITUDE : +184 M / BASE</text>
+                            </svg>
+                            <span class="capture-badge">ALTIMÉTRIE · LIVE</span>
+                        </div>
+                        <div class="capture-info">
+                            <h3 class="capture-title">Profil topographique EVA</h3>
+                            <span class="capture-meta">Dénivelé positif : +184 m</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- 1. GESTION DU STATUT DE L'EVA (EN COURS / TERMINÉE) + CHRONO ---
+        const evaBanner = document.getElementById("eva-status-banner");
+        const evaEyebrow = document.getElementById("eva-state-eyebrow");
+        const evaTitle = document.getElementById("eva-state-title");
+        const toggleEvaBtn = document.getElementById("toggle-eva-state-btn");
+        const evaElapsedEl = document.getElementById("eva-elapsed-timer");
+        const suitStatus1 = document.getElementById("suit-status-1");
+        const suitStatus2 = document.getElementById("suit-status-2");
+
+        let evaCompleted = false;
+        let evaElapsedSeconds = 1 * 3600 + 42 * 60 + 18;
+
+        toggleEvaBtn.addEventListener("click", () => {
+            evaCompleted = !evaCompleted;
+            if (evaCompleted) {
+                evaBanner.setAttribute("data-eva-state", "completed");
+                evaEyebrow.textContent = "SORTIE EXTRAVÉHICULAIRE TERMINÉE · ÉQUIPAGE AU SAS";
+                evaTitle.textContent = "Statut : EVA-02 Terminée — Échantillons sécurisés à bord";
+                toggleEvaBtn.textContent = "Repasser en EVA en cours";
+                suitStatus1.textContent = "AU SAS · NOMINAL";
+                suitStatus2.textContent = "AU SAS · NOMINAL";
+            } else {
+                evaBanner.setAttribute("data-eva-state", "active");
+                evaEyebrow.textContent = "SORTIE EXTRAVÉHICULAIRE EN COURS · LIAISON DIRECTE";
+                evaTitle.textContent = "Statut : EVA-02 Active — Progression vers la crête Nord du Secteur 7";
+                toggleEvaBtn.textContent = "Marquer l'EVA comme terminée";
+                suitStatus1.textContent = "EN SORTIE";
+                suitStatus2.textContent = "EN SORTIE";
+            }
+        });
+
+        // --- 2. INTERACTION CARTE DU SECTEUR 7 ---
+        const poiTitle = document.getElementById("poi-detail-title");
+        const poiDesc = document.getElementById("poi-detail-desc");
+        const poiCoords = document.getElementById("poi-detail-coords");
+
+        document.querySelectorAll(".map-poi").forEach(poi => {
+            poi.addEventListener("click", () => {
+                poiTitle.textContent = poi.dataset.name;
+                poiDesc.textContent = poi.dataset.desc;
+                poiCoords.textContent = poi.dataset.coords;
+            });
+        });
+
+        // --- 3. AJOUT DE MISES À JOUR HORODATÉES ---
+        const feedForm = document.getElementById("feed-add-form");
+        const feedInput = document.getElementById("feed-add-input");
+        const feedList = document.getElementById("eva-feed-list");
+        const feedCountBadge = document.getElementById("feed-count-badge");
+
+        feedForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const msg = feedInput.value.trim();
+            if (!msg) return;
+
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, "0");
+            const mm = String(now.getMinutes()).padStart(2, "0");
+
+            const article = document.createElement("article");
+            article.className = "feed-entry alert-entry";
+            article.innerHTML = `
+                <div class="feed-entry-head">
+                    <span class="feed-time">${hh}:${mm} · CCA</span>
+                    <span class="feed-author">Centre de Contrôle Aurora</span>
+                </div>
+                <p class="feed-text"></p>
+            `;
+            article.querySelector(".feed-text").textContent = msg;
+            feedList.prepend(article);
+
+            feedInput.value = "";
+            const total = feedList.querySelectorAll(".feed-entry").length;
+            feedCountBadge.textContent = `${total} entrées`;
+        });
+
+        // --- 4. TEMPÊTE SOLAIRE & COMPTE À REBOURS MISSION ---
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+        const disableDegradBtn = document.getElementById("disable-degrad-btn");
+        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") sessionStorage.removeItem("alterra_com_override");
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            enableDegradBtn.textContent = "Revenir au mode auto (décroissance)";
+        }
+
+        disableDegradBtn.addEventListener("click", () => {
+            sessionStorage.setItem("alterra_com_override", "off");
+            syncSolarStormState();
+        });
+
+        enableDegradBtn.addEventListener("click", () => {
+            const now = Date.now();
+            if (now >= STORM_START_MS && now < STORM_END_MS) {
+                sessionStorage.removeItem("alterra_com_override");
+            } else {
+                sessionStorage.setItem("alterra_com_override", "on");
+            }
+            syncSolarStormState();
+        });
+
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function masterTick() {
+            syncSolarStormState();
+
+            if (!evaCompleted) {
+                evaElapsedSeconds++;
+                const eh = Math.floor(evaElapsedSeconds / 3600);
+                const em = Math.floor((evaElapsedSeconds % 3600) / 60);
+                const es = evaElapsedSeconds % 60;
+                evaElapsedEl.textContent = `${String(eh).padStart(2, "0")}h ${String(em).padStart(2, "0")}m ${String(es).padStart(2, "0")}s`;
+            }
+
+            const distance = targetDate - Date.now();
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        masterTick();
+        setInterval(masterTick, 1000);
+    </script>
+</body>
+</html>

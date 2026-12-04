@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statut de l'Équipage en Temps Réel — Alterra Corporation · Odyssée IV</title>
+    <link rel="stylesheet" href="../assets/css/font.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* =========================================================
+           EVT11-E — STATUT DE L'ÉQUIPAGE EN TEMPS RÉEL (JSON)
+           ========================================================= */
+        .crew-status-toolbar {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            padding: 16px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .crew-sync-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+        }
+
+        .sync-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #34D399;
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+            flex-shrink: 0;
+        }
+
+        .crew-privacy-note {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: #5EEAD4;
+            background: rgba(94, 234, 212, 0.08);
+            border: 1px solid rgba(94, 234, 212, 0.25);
+            padding: 5px 11px;
+            border-radius: 7px;
+        }
+
+        .crew-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .astronaut-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-top: 3px solid #34D399;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .astronaut-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--brand-lilac);
+        }
+
+        .astronaut-card[data-status="eva"] { border-top-color: #5EEAD4; }
+        .astronaut-card[data-status="mission"] { border-top-color: var(--brand-lilac); }
+        .astronaut-card[data-status="repos"] { border-top-color: var(--brand-amber); }
+
+        .astronaut-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .astronaut-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #492C78, #133F4B);
+            border: 1px solid var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-subtitle);
+            font-size: 1.05rem;
+            color: #F8FAFC;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .astronaut-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .astronaut-name {
+            font-family: var(--font-subtitle);
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin: 0 0 3px;
+        }
+
+        .astronaut-role {
+            font-family: var(--font-body);
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            width: fit-content;
+        }
+
+        .status-pill.eva {
+            background: rgba(94, 234, 212, 0.14);
+            color: #5EEAD4;
+            border: 1px solid rgba(94, 234, 212, 0.4);
+        }
+
+        .status-pill.mission {
+            background: rgba(203, 133, 255, 0.14);
+            color: #E9D5FF;
+            border: 1px solid rgba(203, 133, 255, 0.4);
+        }
+
+        .status-pill.repos {
+            background: rgba(241, 148, 34, 0.14);
+            color: #FCD34D;
+            border: 1px solid rgba(241, 148, 34, 0.4);
+        }
+
+        .astronaut-details {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.84rem;
+        }
+
+        .detail-line {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .detail-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            color: var(--text-primary);
+            font-family: var(--font-body);
+        }
+
+        .detail-value.mono {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: #34D399;
+        }
+
+        @media (max-width: 1020px) {
+            .crew-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .crew-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Calques d'interférences électromagnétiques -->
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                </span>
+            </div>
+            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
+                Forcer liaison nominale
+            </button>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="../index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Cellule de Communication">Cellule de Communication</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
+                <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
+                <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
+                <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
+                <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
+                <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
+            Mode auto (décroissance tempête)
+        </button>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+        <section class="page-header-box">
+            <div class="eyebrow">
+                <i data-lucide="users"></i> TÉLÉMÉTRIE ÉQUIPAGE · MISSION ODYSSÉE IV
+            </div>
+            <h1 class="glitch-target" data-text="Statut de l'équipage en temps réel">
+                Statut de l'équipage en temps réel
+            </h1>
+            <p>
+                Suivez en direct l'affectation opérationnelle et le dernier signal horodaté de chacun des <strong>6 membres de l'Odyssée IV</strong>, dans le strict respect de leur vie privée.
+            </p>
+        </section>
+
+        <!-- BARRE DE SYNCHRONISATION JSON & FILTRES -->
+        <section class="crew-status-toolbar" aria-label="Contrôles et état de synchronisation">
+            <div class="crew-sync-info">
+                <span class="sync-dot" aria-hidden="true"></span>
+                <span>Source : <strong>assets/data/equipage.json</strong> · Dernière synchro : <strong id="crew-last-sync">Chargement...</strong></span>
+            </div>
+
+            <div class="filter-group" role="tablist" aria-label="Filtrer l'équipage par statut">
+                <button type="button" class="filter-btn active" data-crew-filter="all">Tous (6)</button>
+                <button type="button" class="filter-btn" data-crew-filter="eva">En sortie EVA</button>
+                <button type="button" class="filter-btn" data-crew-filter="mission">En mission</button>
+                <button type="button" class="filter-btn" data-crew-filter="repos">Repos</button>
+            </div>
+
+            <span class="crew-privacy-note">
+                <i data-lucide="lock" style="width:12px;height:12px;vertical-align:-1px;"></i> Vie privée protégée · Aucune donnée biométrique sensible
+            </span>
+        </section>
+
+        <!-- GRILLE DYNAMIQUE DES CARTES ASTRONAUTES -->
+        <section class="crew-cards-grid" id="crew-cards-grid" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- 1. CHARGEMENT DE L'ÉQUIPAGE DEPUIS assets/data/equipage.json (EVT11-E) ---
+        const FALLBACK_CREW_DATA = {
+            derniereMiseAJour: "04 Déc. 2026 · 10:42 CET",
+            equipage: [
+                {
+                    id: "ripley",
+                    nom: "Commandante Elena Ripley",
+                    role: "Commandante de mission · Passerelle",
+                    statutCode: "mission",
+                    statutLabel: "En mission · Passerelle",
+                    affectation: "Module 1 — Coordination orbitale & liaison CCA",
+                    dernierSigneDeVie: "04/12/2026 · 10:41 CET",
+                    photo: "../assets/imgs/equipage/ripley.jpg",
+                    initiales: "ER"
+                },
+                {
+                    id: "laurent",
+                    nom: "Dr Antoine Laurent",
+                    role: "Spécialiste EVA · Exogéologie",
+                    statutCode: "eva",
+                    statutLabel: "En sortie EVA · Secteur 7",
+                    affectation: "Surface Kepler-452c — Carottage S7-X",
+                    dernierSigneDeVie: "04/12/2026 · 10:42 CET",
+                    photo: "../assets/imgs/equipage/laurent.jpg",
+                    initiales: "AL"
+                },
+                {
+                    id: "wong",
+                    nom: "Thomas Wong",
+                    role: "Ingénieur Systèmes · Spectrométrie",
+                    statutCode: "eva",
+                    statutLabel: "En sortie EVA · Secteur 7",
+                    affectation: "Surface Kepler-452c — Mesures signal 47s",
+                    dernierSigneDeVie: "04/12/2026 · 10:42 CET",
+                    photo: "../assets/imgs/equipage/wong.jpg",
+                    initiales: "TW"
+                },
+                {
+                    id: "patel",
+                    nom: "Dr Maya Patel",
+                    role: "Responsable Scientifique · Bio-Lab",
+                    statutCode: "mission",
+                    statutLabel: "En mission · Laboratoire",
+                    affectation: "Module 2 — Analyse des échantillons minéraux",
+                    dernierSigneDeVie: "04/12/2026 · 10:39 CET",
+                    photo: "../assets/imgs/equipage/patel.jpg",
+                    initiales: "MP"
+                },
+                {
+                    id: "davis",
+                    nom: "Nicolas Davis",
+                    role: "Ingénieur Maintenance & Télémétrie",
+                    statutCode: "mission",
+                    statutLabel: "En mission · Télémétrie",
+                    affectation: "Module 3 — Supervision relais sol-orbite",
+                    dernierSigneDeVie: "04/12/2026 · 10:40 CET",
+                    photo: "../assets/imgs/equipage/davis.jpg",
+                    initiales: "ND"
+                },
+                {
+                    id: "chen",
+                    nom: "Dr Lucas Chen",
+                    role: "Astrophysicien · Navigation Orbitale",
+                    statutCode: "repos",
+                    statutLabel: "Période de repos programmée",
+                    affectation: "Quartier d'habitation — Relève prévue à 14:00",
+                    dernierSigneDeVie: "04/12/2026 · 08:30 CET",
+                    photo: "../assets/imgs/equipage/chen.jpg",
+                    initiales: "LC"
+                }
+            ]
+        };
+
+        let crewMembers = [];
+        let activeCrewFilter = "all";
+
+        const crewGrid = document.getElementById("crew-cards-grid");
+        const lastSyncEl = document.getElementById("crew-last-sync");
+
+        function renderCrewCards() {
+            crewGrid.innerHTML = "";
+            const filtered = crewMembers.filter(m => activeCrewFilter === "all" || m.statutCode === activeCrewFilter);
+
+            filtered.forEach(member => {
+                const card = document.createElement("article");
+                card.className = "astronaut-card";
+                card.dataset.status = member.statutCode;
+
+                const iconName = member.statutCode === "eva"
+                    ? "navigation"
+                    : member.statutCode === "repos"
+                        ? "moon"
+                        : "radio";
+
+                card.innerHTML = `
+                    <div class="astronaut-header">
+                        <div class="astronaut-avatar" aria-hidden="true">
+                            <img src="${member.photo}" alt="Portrait officiel de ${member.nom}" onerror="this.remove(); this.parentElement.textContent='${member.initiales}';">
+                        </div>
+                        <div>
+                            <h2 class="astronaut-name">${member.nom}</h2>
+                            <p class="astronaut-role">${member.role}</p>
+                        </div>
+                    </div>
+
+                    <div class="status-pill ${member.statutCode}">
+                        <i data-lucide="${iconName}" style="width:14px;height:14px;"></i>
+                        <span>${member.statutLabel}</span>
+                    </div>
+
+                    <div class="astronaut-details">
+                        <div class="detail-line">
+                            <span class="detail-label">Affectation actuelle</span>
+                            <span class="detail-value">${member.affectation}</span>
+                        </div>
+                        <div class="detail-line">
+                            <span class="detail-label">Dernier signe de vie horodaté</span>
+                            <span class="detail-value mono">● ${member.dernierSigneDeVie}</span>
+                        </div>
+                    </div>
+                `;
+
+                crewGrid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        async function loadCrewJson() {
+            try {
+                const res = await fetch("../assets/data/equipage.json", { cache: "no-store" });
+                if (!res.ok) throw new Error("JSON inaccessible");
+                const data = await res.json();
+                lastSyncEl.textContent = data.derniereMiseAJour || "Temps réel";
+                crewMembers = data.equipage || [];
+            } catch (_) {
+                lastSyncEl.textContent = FALLBACK_CREW_DATA.derniereMiseAJour;
+                crewMembers = FALLBACK_CREW_DATA.equipage;
+            }
+            renderCrewCards();
+        }
+
+        loadCrewJson();
+
+        document.querySelectorAll("[data-crew-filter]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll("[data-crew-filter]").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCrewFilter = btn.dataset.crewFilter;
+                renderCrewCards();
+            });
+        });
+
+        // --- 2. TEMPÊTE SOLAIRE & COMPTE À REBOURS MISSION ---
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+        const disableDegradBtn = document.getElementById("disable-degrad-btn");
+        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") sessionStorage.removeItem("alterra_com_override");
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            enableDegradBtn.textContent = "Revenir au mode auto (décroissance)";
+        }
+
+        disableDegradBtn.addEventListener("click", () => {
+            sessionStorage.setItem("alterra_com_override", "off");
+            syncSolarStormState();
+        });
+
+        enableDegradBtn.addEventListener("click", () => {
+            const now = Date.now();
+            if (now >= STORM_START_MS && now < STORM_END_MS) {
+                sessionStorage.removeItem("alterra_com_override");
+            } else {
+                sessionStorage.setItem("alterra_com_override", "on");
+            }
+            syncSolarStormState();
+        });
+
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function masterTick() {
+            syncSolarStormState();
+            const distance = targetDate - Date.now();
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        masterTick();
+        setInterval(masterTick, 1000);
+    </script>
+</body>
+</html>

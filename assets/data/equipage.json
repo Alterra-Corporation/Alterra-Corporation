@@ -1,0 +1,72 @@
+{
+  "derniereMiseAJour": "04 Déc. 2026 · 10:42 CET",
+  "mission": "Odyssée IV · Kepler-452c",
+  "equipage": [
+    {
+      "id": "ripley",
+      "nom": "Commandante Elena Ripley",
+      "role": "Commandante de mission · Passerelle",
+      "statutCode": "mission",
+      "statutLabel": "En mission · Passerelle",
+      "affectation": "Module 1 — Coordination orbitale & liaison CCA",
+      "dernierSigneDeVie": "04/12/2026 · 10:41 CET",
+      "photo": "../assets/imgs/equipage/ripley.jpg",
+      "initiales": "ER"
+    },
+    {
+      "id": "laurent",
+      "nom": "Dr Antoine Laurent",
+      "role": "Spécialiste EVA · Exogéologie",
+      "statutCode": "eva",
+      "statutLabel": "En sortie EVA · Secteur 7",
+      "affectation": "Surface Kepler-452c — Carottage S7-X",
+      "dernierSigneDeVie": "04/12/2026 · 10:42 CET",
+      "photo": "../assets/imgs/equipage/laurent.jpg",
+      "initiales": "AL"
+    },
+    {
+      "id": "wong",
+      "nom": "Thomas Wong",
+      "role": "Ingénieur Systèmes · Spectrométrie",
+      "statutCode": "eva",
+      "statutLabel": "En sortie EVA · Secteur 7",
+      "affectation": "Surface Kepler-452c — Mesures signal 47s",
+      "dernierSigneDeVie": "04/12/2026 · 10:42 CET",
+      "photo": "../assets/imgs/equipage/wong.jpg",
+      "initiales": "TW"
+    },
+    {
+      "id": "patel",
+      "nom": "Dr Maya Patel",
+      "role": "Responsable Scientifique · Bio-Lab",
+      "statutCode": "mission",
+      "statutLabel": "En mission · Laboratoire",
+      "affectation": "Module 2 — Analyse des échantillons minéraux",
+      "dernierSigneDeVie": "04/12/2026 · 10:39 CET",
+      "photo": "../assets/imgs/equipage/patel.jpg",
+      "initiales": "MP"
+    },
+    {
+      "id": "davis",
+      "nom": "Nicolas Davis",
+      "role": "Ingénieur Maintenance & Télémétrie",
+      "statutCode": "mission",
+      "statutLabel": "En mission · Télémétrie",
+      "affectation": "Module 3 — Supervision relais sol-orbite",
+      "dernierSigneDeVie": "04/12/2026 · 10:40 CET",
+      "photo": "../assets/imgs/equipage/davis.jpg",
+      "initiales": "ND"
+    },
+    {
+      "id": "chen",
+      "nom": "Dr Lucas Chen",
+      "role": "Astrophysicien · Navigation Orbitale",
+      "statutCode": "repos",
+      "statutLabel": "Période de repos programmée",
+      "affectation": "Quartier d'habitation — Relève prévue à 14:00",
+      "dernierSigneDeVie": "04/12/2026 · 08:30 CET",
+      "photo": "../assets/imgs/equipage/chen.jpg",
+      "initiales": "LC"
+    }
+  ]
+}

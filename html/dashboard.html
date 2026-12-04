@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord Synthétique — Alterra Corporation · Mission Odyssée IV</title>
+    <link rel="stylesheet" href="../assets/css/font.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* =========================================================
+           EVT12-A — TABLEAU DE BORD SYNTHÉTIQUE DE LA MISSION
+           ========================================================= */
+        .dash-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .dash-kpi-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-top: 3px solid var(--brand-lilac);
+            border-radius: 16px;
+            padding: 20px 22px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .dash-kpi-card.teal { border-top-color: #5EEAD4; }
+        .dash-kpi-card.amber { border-top-color: var(--brand-amber); }
+        .dash-kpi-card.emerald { border-top-color: #34D399; }
+
+        .dash-kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .dash-kpi-top svg {
+            width: 16px;
+            height: 16px;
+            color: var(--brand-lilac);
+        }
+
+        .dash-kpi-card.teal .dash-kpi-top svg { color: #5EEAD4; }
+        .dash-kpi-card.amber .dash-kpi-top svg { color: var(--brand-amber); }
+        .dash-kpi-card.emerald .dash-kpi-top svg { color: #34D399; }
+
+        .dash-kpi-number {
+            font-family: var(--font-subtitle);
+            font-size: 1.55rem;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .dash-kpi-sub {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        /* Barre de progression globale de la mission */
+        .mission-progress-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            padding: 22px 26px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .progress-header h2 {
+            font-family: var(--font-subtitle);
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 94%;
+            background: linear-gradient(90deg, #5EEAD4, #CB85FF);
+            border-radius: 999px;
+            transition: width 0.6s ease;
+        }
+
+        .progress-milestones-labels {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Grille principale : Chronologie EVT-01 à EVT-12 + Sous-systèmes */
+        .dash-main-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 22px;
+        }
+
+        .dash-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 24px 26px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .dash-panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .dash-panel-head h2 {
+            font-family: var(--font-subtitle);
+            font-size: 1.06rem;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dash-panel-head h2 svg {
+            width: 18px;
+            height: 18px;
+            color: var(--brand-lilac);
+        }
+
+        /* Tableau chronologique des événements */
+        .evt-timeline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .evt-row {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-left: 3px solid #34D399;
+            border-radius: 10px;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            text-decoration: none;
+            transition: border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .evt-row:hover {
+            border-color: var(--brand-lilac);
+            transform: translateX(3px);
+        }
+
+        .evt-row.live { border-left-color: #5EEAD4; }
+        .evt-row.upcoming { border-left-color: var(--brand-amber); }
+
+        .evt-code-badge {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--brand-lilac);
+            background: rgba(203, 133, 255, 0.12);
+            padding: 3px 8px;
+            border-radius: 5px;
+            margin-right: 8px;
+        }
+
+        .evt-row-title {
+            font-family: var(--font-subtitle);
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .evt-row-desc {
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-top: 3px;
+        }
+
+        .evt-state-tag {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            padding: 4px 9px;
+            border-radius: 6px;
+            background: rgba(52, 211, 153, 0.12);
+            color: #34D399;
+            white-space: nowrap;
+        }
+
+        .evt-row.live .evt-state-tag {
+            background: rgba(94, 234, 212, 0.15);
+            color: #5EEAD4;
+        }
+
+        .evt-row.upcoming .evt-state-tag {
+            background: rgba(241, 148, 34, 0.15);
+            color: var(--brand-amber);
+        }
+
+        /* État des systèmes et accès rapides */
+        .subsystem-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .subsystem-item {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .subsystem-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .subsystem-name {
+            font-family: var(--font-subtitle);
+            font-size: 0.92rem;
+            color: var(--text-primary);
+        }
+
+        .subsystem-status {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: #34D399;
+        }
+
+        .subsystem-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .subsystem-bar-fill {
+            height: 100%;
+            background: #34D399;
+            border-radius: 999px;
+        }
+
+        .subsystem-link {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--brand-lilac);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .subsystem-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 1020px) {
+            .dash-kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .dash-main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .dash-kpi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Calques d'interférences électromagnétiques -->
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                </span>
+            </div>
+            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
+                Forcer liaison nominale
+            </button>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="../index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Cellule de Communication">Cellule de Communication</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
+                <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
+                <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
+                <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
+                <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
+                <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
+            Mode auto (décroissance tempête)
+        </button>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+        <section class="page-header-box">
+            <div class="eyebrow">
+                <i data-lucide="layout-dashboard"></i> VUE EXÉCUTIVE · CENTRE DE CONTRÔLE AURORA
+            </div>
+            <h1 class="glitch-target" data-text="Tableau de bord synthétique — Mission Odyssée IV">
+                Tableau de bord synthétique — Mission Odyssée IV
+            </h1>
+            <p>
+                Bilan consolidé de l'expédition vers <strong>Kepler-452c</strong> : état des systèmes de bord, avancement de la sortie EVA-02, suivi du signal cristallin du Secteur 7 et synthèse des opérations du CCA.
+            </p>
+        </section>
+
+        <!-- 4 INDICATEURS CLÉS DE LA MISSION -->
+        <section class="dash-kpi-grid" aria-label="Indicateurs clés de la mission">
+            <article class="dash-kpi-card emerald">
+                <div class="dash-kpi-top">
+                    <span>INTÉGRITÉ ÉQUIPAGE</span>
+                    <i data-lucide="users"></i>
+                </div>
+                <div class="dash-kpi-number" style="color: #34D399;">6 / 6 Nominal</div>
+                <span class="dash-kpi-sub">2 en EVA · 3 en service · 1 repos</span>
+            </article>
+
+            <article class="dash-kpi-card teal">
+                <div class="dash-kpi-top">
+                    <span>SORTIE EXTRAVÉHICULAIRE</span>
+                    <i data-lucide="navigation"></i>
+                </div>
+                <div class="dash-kpi-number" style="color: #5EEAD4;">EVA-02 Active</div>
+                <span class="dash-kpi-sub">Secteur 7 · Carottage S7-X</span>
+            </article>
+
+            <article class="dash-kpi-card">
+                <div class="dash-kpi-top">
+                    <span>SIGNAL SECTEUR 7</span>
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <div class="dash-kpi-number" style="color: var(--brand-lilac);">Cycle 47,00 s</div>
+                <span class="dash-kpi-sub">Protocole NOVA · Piézoélectrique</span>
+            </article>
+
+            <article class="dash-kpi-card amber">
+                <div class="dash-kpi-top">
+                    <span>CLÔTURE MISSION</span>
+                    <i data-lucide="clock"></i>
+                </div>
+                <div class="dash-kpi-number" id="dash-eta-summary" style="color: var(--brand-amber);">04 Déc · 17h00</div>
+                <span class="dash-kpi-sub">Phase finale de synthèse</span>
+            </article>
+        </section>
+
+        <!-- BARRE DE PROGRESSION GLOBALE -->
+        <section class="mission-progress-card">
+            <div class="progress-header">
+                <h2><i data-lucide="trending-up" style="width:18px;height:18px;color:#5EEAD4;"></i> Avancement global de la phase orbitale & surface</h2>
+                <span style="font-family: var(--font-mono); font-size: 0.82rem; color: #5EEAD4; font-weight: 600;">94 % ACCOMPLI</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-milestones-labels">
+                <span>✓ Insertion orbitale</span>
+                <span>✓ Cartographie HD</span>
+                <span>✓ Réparation capteur thermique</span>
+                <span style="color: #5EEAD4;">● EVA-02 & Analyse Signal 47s</span>
+                <span>Clôture 17h00</span>
+            </div>
+        </section>
+
+        <!-- CHRONOLOGIE CONSOLIDÉE + SOUS-SYSTÈMES -->
+        <section class="dash-main-grid">
+            <!-- Chronologie de synthèse EVT-01 à EVT-12 -->
+            <div class="dash-panel">
+                <div class="dash-panel-head">
+                    <h2><i data-lucide="list-checks"></i> Jalons & événements clés de la mission</h2>
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">SYNTHÈSE CHRONOLOGIQUE</span>
+                </div>
+
+                <div class="evt-timeline-list">
+                    <a href="eva.html" class="evt-row live">
+                        <div>
+                            <div><span class="evt-code-badge">EVT-08 · LIVE</span><span class="evt-row-title">Sortie extravéhiculaire EVA-02 dans le Secteur 7</span></div>
+                            <div class="evt-row-desc">Prélèvement de carottes minérales près de l'anomalie S7-X par A. Laurent et T. Wong.</div>
+                        </div>
+                        <span class="evt-state-tag">EN DIRECT</span>
+                    </a>
+
+                    <a href="decouverte.html" class="evt-row live">
+                        <div>
+                            <div><span class="evt-code-badge">EVT-09 · NOVA</span><span class="evt-row-title">Découverte d'une pulsation cristalline toutes les 47s</span></div>
+                            <div class="evt-row-desc">Visualiseur spectrométrique ouvert au public sous Protocole NOVA.</div>
+                        </div>
+                        <span class="evt-state-tag">DÉCLASSIFIÉ</span>
+                    </a>
+
+                    <a href="fact-checking.html" class="evt-row">
+                        <div>
+                            <div><span class="evt-code-badge">EVT-10</span><span class="evt-row-title">Cellule de Fact-Checking & vérification des rumeurs</span></div>
+                            <div class="evt-row-desc">6 fiches vérifiées (Vrai / Faux / Trompeur) avec preuves télémétriques du CCA.</div>
+                        </div>
+                        <span class="evt-state-tag">ACTIF</span>
+                    </a>
+
+                    <a href="crise.html" class="evt-row">
+                        <div>
+                            <div><span class="evt-code-badge">EVT-11</span><span class="evt-row-title">Centre de crise & statut temps réel de l'équipage</span></div>
+                            <div class="evt-row-desc">Démenti officiel horodaté, transmission vidéo de la passerelle et suivi JSON des 6 astronautes.</div>
+                        </div>
+                        <span class="evt-state-tag">PUBLIÉ</span>
+                    </a>
+
+                    <a href="journal.html" class="evt-row">
+                        <div>
+                            <div><span class="evt-code-badge">EVT-01 → 05</span><span class="evt-row-title">Survol HD, réparation thermique & tempête solaire</span></div>
+                            <div class="evt-row-desc">Ensemble des opérations techniques initiales consignées et résolues à 100 %.</div>
+                        </div>
+                        <span class="evt-state-tag">ARCHIVÉ</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- État des systèmes et accès rapides -->
+            <div class="dash-panel">
+                <div class="dash-panel-head">
+                    <h2><i data-lucide="cpu"></i> Santé des systèmes & modules</h2>
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #34D399;">NOMINAL</span>
+                </div>
+
+                <div class="subsystem-list">
+                    <div class="subsystem-item">
+                        <div class="subsystem-top">
+                            <span class="subsystem-name">Support vie & Environnement bord</span>
+                            <span class="subsystem-status">100 % · OPTIMAL</span>
+                        </div>
+                        <div class="subsystem-bar"><div class="subsystem-bar-fill" style="width: 100%;"></div></div>
+                        <a href="equipage.html" class="subsystem-link">Vérifier le statut des 6 membres <i data-lucide="arrow-right" style="width:12px;height:12px;"></i></a>
+                    </div>
+
+                    <div class="subsystem-item">
+                        <div class="subsystem-top">
+                            <span class="subsystem-name">Régulation thermique (Module 3)</span>
+                            <span class="subsystem-status">100 % · RÉPARÉ</span>
+                        </div>
+                        <div class="subsystem-bar"><div class="subsystem-bar-fill" style="width: 100%;"></div></div>
+                        <a href="journal.html" class="subsystem-link">Consulter le rapport EVT-02 <i data-lucide="arrow-right" style="width:12px;height:12px;"></i></a>
+                    </div>
+
+                    <div class="subsystem-item">
+                        <div class="subsystem-top">
+                            <span class="subsystem-name">Liaison Terre-Orbite (Post-tempête)</span>
+                            <span class="subsystem-status" style="color: #5EEAD4;">88 % · STABILISÉE</span>
+                        </div>
+                        <div class="subsystem-bar"><div class="subsystem-bar-fill" style="width: 88%; background: #5EEAD4;"></div></div>
+                        <a href="crise.html" class="subsystem-link">Ouvrir le Centre de Crise CCA <i data-lucide="arrow-right" style="width:12px;height:12px;"></i></a>
+                    </div>
+
+                    <div class="subsystem-item">
+                        <div class="subsystem-top">
+                            <span class="subsystem-name">Spectromètre & Relais Secteur 7</span>
+                            <span class="subsystem-status" style="color: var(--brand-lilac);">98 dB · VERROUILLÉ</span>
+                        </div>
+                        <div class="subsystem-bar"><div class="subsystem-bar-fill" style="width: 96%; background: var(--brand-lilac);"></div></div>
+                        <a href="decouverte.html" class="subsystem-link">Ouvrir l'oscilloscope 47s <i data-lucide="arrow-right" style="width:12px;height:12px;"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- TEMPÊTE SOLAIRE & COMPTE À REBOURS MISSION ---
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+        const disableDegradBtn = document.getElementById("disable-degrad-btn");
+        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") sessionStorage.removeItem("alterra_com_override");
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            enableDegradBtn.textContent = "Revenir au mode auto (décroissance)";
+        }
+
+        disableDegradBtn.addEventListener("click", () => {
+            sessionStorage.setItem("alterra_com_override", "off");
+            syncSolarStormState();
+        });
+
+        enableDegradBtn.addEventListener("click", () => {
+            const now = Date.now();
+            if (now >= STORM_START_MS && now < STORM_END_MS) {
+                sessionStorage.removeItem("alterra_com_override");
+            } else {
+                sessionStorage.setItem("alterra_com_override", "on");
+            }
+            syncSolarStormState();
+        });
+
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function masterTick() {
+            syncSolarStormState();
+            const distance = targetDate - Date.now();
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        masterTick();
+        setInterval(masterTick, 1000);
+    </script>
+</body>
+</html>

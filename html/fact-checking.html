@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fact-Checking & Vérification — Alterra Corporation · Mission Odyssée IV</title>
+    <link rel="stylesheet" href="../assets/css/font.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* =========================================================
+           EVT10-D — PAGE DE FACT-CHECKING INTERACTIVE (CARTES FLIP)
+           ========================================================= */
+        .fc-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .fc-stats-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+        }
+
+        .fc-stat-pill {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            padding: 5px 11px;
+            border-radius: 8px;
+            color: var(--text-secondary);
+        }
+
+        .fc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        /* Carte Flip 3D */
+        .fc-card {
+            perspective: 1200px;
+            min-height: 310px;
+        }
+
+        .fc-card.hidden {
+            display: none;
+        }
+
+        .fc-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 310px;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .fc-card.flipped .fc-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .fc-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .fc-front {
+            border-top: 3px solid var(--brand-lilac);
+            cursor: pointer;
+        }
+
+        .fc-front:hover {
+            background: var(--bg-surface-elevated);
+        }
+
+        .fc-back {
+            transform: rotateY(180deg);
+            background: #0c1822;
+        }
+
+        .fc-back[data-verdict="faux"] { border-top: 3px solid var(--brand-coral); }
+        .fc-back[data-verdict="trompeur"] { border-top: 3px solid var(--brand-amber); }
+        .fc-back[data-verdict="vrai"] { border-top: 3px solid #34D399; }
+
+        .fc-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .fc-rumor-tag {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--brand-lilac);
+            background: rgba(203, 133, 255, 0.12);
+            border: 1px solid rgba(203, 133, 255, 0.3);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .fc-channel {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .fc-claim {
+            font-family: var(--font-subtitle);
+            font-size: 1.05rem;
+            line-height: 1.45;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .fc-front-hint {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-hairline);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: #5EEAD4;
+        }
+
+        /* Badges de verdict au verso */
+        .verdict-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .verdict-faux {
+            background: rgba(250, 114, 76, 0.16);
+            color: var(--brand-coral);
+            border: 1px solid rgba(250, 114, 76, 0.45);
+        }
+
+        .verdict-trompeur {
+            background: rgba(241, 148, 34, 0.16);
+            color: var(--brand-amber);
+            border: 1px solid rgba(241, 148, 34, 0.45);
+        }
+
+        .verdict-vrai {
+            background: rgba(52, 211, 153, 0.16);
+            color: #34D399;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+        }
+
+        .fc-explanation {
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .fc-source-box {
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 2px solid #5EEAD4;
+            padding: 7px 11px;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-primary);
+        }
+
+        .fc-back-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fc-mini-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            padding: 6px 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.2s ease;
+        }
+
+        .fc-mini-btn:hover {
+            background: rgba(203, 133, 255, 0.2);
+            border-color: var(--brand-lilac);
+        }
+
+        /* Formulaire d'ajout rapide d'une rumeur */
+        .fc-add-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 24px 26px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .fc-add-panel h2 {
+            font-family: var(--font-subtitle);
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            margin: 0 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fc-form-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 0.8fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .fc-input,
+        .fc-select,
+        .fc-textarea {
+            width: 100%;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            padding: 9px 12px;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.86rem;
+        }
+
+        .fc-textarea {
+            min-height: 70px;
+            resize: vertical;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 920px) {
+            .fc-grid {
+                grid-template-columns: 1fr;
+            }
+            .fc-form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Calques d'interférences électromagnétiques -->
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                </span>
+            </div>
+            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
+                Forcer liaison nominale
+            </button>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="../index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Cellule de Communication">Cellule de Communication</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
+                <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
+                <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
+                <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
+                <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
+                <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
+            Mode auto (décroissance tempête)
+        </button>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+        <section class="page-header-box">
+            <div class="eyebrow">
+                <i data-lucide="shield-check"></i> CELLULE DE VÉRIFICATION · CENTRE DE CONTRÔLE AURORA
+            </div>
+            <h1 class="glitch-target" data-text="Fact-Checking & Lutte contre la Désinformation">
+                Fact-Checking & Lutte contre la Désinformation
+            </h1>
+            <p>
+                Cliquez sur chaque carte ci-dessous pour révéler le verdict officiel du <strong>Centre de Contrôle Aurora (CCA)</strong>, les explications scientifiques vérifiées et les liens de partage direct.
+            </p>
+        </section>
+
+        <!-- BARRE DE FILTRES PAR VERDICT -->
+        <div class="fc-toolbar">
+            <div class="filter-group" role="tablist" aria-label="Filtrer par verdict">
+                <button type="button" class="filter-btn active" data-filter="all">Toutes (6)</button>
+                <button type="button" class="filter-btn" data-filter="faux">Faux</button>
+                <button type="button" class="filter-btn" data-filter="trompeur">Trompeur</button>
+                <button type="button" class="filter-btn" data-filter="vrai">Vrai</button>
+            </div>
+            <div class="fc-stats-row">
+                <span class="fc-stat-pill">Cliquez sur une carte pour révéler la vérification</span>
+            </div>
+        </div>
+
+        <!-- GRILLE DES CARTES DE FACT-CHECKING -->
+        <section class="fc-grid" id="fc-grid"></section>
+
+        <!-- FORMULAIRE POUR AJOUTER FACILEMENT UNE NOUVELLE RUMEUR -->
+        <section class="fc-add-panel">
+            <h2><i data-lucide="plus-circle"></i> Ajouter une nouvelle vérification</h2>
+            <form id="fc-add-form">
+                <div class="fc-form-grid">
+                    <input type="text" class="fc-input" id="fc-new-claim" placeholder="Affirmation ou rumeur repérée sur les réseaux..." required>
+                    <select class="fc-select" id="fc-new-verdict">
+                        <option value="faux">Verdict : FAUX</option>
+                        <option value="trompeur">Verdict : TROMPEUR</option>
+                        <option value="vrai">Verdict : VRAI</option>
+                    </select>
+                    <input type="text" class="fc-input" id="fc-new-source" placeholder="Source officielle CCA (ex: Bulletin EVT-06)" required>
+                </div>
+                <textarea class="fc-textarea" id="fc-new-explanation" placeholder="Explication factuelle et rassurante pour le public..." required></textarea>
+                <button type="submit" class="btn-primary">
+                    <i data-lucide="check-circle"></i> Publier la carte de vérification
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- 1. DONNÉES DE FACT-CHECKING (EXTENSIBLES) ---
+        const DEFAULT_RUMORS = [
+            {
+                id: "rumeur-1",
+                channel: "Réseaux sociaux · Viral",
+                claim: "« L'équipage de l'Odyssée IV a perdu tout contact avec la Terre et serait en détresse critique. »",
+                verdict: "faux",
+                verdictLabel: "FAUX",
+                explanation:
+                    "Le ralentissement temporaire des transmissions lors de l'événement EVT-04 était dû à une tempête solaire de classe M4 prévue par nos modèles. La liaison télémétrique n'a jamais été rompue et l'ensemble des 6 membres d'équipage est en parfaite santé.",
+                source: "Communiqué officiel EVT-04 & Télémétrie CCA (15:01)"
+            },
+            {
+                id: "rumeur-2",
+                channel: "Forums spatiaux",
+                claim: "« Le signal de 47 secondes capté dans le Secteur 7 est un message extraterrestre déjà déchiffré par Alterra. »",
+                verdict: "faux",
+                verdictLabel: "FAUX",
+                explanation:
+                    "Aucune intelligence extraterrestre n'a été identifiée. Les relevés spectrométriques de l'EVA-02 indiquent une résonance piézoélectrique naturelle produite par une structure minérale cristalline sous contrainte tectonique.",
+                source: "Dossier Scientifique EVT09-D · Protocole NOVA"
+            },
+            {
+                id: "rumeur-3",
+                channel: "Vidéo décontextualisée",
+                claim: "« Une fuite toxique dans le Module 3 force l'évacuation d'urgence du vaisseau. »",
+                verdict: "trompeur",
+                verdictLabel: "TROMPEUR",
+                explanation:
+                    "Il s'agissait uniquement de la défaillance isolée d'un capteur thermique secondaire (incident EVT-02), réparé en moins de deux heures par l'ingénieur N. Davis. Aucune fuite ni évacuation n'a eu lieu.",
+                source: "Brief interne déclassifié EVT-02 & Journal de bord"
+            },
+            {
+                id: "rumeur-4",
+                channel: "Presse scientifique",
+                claim: "« Deux astronautes d'Alterra effectuent actuellement une sortie EVA à la surface de Kepler-452c. »",
+                verdict: "vrai",
+                verdictLabel: "VRAI",
+                explanation:
+                    "Confirmé. A. Laurent et T. Wong mènent la sortie extravéhiculaire EVA-02 dans le Secteur 7 de la vallée d'Aurelia afin de prélever des carottes minérales près de l'affleurement cristallin S7-X.",
+                source: "Suivi EVA en direct EVT08-C · Passerelle Odyssée IV"
+            },
+            {
+                id: "rumeur-5",
+                channel: "Rumeurs d'archives",
+                claim: "« Les premières photos HD de Kepler-452c ont été retouchées numériquement pour masquer des structures. »",
+                verdict: "faux",
+                verdictLabel: "FAUX",
+                explanation:
+                    "Les clichés publiés dans le communiqué EVT-01 proviennent directement des capteurs optiques haute résolution lors du survol orbital basse altitude, avec un simple étalonnage colorimétrique standard.",
+                source: "Communiqué officiel EVT-01 · Archives Galerie HD"
+            },
+            {
+                id: "rumeur-6",
+                channel: "Partage viral",
+                claim: "« Le Dr Silva a envoyé un message personnel non censuré à sa famille depuis l'orbite de Kepler-452c. »",
+                verdict: "vrai",
+                verdictLabel: "VRAI",
+                explanation:
+                    "Ce message authentique, initialement privé, a été partagé par ses proches puis accompagné avec bienveillance par le Centre de Contrôle Aurora dans le bulletin officiel EVT-03.",
+                source: "Message officiel EVT-03 · Cellule de Communication Alterra"
+            }
+        ];
+
+        const STORAGE_FC_KEY = "alterra_fact_checks_v1";
+        let rumorsList = JSON.parse(localStorage.getItem(STORAGE_FC_KEY)) || DEFAULT_RUMORS;
+        let currentFilter = "all";
+
+        const fcGrid = document.getElementById("fc-grid");
+
+        function renderFactCards() {
+            fcGrid.innerHTML = "";
+            rumorsList.forEach(item => {
+                const isVisible = currentFilter === "all" || item.verdict === currentFilter;
+                const card = document.createElement("article");
+                card.className = `fc-card${isVisible ? "" : " hidden"}`;
+                card.id = item.id;
+                card.dataset.verdict = item.verdict;
+
+                card.innerHTML = `
+                    <div class="fc-card-inner">
+                        <!-- RECTO : LA RUMEUR -->
+                        <div class="fc-face fc-front" role="button" tabindex="0" aria-label="Retourner la carte pour voir la vérification">
+                            <div>
+                                <div class="fc-card-top" style="margin-bottom: 14px;">
+                                    <span class="fc-rumor-tag">AFFIRMATION REPÉRÉE</span>
+                                    <span class="fc-channel">${item.channel}</span>
+                                </div>
+                                <h3 class="fc-claim">${item.claim}</h3>
+                            </div>
+                            <div class="fc-front-hint">
+                                <span>Cliquer pour révéler le verdict CCA</span>
+                                <i data-lucide="rotate-cw" style="width:15px;height:15px;"></i>
+                            </div>
+                        </div>
+
+                        <!-- VERSO : LE VERDICT OFFICIEL -->
+                        <div class="fc-face fc-back" data-verdict="${item.verdict}">
+                            <div class="fc-card-top">
+                                <span class="verdict-badge verdict-${item.verdict}">
+                                    <i data-lucide="${item.verdict === "vrai" ? "check-circle" : item.verdict === "trompeur" ? "alert-circle" : "x-circle"}" style="width:14px;height:14px;"></i>
+                                    VERDICT : ${item.verdictLabel}
+                                </span>
+                                <span class="fc-channel">#${item.id}</span>
+                            </div>
+                            <p class="fc-explanation">${item.explanation}</p>
+                            <div class="fc-source-box">
+                                <strong>SOURCE CCA :</strong> ${item.source}
+                            </div>
+                            <div class="fc-back-actions">
+                                <button type="button" class="fc-mini-btn flip-back-btn">
+                                    <i data-lucide="rotate-ccw" style="width:13px;height:13px;"></i> Voir l'affirmation
+                                </button>
+                                <button type="button" class="fc-mini-btn share-card-btn" data-id="${item.id}">
+                                    <i data-lucide="share-2" style="width:13px;height:13px;"></i> <span>Partager la preuve</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Interaction flip au clic
+                const frontFace = card.querySelector(".fc-front");
+                frontFace.addEventListener("click", () => card.classList.add("flipped"));
+                frontFace.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        card.classList.add("flipped");
+                    }
+                });
+
+                card.querySelector(".flip-back-btn").addEventListener("click", () => {
+                    card.classList.remove("flipped");
+                });
+
+                // Bouton de partage (copie du lien avec ancre)
+                const shareBtn = card.querySelector(".share-card-btn");
+                shareBtn.addEventListener("click", async () => {
+                    const shareUrl = `${window.location.origin}${window.location.pathname}#${item.id}`;
+                    try {
+                        await navigator.clipboard.writeText(shareUrl);
+                        shareBtn.querySelector("span").textContent = "Lien copié !";
+                        setTimeout(() => {
+                            shareBtn.querySelector("span").textContent = "Partager la preuve";
+                        }, 2000);
+                    } catch (_) {
+                        window.location.hash = item.id;
+                    }
+                });
+
+                fcGrid.appendChild(card);
+            });
+
+            // Si une ancre #rumeur-X est présente dans l'URL, retourne automatiquement la carte cible
+            if (window.location.hash) {
+                const targetCard = document.querySelector(window.location.hash);
+                if (targetCard) targetCard.classList.add("flipped");
+            }
+
+            lucide.createIcons();
+        }
+
+        renderFactCards();
+
+        // Filtrage
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentFilter = btn.dataset.filter;
+                renderFactCards();
+            });
+        });
+
+        // Ajout d'une nouvelle rumeur
+        document.getElementById("fc-add-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const claim = document.getElementById("fc-new-claim").value.trim();
+            const verdict = document.getElementById("fc-new-verdict").value;
+            const source = document.getElementById("fc-new-source").value.trim();
+            const explanation = document.getElementById("fc-new-explanation").value.trim();
+
+            if (!claim || !source || !explanation) return;
+
+            const labels = { faux: "FAUX", trompeur: "TROMPEUR", vrai: "VRAI" };
+            rumorsList.unshift({
+                id: `rumeur-${rumorsList.length + 1}`,
+                channel: "Mise à jour CCA · En direct",
+                claim: `« ${claim.replace(/^«|»$/g, "")} »`,
+                verdict,
+                verdictLabel: labels[verdict],
+                explanation,
+                source
+            });
+
+            localStorage.setItem(STORAGE_FC_KEY, JSON.stringify(rumorsList));
+            e.target.reset();
+            renderFactCards();
+        });
+
+        // --- 2. TEMPÊTE SOLAIRE & COMPTE À REBOURS MISSION ---
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+        const disableDegradBtn = document.getElementById("disable-degrad-btn");
+        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") sessionStorage.removeItem("alterra_com_override");
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            enableDegradBtn.textContent = "Revenir au mode auto (décroissance)";
+        }
+
+        disableDegradBtn.addEventListener("click", () => {
+            sessionStorage.setItem("alterra_com_override", "off");
+            syncSolarStormState();
+        });
+
+        enableDegradBtn.addEventListener("click", () => {
+            const now = Date.now();
+            if (now >= STORM_START_MS && now < STORM_END_MS) {
+                sessionStorage.removeItem("alterra_com_override");
+            } else {
+                sessionStorage.setItem("alterra_com_override", "on");
+            }
+            syncSolarStormState();
+        });
+
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function masterTick() {
+            syncSolarStormState();
+            const distance = targetDate - Date.now();
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        masterTick();
+        setInterval(masterTick, 1000);
+    </script>
+</body>
+</html>

@@ -6,6 +6,7 @@
     <title>Alterra Corporation — Cellule de Communication Odyssée IV</title>
     <link rel="stylesheet" href="assets/css/font.css">
     <link rel="stylesheet" href="assets/css/styles.css?v=25">
+    <link rel="stylesheet" href="assets/css/alerte-veille.css">
     <link rel="icon" href="assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -44,11 +45,14 @@
         <nav class="nav-accueil">
             <ul>
                 <li><a href="index.html" class="active"><i data-lucide="home"></i> Accueil</a></li>
-                <li><a href="html/a-propos.html"><i data-lucide="info"></i> À propos</a></li>
+                <li><a href="html/dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
                 <li><a href="html/journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
-                <li><a href="html/galerie.html"><i data-lucide="image"></i> Galerie</a></li>
-                <li><a href="html/postes.html"><i data-lucide="radio"></i> Postes</a></li>
-                <li><a href="html/hero.html"><i data-lucide="users"></i> Héros</a></li>
+                <li><a href="html/eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
+                <li><a href="html/decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
+                <li><a href="html/decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
+                <li><a href="html/fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
+                <li><a href="html/crise.html"><i data-lucide="siren"></i> Crise</a></li>
+                <li><a href="html/equipage.html"><i data-lucide="users"></i> Équipage</a></li>
             </ul>
         </nav>
 
@@ -70,6 +74,24 @@
 
     <!-- CONTENU PRINCIPAL -->
     <main class="main-container">
+        <!-- EVT11-D : Bannière d'accès prioritaire au Centre de Crise -->
+        <div role="region" aria-label="Accès prioritaire Centre de Crise" style="background: rgba(250, 114, 76, 0.14); border: 1px solid rgba(250, 114, 76, 0.45); border-left: 4px solid #FA724C; border-radius: 12px; padding: 12px 18px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: #F8FAFC;">
+                <strong style="color: #FA724C;">CENTRE DE CRISE CCA :</strong> Démentis officiels, vidéo de l'équipage et preuves télémétriques vérifiées disponibles.
+            </span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="html/fact-checking.html" class="btn-secondary" style="padding: 7px 12px; font-size: 0.74rem;">
+                    Vérifier une rumeur
+                </a>
+                <a href="html/crise.html" class="btn-primary" style="padding: 7px 14px; font-size: 0.74rem;">
+                    Accéder au Centre de crise
+                </a>
+            </div>
+        </div>
+
+        <!-- EVT06-C : Section Dernière Alerte / Veille Signal -->
+        <section class="signal-watch-section" id="derniere-alerte-signal" aria-live="polite" style="margin-bottom: 24px;"></section>
+
         <section class="hero-editorial">
             <div>
                 <div class="eyebrow">
@@ -82,11 +104,11 @@
                     Bienvenue sur l'espace officiel d'<strong>Alterra Corporation</strong>. Notre cellule de communication assure le lien entre l'équipage de l'<strong>Odyssée IV</strong> et la Terre : suivis techniques en toute transparence, récits de bord et premières images de la vallée d'Aurelia.
                 </p>
                 <div class="hero-actions">
-                    <a href="html/journal.html" class="btn-primary">
-                        <i data-lucide="activity"></i> Consulter le journal de bord
+                    <a href="html/eva.html" class="btn-primary">
+                        <i data-lucide="navigation"></i> Suivre l'EVA en direct
                     </a>
-                    <a href="html/a-propos.html" class="btn-secondary">
-                        <i data-lucide="book-open"></i> Découvrir l'agence
+                    <a href="html/decouverte.html" class="btn-secondary">
+                        <i data-lucide="sparkles"></i> Dossier Découverte & Signal
                     </a>
                 </div>
             </div>
@@ -99,10 +121,10 @@
                 </div>
                 <ul class="brief-list">
                     <li><span>Destination</span><strong class="corrupt-text" data-clean="Kepler-452c">Kepler-452c</strong></li>
-                    <li><span>Zone d'observation</span><strong class="corrupt-text" data-clean="Vallée d'Aurelia · Site Delta">Vallée d'Aurelia · Site Delta</strong></li>
+                    <li><span>Zone d'observation</span><strong class="corrupt-text" data-clean="Vallée d'Aurelia · Secteur 7">Vallée d'Aurelia · Secteur 7</strong></li>
                     <li><span>Capteur thermique</span><strong style="color: #34D399;">Réparé · Nominal</strong></li>
                     <li><span>Bande passante</span><strong id="brief-bandwidth" style="color: #F19422;">65 % (Stabilisation)</strong></li>
-                    <li><span>Prochaine étape</span><strong id="brief-telemetry" class="corrupt-text" data-clean="EVA Site Delta (ce soir)" style="color: #CB85FF;">EVA Site Delta (ce soir)</strong></li>
+                    <li><span>Opération en cours</span><strong id="brief-telemetry" class="corrupt-text" data-clean="EVA-02 Secteur 7 (En direct)" style="color: #CB85FF;">EVA-02 Secteur 7 (En direct)</strong></li>
                 </ul>
             </aside>
         </section>
@@ -111,11 +133,39 @@
             <div class="section-header">
                 <div>
                     <h2 class="glitch-target" data-text="Explorer le portail de la mission">Explorer le portail de la mission</h2>
-                    <p>Accédez aux rapports techniques, aux archives visuelles et aux portraits de l'équipage.</p>
+                    <p>Accédez aux opérations en direct, aux analyses scientifiques, aux vérifications du CCA et aux archives de l'équipage.</p>
                 </div>
             </div>
 
             <div class="modules-grid">
+                <a href="html/eva.html" class="module-card">
+                    <div class="module-icon teal"><i data-lucide="navigation"></i></div>
+                    <h3 class="corrupt-text" data-clean="Suivi EVA en direct">Suivi EVA en direct</h3>
+                    <p>Carte topographique du Secteur 7, constantes de combinaison et fil horodaté d'A. Laurent et T. Wong.</p>
+                    <span class="module-link">Ouvrir le cockpit EVA <i data-lucide="arrow-right"></i></span>
+                </a>
+
+                <a href="html/decouverte.html" class="module-card">
+                    <div class="module-icon lilac"><i data-lucide="sparkles"></i></div>
+                    <h3 class="corrupt-text" data-clean="Découverte & Signal 47s">Découverte & Signal 47s</h3>
+                    <p>Visualiseur oscilloscopique du signal cristallin, chronologie scientifique et Protocole NOVA.</p>
+                    <span class="module-link">Explorer la découverte <i data-lucide="arrow-right"></i></span>
+                </a>
+
+                <a href="html/fact-checking.html" class="module-card">
+                    <div class="module-icon amber"><i data-lucide="shield-check"></i></div>
+                    <h3 class="corrupt-text" data-clean="Fact-Checking & Preuves">Fact-Checking & Preuves</h3>
+                    <p>Cartes interactives Vrai / Faux / Trompeur pour démonter les rumeurs avec les sources officielles du CCA.</p>
+                    <span class="module-link">Vérifier les faits <i data-lucide="arrow-right"></i></span>
+                </a>
+
+                <a href="html/crise.html" class="module-card">
+                    <div class="module-icon coral"><i data-lucide="siren"></i></div>
+                    <h3 class="corrupt-text" data-clean="Centre de crise CCA">Centre de crise CCA</h3>
+                    <p>Démenti officiel horodaté, transmission vidéo de l'équipage et preuves télémétriques certifiées.</p>
+                    <span class="module-link">Consulter le bulletin <i data-lucide="arrow-right"></i></span>
+                </a>
+
                 <a href="html/journal.html" class="module-card">
                     <div class="module-icon lilac"><i data-lucide="activity"></i></div>
                     <h3 class="corrupt-text" data-clean="Journal de bord technique">Journal de bord technique</h3>
@@ -168,6 +218,110 @@
     <script>
         lucide.createIcons();
 
+        // --- 0. EVT06-C : VEILLE SIGNAL & BASCULE CONFIDENTIEL / PUBLIC ---
+        (function () {
+            const STORAGE_KEY = "alterra_signal_clearance";
+
+            const SIGNAL_CONTENT = {
+                confidential: {
+                    eyebrow: "DERNIÈRE ALERTE · VEILLE TÉLÉMÉTRIQUE RESTREINTE",
+                    title: "Activité électromagnétique inhabituelle détectée — Secteur 7",
+                    badge: "ACCÈS : CONFIDENTIEL",
+                    button: "Passer en diffusion publique",
+                    summary:
+                        "Les capteurs longue portée de l'Odyssée IV ont relevé une signature périodique non répertoriée en provenance du secteur 7 de Kepler-452c. L'analyse est en cours auprès du Centre de Contrôle Aurora avant toute communication officielle.",
+                    telemetry: [
+                        { label: "STATUT", value: "ANALYSE EN COURS" },
+                        { label: "ORIGINE", value: "SECTEUR 7 · KEPLER-452C" },
+                        { label: "PROTOCOLE", value: "VEILLE SILENCIEUSE" }
+                    ],
+                    updates: [
+                        { time: "10:12", text: "Premier relevé d'une modulation régulière capté par la balise orbitale." },
+                        { time: "EN ATTENTE", text: "Espace réservé aux prochaines validations scientifiques du CCA." }
+                    ]
+                },
+                public: {
+                    eyebrow: "DERNIÈRE ALERTE · COMMUNIQUÉ OFFICIEL DÉCLASSIFIÉ",
+                    title: "Signal périodique confirmé dans le Secteur 7 — Protocole NOVA actif",
+                    badge: "DIFFUSION : PUBLIQUE",
+                    button: "Repasser en confidentiel",
+                    summary:
+                        "Le Centre de Contrôle Aurora confirme la détection d'une pulsation régulière (cycle de 47 secondes) émise depuis une formation cristalline du secteur 7. Conformément au Protocole NOVA, les données brutes sont désormais accessibles au public.",
+                    telemetry: [
+                        { label: "STATUT", value: "SIGNAL CONFIRMÉ (47s)" },
+                        { label: "ORIGINE", value: "STRUCTURE CRISTALLINE · S7" },
+                        { label: "PROTOCOLE", value: "NOVA · DIFFUSION OUVERTE" }
+                    ],
+                    updates: [
+                        { time: "10:12", text: "Détection initiale d'une modulation périodique en secteur 7." },
+                        { time: "PUBLIC", text: "Déclassification validée : accès ouvert au suivi EVA et au visualiseur du signal." }
+                    ]
+                }
+            };
+
+            function renderSignalWatch() {
+                const container = document.getElementById("derniere-alerte-signal");
+                if (!container) return;
+
+                const mode = localStorage.getItem(STORAGE_KEY) === "public" ? "public" : "confidential";
+                const data = SIGNAL_CONTENT[mode];
+
+                container.setAttribute("data-clearance", mode);
+                container.innerHTML = `
+                    <div class="signal-watch-header">
+                        <div class="signal-status-group">
+                            <span class="signal-pulse-beacon" aria-hidden="true"></span>
+                            <div>
+                                <span class="signal-eyebrow">${data.eyebrow}</span>
+                                <h2 class="signal-watch-title">${data.title}</h2>
+                            </div>
+                        </div>
+                        <div class="signal-controls">
+                            <span class="clearance-badge">${data.badge}</span>
+                            <button type="button" class="clearance-switch-btn" id="toggle-clearance-btn">
+                                ${data.button}
+                            </button>
+                        </div>
+                    </div>
+                    <div class="signal-watch-body">
+                        <div>
+                            <p class="signal-summary">${data.summary}</p>
+                            <div class="signal-telemetry-strip">
+                                ${data.telemetry
+                                    .map(t => `<div class="telemetry-chip">${t.label} : <strong>${t.value}</strong></div>`)
+                                    .join("")}
+                            </div>
+                            <a href="html/decouverte.html" class="btn-primary signal-public-cta">
+                                Explorer le dossier Découverte & Signal
+                            </a>
+                        </div>
+                        <div class="signal-updates-box">
+                            <div class="signal-updates-title">
+                                <span>Journal des mises à jour</span>
+                                <span>FLUX ÉVOLUTIF</span>
+                            </div>
+                            <ul class="signal-updates-list">
+                                ${data.updates
+                                    .map(u => `<li><time>[${u.time}]</time>${u.text}</li>`)
+                                    .join("")}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+
+                const toggleBtn = container.querySelector("#toggle-clearance-btn");
+                if (toggleBtn) {
+                    toggleBtn.addEventListener("click", () => {
+                        const nextMode = mode === "confidential" ? "public" : "confidential";
+                        localStorage.setItem(STORAGE_KEY, nextMode);
+                        renderSignalWatch();
+                    });
+                }
+            }
+
+            renderSignalWatch();
+        })();
+
         // --- 1. FENÊTRE TEMPORELLE DE LA TEMPÊTE SOLAIRE EVT-04 (DÉCROISSANCE EVT-05) ---
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
         const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
@@ -200,18 +354,18 @@
                     briefBandwidth.style.color = "#F19422";
                 }
                 if (briefTelemetry) {
-                    briefTelemetry.dataset.clean = "EVA Site Delta (ce soir)";
+                    briefTelemetry.dataset.clean = "EVA-02 Secteur 7 (En direct)";
                     briefTelemetry.style.color = "#CB85FF";
                 }
             } else {
                 document.body.classList.remove("com-degrad");
-                if (briefStatusBadge) briefStatusBadge.textContent = "En approche";
+                if (briefStatusBadge) briefStatusBadge.textContent = "Nominal · En orbite";
                 if (briefBandwidth) {
                     briefBandwidth.textContent = "100 % (Nominale)";
                     briefBandwidth.style.color = "#34D399";
                 }
                 if (briefTelemetry) {
-                    briefTelemetry.dataset.clean = "EVA Site Delta (ce soir)";
+                    briefTelemetry.dataset.clean = "EVA-02 Secteur 7 (En direct)";
                     briefTelemetry.style.color = "#34D399";
                 }
                 document.querySelectorAll(".corrupt-text").forEach(el => {

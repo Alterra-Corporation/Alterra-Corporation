@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Découverte Secteur 7 & Visualiseur du Signal — Alterra Corporation</title>
+    <link rel="stylesheet" href="../assets/css/font.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* =========================================================
+           EVT09-D & EVT09-F — SECTION DÉCOUVERTE & VISUALISEUR 47s
+           ========================================================= */
+        .discovery-hero {
+            background: radial-gradient(circle at 85% 20%, rgba(203, 133, 255, 0.16), transparent 55%),
+                        radial-gradient(circle at 15% 85%, rgba(94, 234, 212, 0.12), transparent 50%),
+                        var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-top: 3px solid var(--brand-lilac);
+            border-radius: 18px;
+            padding: 32px 34px;
+            box-shadow: var(--shadow-card);
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .discovery-hero h1 {
+            font-size: 1.85rem;
+            line-height: 1.25;
+            margin: 10px 0 14px;
+        }
+
+        .discovery-hero p {
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .nova-protocol-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(94, 234, 212, 0.1);
+            border: 1px solid rgba(94, 234, 212, 0.35);
+            color: #5EEAD4;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .discovery-kpis {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .dkpi-card {
+            background: rgba(7, 17, 24, 0.85);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .dkpi-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .dkpi-value {
+            font-family: var(--font-subtitle);
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .dkpi-sub {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--brand-lilac);
+            margin-top: 4px;
+            display: block;
+        }
+
+        /* =========================================================
+           MODULE EVT09-F : VISUALISEUR INTERACTIF DU SIGNAL (47s)
+           ========================================================= */
+        .signal-visualizer-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 26px 28px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .viz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .viz-title-group h2 {
+            font-family: var(--font-subtitle);
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin: 4px 0 0;
+        }
+
+        .viz-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .viz-btn {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            padding: 7px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .viz-btn:hover,
+        .viz-btn.active {
+            background: rgba(203, 133, 255, 0.2);
+            border-color: var(--brand-lilac);
+            color: #fff;
+        }
+
+        .viz-zoom-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        .viz-zoom-label input[type="range"] {
+            width: 80px;
+            accent-color: var(--brand-lilac);
+        }
+
+        .oscilloscope-stage {
+            position: relative;
+            background: #060e14;
+            border: 1px solid var(--border-strong);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        #signal-canvas {
+            width: 100%;
+            height: 270px;
+            display: block;
+            cursor: crosshair;
+        }
+
+        .oscilloscope-hud {
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: #5EEAD4;
+        }
+
+        .pulse-flash-tag {
+            background: rgba(203, 133, 255, 0.22);
+            border: 1px solid var(--brand-lilac);
+            color: var(--brand-lilac);
+            padding: 3px 9px;
+            border-radius: 6px;
+            opacity: 0.35;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .pulse-flash-tag.firing {
+            opacity: 1;
+            transform: scale(1.05);
+            background: rgba(203, 133, 255, 0.45);
+            color: #fff;
+        }
+
+        .viz-telemetry-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .viz-stat {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .viz-stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .viz-stat-val {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .nova-disclaimer {
+            background: rgba(94, 234, 212, 0.06);
+            border: 1px solid rgba(94, 234, 212, 0.22);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-family: var(--font-body);
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .nova-disclaimer strong {
+            color: #5EEAD4;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+        }
+
+        /* =========================================================
+           CHRONOLOGIE & DONNÉES SCIENTIFIQUES (EVT09-D)
+           ========================================================= */
+        .discovery-two-col {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 22px;
+        }
+
+        .d-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .d-panel h2 {
+            font-family: var(--font-subtitle);
+            font-size: 1.08rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+        }
+
+        .d-panel h2 svg {
+            width: 18px;
+            height: 18px;
+            color: var(--brand-lilac);
+        }
+
+        .chrono-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            border-left: 2px solid rgba(203, 133, 255, 0.35);
+            padding-left: 16px;
+            margin-left: 6px;
+        }
+
+        .chrono-item {
+            position: relative;
+        }
+
+        .chrono-item::before {
+            content: "";
+            position: absolute;
+            left: -22px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--brand-lilac);
+            border: 2px solid var(--bg-surface);
+        }
+
+        .chrono-date {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: #5EEAD4;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .chrono-item h3 {
+            font-family: var(--font-subtitle);
+            font-size: 0.94rem;
+            color: var(--text-primary);
+            margin: 0 0 4px;
+        }
+
+        .chrono-item p {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .science-data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .science-data-table th,
+        .science-data-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .science-data-table th {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .science-data-table td {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .future-updates-slot {
+            background: rgba(8, 18, 24, 0.75);
+            border: 1px dashed var(--border-strong);
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+
+        .future-updates-slot strong {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--brand-amber);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* FAQ PUBLIQUE (ACCORDÉON) */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .faq-item {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font-subtitle);
+            font-size: 0.92rem;
+            text-align: left;
+            padding: 15px 18px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 18px 16px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        @media (max-width: 960px) {
+            .discovery-hero,
+            .discovery-two-col {
+                grid-template-columns: 1fr;
+            }
+            .viz-telemetry-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .discovery-kpis,
+            .viz-telemetry-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Calques d'interférences électromagnétiques -->
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                </span>
+            </div>
+            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
+                Forcer liaison nominale
+            </button>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="../index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Cellule de Communication">Cellule de Communication</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
+                <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
+                <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
+                <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
+                <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
+                <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
+            Mode auto (décroissance tempête)
+        </button>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+        <!-- BANNIÈRE MONUMENTALE DE LA DÉCOUVERTE (EVT09-D) -->
+        <section class="discovery-hero">
+            <div>
+                <div class="eyebrow">
+                    <i data-lucide="sparkles"></i> DOSSIER SCIENTIFIQUE · SECTEUR 7 · KEPLER-452C
+                </div>
+                <h1 class="glitch-target" data-text="Structure cristalline et pulsation périodique du Secteur 7">
+                    Structure cristalline et pulsation périodique du Secteur 7
+                </h1>
+                <p>
+                    Lors de l'exploration de la crête nord de la vallée d'Aurelia, les capteurs de l'<strong>Odyssée IV</strong> et l'équipe EVA ont localisé une formation minérale cristalline émettant une impulsion électromagnétique régulière toutes les <strong>47 secondes</strong>.
+                </p>
+                <span class="nova-protocol-pill">
+                    <i data-lucide="shield-check"></i> PROTOCOLE NOVA ACTIF · OBSERVATION SCIENTIFIQUE RIGOUREUSE
+                </span>
+            </div>
+
+            <div class="discovery-kpis">
+                <div class="dkpi-card">
+                    <span class="dkpi-label">Période du cycle</span>
+                    <span class="dkpi-value" style="color: #5EEAD4;">47,00 sec</span>
+                    <span class="dkpi-sub">Stabilité : 99,98 %</span>
+                </div>
+                <div class="dkpi-card">
+                    <span class="dkpi-label">Fréquence porteuse</span>
+                    <span class="dkpi-value">1 420,4 MHz</span>
+                    <span class="dkpi-sub">Bande hydrogène neutre</span>
+                </div>
+                <div class="dkpi-card">
+                    <span class="dkpi-label">Matrice minérale</span>
+                    <span class="dkpi-value" style="color: var(--brand-lilac);">Quartz-Silicate</span>
+                    <span class="dkpi-sub">Piézoélectricité naturelle</span>
+                </div>
+                <div class="dkpi-card">
+                    <span class="dkpi-label">Localisation</span>
+                    <span class="dkpi-value">Secteur 7 · S7-X</span>
+                    <span class="dkpi-sub">14°18'S · 71°19'E</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISUALISEUR INTERACTIF DU SIGNAL (EVT09-F) -->
+        <section class="signal-visualizer-card" id="signal">
+            <div class="viz-header">
+                <div class="viz-title-group">
+                    <span class="eyebrow" style="margin-bottom: 2px;">
+                        <i data-lucide="activity"></i> TÉLÉMÉTRIE SPECTROMÈTRE S7-X · CYCLE 47 SECONDES
+                    </span>
+                    <h2>Visualiseur interactif du signal cristallin</h2>
+                </div>
+
+                <div class="viz-controls">
+                    <button type="button" class="viz-btn" id="viz-pause-btn">
+                        <i data-lucide="pause"></i> <span>Pause</span>
+                    </button>
+                    <button type="button" class="viz-btn active" data-speed="1">x1 (Réel)</button>
+                    <button type="button" class="viz-btn" data-speed="5">x5</button>
+                    <button type="button" class="viz-btn" data-speed="10">x10</button>
+                    <label class="viz-zoom-label">
+                        Zoom
+                        <input type="range" id="viz-zoom-range" min="0.6" max="2.2" step="0.1" value="1.1">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Oscilloscope Canvas -->
+            <div class="oscilloscope-stage">
+                <div class="oscilloscope-hud">
+                    <span id="viz-hud-coords">SURVOL : DÉPLACEZ LE CURSEUR SUR L'ONDE</span>
+                    <span class="pulse-flash-tag" id="pulse-flash-tag">● PULSATION 47s</span>
+                </div>
+                <canvas id="signal-canvas" width="960" height="270"></canvas>
+            </div>
+
+            <!-- Données clés en direct -->
+            <div class="viz-telemetry-grid">
+                <div class="viz-stat">
+                    <span class="viz-stat-label">PROCHAINE PULSATION DANS</span>
+                    <span class="viz-stat-val" id="viz-countdown" style="color: #5EEAD4;">47.0 s</span>
+                </div>
+                <div class="viz-stat">
+                    <span class="viz-stat-label">INTENSITÉ INSTANTANÉE</span>
+                    <span class="viz-stat-val" id="viz-intensity">-74.2 dBm</span>
+                </div>
+                <div class="viz-stat">
+                    <span class="viz-stat-label">FRÉQUENCE CENTRALE</span>
+                    <span class="viz-stat-val">1 420.405 MHz</span>
+                </div>
+                <div class="viz-stat">
+                    <span class="viz-stat-label">PULSATIONS DEPUIS DÉCOUVERTE</span>
+                    <span class="viz-stat-val" id="viz-pulse-counter" style="color: var(--brand-lilac);">1 842</span>
+                </div>
+            </div>
+
+            <!-- Mention Protocole NOVA -->
+            <div class="nova-disclaimer">
+                <strong>PROTOCOLE NOVA · NOTE MÉTHODOLOGIQUE :</strong> Conformément aux directives d'éthique scientifique d'Alterra Corporation, les données présentées ci-dessus constituent des mesures physiques brutes. À ce stade des analyses, l'hypothèse privilégiée demeure un phénomène géophysique de résonance piézoélectrique sous contrainte tidale. Aucune interprétation spéculative n'est formulée avant validation par comité indépendant.
+            </div>
+        </section>
+
+        <!-- CHRONOLOGIE & DONNÉES SCIENTIFIQUES (EVT09-D) -->
+        <section class="discovery-two-col">
+            <!-- Chronologie de la découverte -->
+            <div class="d-panel">
+                <h2><i data-lucide="clock"></i> Chronologie de la découverte</h2>
+                <div class="chrono-list">
+                    <div class="chrono-item">
+                        <span class="chrono-date">03 DÉC · 10:12 — DÉTECTION ORBITALE</span>
+                        <h3>Anomalie périodique captée en orbite basse</h3>
+                        <p>Le réseau interférométrique de l'Odyssée IV isole un pic énergétique récurrent toutes les 47 secondes provenant du quadrant nord-est du Secteur 7.</p>
+                    </div>
+                    <div class="chrono-item">
+                        <span class="chrono-date">04 DÉC · 08:46 — DÉPLOIEMENT EVA-02</span>
+                        <h3>Approche pédestre dans la vallée d'Aurelia</h3>
+                        <p>A. Laurent et T. Wong entament une sortie extravéhiculaire équipés d'un spectromètre portable haute sensibilité.</p>
+                    </div>
+                    <div class="chrono-item">
+                        <span class="chrono-date">04 DÉC · 10:28 — IDENTIFICATION S7-X</span>
+                        <h3>Localisation de l'affleurement cristallin</h3>
+                        <p>Identification d'un réseau de cristaux de silicates hydratés alignés le long d'une faille tectonique active, agissant comme résonateur naturel.</p>
+                    </div>
+                    <div class="chrono-item">
+                        <span class="chrono-date">04 DÉC · EN COURS — PROTOCOLES DE MESURE</span>
+                        <h3>Carottage et diffusion publique</h3>
+                        <p>Sécurisation des échantillons minéraux et ouverture de la télémétrie en direct au public sous Protocole NOVA.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Relevés scientifiques + Espace mises à jour -->
+            <div class="d-panel">
+                <h2><i data-lucide="database"></i> Relevés scientifiques & mesures</h2>
+                <table class="science-data-table">
+                    <thead>
+                        <tr>
+                            <th>PARAMÈTRE MESURÉ</th>
+                            <th>VALEUR</th>
+                            <th>INCERTITUDE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Période inter-impulsions</td>
+                            <td>47,002 s</td>
+                            <td>± 0,004 s</td>
+                        </tr>
+                        <tr>
+                            <td>Largeur de bande spectrale</td>
+                            <td>14,8 kHz</td>
+                            <td>± 0,3 kHz</td>
+                        </tr>
+                        <tr>
+                            <td>Température de surface (S7-X)</td>
+                            <td>+16,4 °C</td>
+                            <td>± 0,2 °C</td>
+                        </tr>
+                        <tr>
+                            <td>Champ magnétique local</td>
+                            <td>48,6 µT</td>
+                            <td>± 1,1 µT</td>
+                        </tr>
+                        <tr>
+                            <td>Densité cristalline estimée</td>
+                            <td>2,71 g/cm³</td>
+                            <td>± 0,05 g/cm³</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="future-updates-slot">
+                    <strong>ESPACE RÉSERVÉ · PROCHAINES MISES À JOUR SCIENTIFIQUES</strong>
+                    Les résultats de diffraction aux rayons X des carottes prélevées lors de l'EVA-02 seront publiés ici dès leur analyse complète par le laboratoire de bord (Dr Patel & Dr Silva).
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION FAQ PUBLIQUE (EVT09-D) -->
+        <section class="d-panel">
+            <h2><i data-lucide="help-circle"></i> Questions fréquentes du public (FAQ)</h2>
+            <div class="faq-list">
+                <div class="faq-item open">
+                    <button type="button" class="faq-question">
+                        <span>Quelle est l'origine probable de cette pulsation toutes les 47 secondes ?</span>
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Les premières mesures spectrométriques indiquent un phénomène naturel de résonance piézoélectrique : sous l'effet des micro-contraintes géologiques de Kepler-452c, la structure cristalline du Secteur 7 accumule une charge électrique qu'elle libère à intervalle régulier.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question">
+                        <span>Cette structure présente-t-elle un danger pour l'équipage de l'Odyssée IV ?</span>
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Non. L'émission se situe dans le domaine radio basse énergie (comparable à une balise météorologique terrestre) et ne génère aucun rayonnement ionisant dangereux. Les combinaisons EVA maintiennent une marge de sécurité nominale.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question">
+                        <span>Qu'est-ce que le Protocole NOVA appliqué par Alterra ?</span>
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Le Protocole NOVA encadre la communication des découvertes exobiologiques ou géophysiques majeures : transparence totale des données mesurées, vérification croisée avant publication et interdiction de toute conclusion hâtive ou sensationnaliste.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question">
+                        <span>Des échantillons de cette structure seront-ils ramenés sur Terre ?</span>
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Oui. Deux carottes minérales scellées sous atmosphère contrôlée ont été prélevées par A. Laurent et T. Wong afin d'être analysées en orbite puis rapatriées dans le conteneur scientifique de l'Odyssée IV.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- 1. VISUALISEUR INTERACTIF DU SIGNAL (CYCLE 47 SECONDES — EVT09-F) ---
+        const canvas = document.getElementById("signal-canvas");
+        const ctx = canvas.getContext("2d");
+        const pauseBtn = document.getElementById("viz-pause-btn");
+        const speedBtns = document.querySelectorAll("[data-speed]");
+        const zoomRange = document.getElementById("viz-zoom-range");
+        const vizCountdownEl = document.getElementById("viz-countdown");
+        const intensityEl = document.getElementById("viz-intensity");
+        const pulseCounterEl = document.getElementById("viz-pulse-counter");
+        const pulseFlashTag = document.getElementById("pulse-flash-tag");
+        const hudCoords = document.getElementById("viz-hud-coords");
+
+        const CYCLE_DURATION = 47.0;
+        let isPaused = false;
+        let speedMultiplier = 1;
+        let zoomFactor = 1.1;
+        let simTime = 39.5;
+        let lastFrameTs = performance.now();
+        let pulseCount = 1842;
+        let prevCycleIndex = Math.floor(simTime / CYCLE_DURATION);
+
+        pauseBtn.addEventListener("click", () => {
+            isPaused = !isPaused;
+            pauseBtn.innerHTML = isPaused
+                ? `<i data-lucide="play"></i> <span>Reprendre</span>`
+                : `<i data-lucide="pause"></i> <span>Pause</span>`;
+            lucide.createIcons();
+        });
+
+        speedBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                speedBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                speedMultiplier = Number(btn.dataset.speed);
+            });
+        });
+
+        zoomRange.addEventListener("input", () => {
+            zoomFactor = Number(zoomRange.value);
+        });
+
+        canvas.addEventListener("mousemove", (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const relX = ((e.clientX - rect.left) / rect.width).toFixed(2);
+            const relY = (1 - (e.clientY - rect.top) / rect.height).toFixed(2);
+            hudCoords.textContent = `CURSEUR · PHASE ${(relX * 47).toFixed(1)}s · AMPLITUDE ${(relY * 100).toFixed(0)} %`;
+        });
+
+        canvas.addEventListener("mouseleave", () => {
+            hudCoords.textContent = "SURVOL : DÉPLACEZ LE CURSEUR SUR L'ONDE";
+        });
+
+        function renderOscilloscope(nowTs) {
+            const dt = (nowTs - lastFrameTs) / 1000;
+            lastFrameTs = nowTs;
+
+            if (!isPaused) {
+                simTime += dt * speedMultiplier;
+            }
+
+            const currentCycleIndex = Math.floor(simTime / CYCLE_DURATION);
+            if (currentCycleIndex > prevCycleIndex) {
+                pulseCount += currentCycleIndex - prevCycleIndex;
+                prevCycleIndex = currentCycleIndex;
+                pulseCounterEl.textContent = pulseCount.toLocaleString("fr-FR");
+            }
+
+            const cyclePos = simTime % CYCLE_DURATION;
+            const remaining = Math.max(0, CYCLE_DURATION - cyclePos);
+            vizCountdownEl.textContent = `${remaining.toFixed(1)} s`;
+
+            const distFromPeak = Math.min(cyclePos, CYCLE_DURATION - cyclePos);
+            const pulseEnvelope = Math.exp(-Math.pow(distFromPeak / 1.15, 2));
+
+            if (pulseEnvelope > 0.35) {
+                pulseFlashTag.classList.add("firing");
+            } else {
+                pulseFlashTag.classList.remove("firing");
+            }
+
+            const currentDbm = (-78 + pulseEnvelope * 46).toFixed(1);
+            intensityEl.textContent = `${currentDbm} dBm`;
+
+            const w = canvas.width;
+            const h = canvas.height;
+            const midY = h / 2;
+
+            ctx.fillStyle = "#060e14";
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = "rgba(94, 234, 212, 0.08)";
+            ctx.lineWidth = 1;
+            for (let x = 0; x < w; x += 48) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+                ctx.stroke();
+            }
+            for (let y = 0; y < h; y += 45) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+
+            ctx.strokeStyle = "rgba(203, 133, 255, 0.25)";
+            ctx.beginPath();
+            ctx.moveTo(0, midY);
+            ctx.lineTo(w, midY);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = pulseEnvelope > 0.35 ? "#CB85FF" : "#5EEAD4";
+
+            for (let x = 0; x < w; x++) {
+                const normX = x / w;
+                const carrier = Math.sin(normX * 42 + simTime * 7) * 10;
+                const harmonic = Math.cos(normX * 19 - simTime * 4) * 5;
+                const spatialBurst = Math.exp(-Math.pow((normX - 0.5) / 0.14, 2)) * pulseEnvelope * 78;
+                const y = midY - (carrier + harmonic + Math.sin(normX * 90 + simTime * 18) * spatialBurst) * zoomFactor;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            requestAnimationFrame(renderOscilloscope);
+        }
+
+        requestAnimationFrame(renderOscilloscope);
+
+        // --- 2. FAQ ACCORDÉON ---
+        document.querySelectorAll(".faq-question").forEach(btn => {
+            btn.addEventListener("click", () => {
+                btn.parentElement.classList.toggle("open");
+            });
+        });
+
+        // --- 3. TEMPÊTE SOLAIRE & COMPTE À REBOURS MISSION ---
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+        const disableDegradBtn = document.getElementById("disable-degrad-btn");
+        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") sessionStorage.removeItem("alterra_com_override");
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            enableDegradBtn.textContent = "Revenir au mode auto (décroissance)";
+        }
+
+        disableDegradBtn.addEventListener("click", () => {
+            sessionStorage.setItem("alterra_com_override", "off");
+            syncSolarStormState();
+        });
+
+        enableDegradBtn.addEventListener("click", () => {
+            const now = Date.now();
+            if (now >= STORM_START_MS && now < STORM_END_MS) {
+                sessionStorage.removeItem("alterra_com_override");
+            } else {
+                sessionStorage.setItem("alterra_com_override", "on");
+            }
+            syncSolarStormState();
+        });
+
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function masterTick() {
+            syncSolarStormState();
+            const distance = targetDate - Date.now();
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        masterTick();
+        setInterval(masterTick, 1000);
+    </script>
+</body>
+</html>

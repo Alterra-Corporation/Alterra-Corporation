@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Décodeur du Message (Séquence 4,7s) — Alterra Corporation · Odyssée IV</title>
+    <link rel="stylesheet" href="../assets/css/font.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* =========================================================
+           EVT13-C — DÉCODEUR INTERACTIF DU MESSAGE (47s -> 4,7s)
+           ========================================================= */
+        .com-restore-bar {
+            position: fixed !important;
+            bottom: 20px !important;
+            right: 24px !important;
+            z-index: 9999 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        body.com-degrad .com-restore-bar { display: block !important; }
+        .com-alert-banner .com-toggle-btn { display: none !important; }
+
+        .decoder-hero {
+            background: radial-gradient(circle at 80% 15%, rgba(203, 133, 255, 0.18), transparent 55%),
+                        radial-gradient(circle at 10% 90%, rgba(94, 234, 212, 0.14), transparent 50%),
+                        var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-top: 3px solid #5EEAD4;
+            border-radius: 18px;
+            padding: 28px 32px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .decoder-hero h1 {
+            font-size: 1.75rem;
+            margin: 8px 0 10px;
+        }
+
+        .decoder-hero p {
+            color: var(--text-secondary);
+            max-width: 68ch;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .freq-shift-badge {
+            background: #071118;
+            border: 1px solid rgba(94, 234, 212, 0.45);
+            border-radius: 14px;
+            padding: 16px 20px;
+            font-family: var(--font-mono);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 240px;
+        }
+
+        .freq-shift-label {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .freq-shift-values {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #5EEAD4;
+        }
+
+        .freq-shift-values s {
+            color: var(--brand-coral);
+            opacity: 0.8;
+            font-size: 0.92rem;
+            margin-right: 6px;
+        }
+
+        /* Grille principale : Oscilloscope 4,7s + Étapes de décodage */
+        .decoder-workspace {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 22px;
+        }
+
+        .dec-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .dec-panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .dec-panel-head h2 {
+            font-family: var(--font-subtitle);
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dec-panel-head h2 svg {
+            width: 18px;
+            height: 18px;
+            color: var(--brand-lilac);
+        }
+
+        /* Canvas séquence 4,7s */
+        .seq-canvas-box {
+            position: relative;
+            background: #060e14;
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        #decoder-canvas {
+            width: 100%;
+            height: 220px;
+            display: block;
+        }
+
+        .seq-hud {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: #5EEAD4;
+            pointer-events: none;
+        }
+
+        /* Matrice hexadécimale / binaire en cours de décodage */
+        .matrix-stream {
+            background: #060e14;
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            letter-spacing: 0.08em;
+            word-break: break-all;
+        }
+
+        .matrix-stream .decoded-token {
+            color: #5EEAD4;
+            font-weight: 700;
+            background: rgba(94, 234, 212, 0.12);
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        /* Étapes interactives de décodage */
+        .steps-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .decode-step {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-left: 3px solid var(--text-muted);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color 0.25s ease, opacity 0.25s ease;
+        }
+
+        .decode-step.active {
+            border-left-color: var(--brand-lilac);
+            border-color: rgba(203, 133, 255, 0.45);
+        }
+
+        .decode-step.done {
+            border-left-color: #34D399;
+        }
+
+        .decode-step.locked {
+            opacity: 0.55;
+        }
+
+        .step-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-title {
+            font-family: var(--font-subtitle);
+            font-size: 0.92rem;
+            color: var(--text-primary);
+        }
+
+        .step-badge {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            padding: 3px 8px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+        }
+
+        .decode-step.done .step-badge {
+            background: rgba(52, 211, 153, 0.15);
+            color: #34D399;
+        }
+
+        .step-desc {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .step-control-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .step-slider {
+            flex: 1;
+            accent-color: var(--brand-lilac);
+        }
+
+        .step-action-btn {
+            background: rgba(203, 133, 255, 0.16);
+            border: 1px solid var(--brand-lilac);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            padding: 7px 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .step-action-btn:hover:not(:disabled) {
+            background: rgba(203, 133, 255, 0.32);
+        }
+
+        .step-action-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Révélation finale du message + Protocole NOVA */
+        .revealed-message-box {
+            background: radial-gradient(circle at 50% 0%, rgba(94, 234, 212, 0.14), transparent 70%),
+                        #071118;
+            border: 1px solid rgba(94, 234, 212, 0.45);
+            border-radius: 16px;
+            padding: 24px 28px;
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+            animation: fadeReveal 0.6s ease forwards;
+        }
+
+        .revealed-message-box.visible {
+            display: flex;
+        }
+
+        @keyframes fadeReveal {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .decoded-output-banner {
+            background: rgba(94, 234, 212, 0.08);
+            border-left: 4px solid #5EEAD4;
+            padding: 16px 20px;
+            border-radius: 10px;
+            font-family: var(--font-mono);
+        }
+
+        .decoded-output-banner .seq-label {
+            font-size: 0.72rem;
+            color: #5EEAD4;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .decoded-output-banner .seq-content {
+            font-size: 1.05rem;
+            color: #F8FAFC;
+            line-height: 1.6;
+        }
+
+        .hypotheses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .hypo-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            padding: 15px 16px;
+        }
+
+        .hypo-tag {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--brand-lilac);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .hypo-card h3 {
+            font-family: var(--font-subtitle);
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            margin: 0 0 6px;
+        }
+
+        .hypo-card p {
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 960px) {
+            .decoder-workspace {
+                grid-template-columns: 1fr;
+            }
+            .hypotheses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Calques d'interférences électromagnétiques -->
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="../index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Cellule de Communication">Cellule de Communication</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
+                <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
+                <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
+                <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
+                <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
+                <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <!-- Bouton fixe unique en bas à droite -->
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="toggle-degrad-btn">
+            Simuler mode COM-DEGRAD
+        </button>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+        <!-- EN-TÊTE DE MISSION EVT13-C -->
+        <section class="decoder-hero">
+            <div>
+                <div class="eyebrow">
+                    <i data-lucide="binary"></i> ANALYSE HARMONIQUE · SECTEUR 7 · PROTOCOLE NOVA
+                </div>
+                <h1 class="glitch-target" data-text="Décodeur de la séquence du Secteur 7">
+                    Décodeur de la séquence du Secteur 7
+                </h1>
+                <p>
+                    Les capteurs de l'<strong>Odyssée IV</strong> ont enregistré un resserrement spectaculaire de la période d'émission de la structure S7-X, passée de <strong>47 secondes à 4,7 secondes</strong>. Suivez les étapes interactives ci-dessous pour isoler et décoder la structure interne de cette séquence.
+                </p>
+            </div>
+
+            <div class="freq-shift-badge">
+                <span class="freq-shift-label">PÉRIODE DE RÉPÉTITION OBSERVÉE</span>
+                <div class="freq-shift-values">
+                    <s>47,0 s</s> → 4,70 s (×10)
+                </div>
+                <span style="font-size: 0.72rem; color: var(--brand-lilac);">● Trame structurée détectée</span>
+            </div>
+        </section>
+
+        <!-- ESPACE DE TRAVAIL : VISUALISATION 4,7s + ÉTAPES DE DÉCODAGE -->
+        <section class="decoder-workspace">
+            <!-- GAUCHE : VISUALISATION TEMPS RÉEL DE LA SÉQUENCE 4,7s -->
+            <div class="dec-panel">
+                <div class="dec-panel-head">
+                    <h2><i data-lucide="activity"></i> Séquence accélérée (cycle 4,7 s)</h2>
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #5EEAD4;" id="decode-progress-label">PROGRESSION : 0 %</span>
+                </div>
+
+                <div class="seq-canvas-box">
+                    <div class="seq-hud">
+                        <span>PORTEUSE : 1 420,405 MHz</span>
+                        <span id="seq-cycle-timer">CYCLE : 4.70 s</span>
+                    </div>
+                    <canvas id="decoder-canvas" width="640" height="220"></canvas>
+                </div>
+
+                <div>
+                    <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-bottom: 6px;">
+                        FLUX DE TRAMES BINAIRE / SYMBOLIQUE EN COURS D'EXTRACTION :
+                    </div>
+                    <div class="matrix-stream" id="matrix-stream">
+                        01001101 10110010 [BRUIT_SOLAIRE] 00111010 11000101 [NON_ALIGNÉ] 10101110 01100111 [TRAME_4.7S] 11100010 00101101
+                    </div>
+                </div>
+            </div>
+
+            <!-- DROITE : MÉCANISME DE DÉCODAGE PROGRESSIF (4 ÉTAPES) -->
+            <div class="dec-panel">
+                <div class="dec-panel-head">
+                    <h2><i data-lucide="sliders"></i> Protocole de décodage progressif</h2>
+                    <button type="button" class="step-action-btn" id="reset-decoder-btn" style="background: transparent; border-color: var(--border-strong); font-size: 0.68rem;">
+                        Réinitialiser
+                    </button>
+                </div>
+
+                <div class="steps-stack">
+                    <!-- ÉTAPE 1 -->
+                    <div class="decode-step active" id="step-card-1">
+                        <div class="step-top">
+                            <span class="step-title">Étape 1 · Verrouillage sur la période 4,7 s</span>
+                            <span class="step-badge" id="step-badge-1">EN ATTENTE</span>
+                        </div>
+                        <p class="step-desc">Ajustez le modulateur temporel sur <strong>4,7 s</strong> pour synchroniser les impulsions rapprochées.</p>
+                        <div class="step-control-row">
+                            <input type="range" class="step-slider" id="step1-slider" min="1.0" max="10.0" step="0.1" value="8.2">
+                            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: #5EEAD4; min-width: 48px;" id="step1-val">8.2 s</span>
+                            <button type="button" class="step-action-btn" id="step1-btn">Verrouiller 4,7 s</button>
+                        </div>
+                    </div>
+
+                    <!-- ÉTAPE 2 -->
+                    <div class="decode-step locked" id="step-card-2">
+                        <div class="step-top">
+                            <span class="step-title">Étape 2 · Filtrage des résidus solaires (EVT-04)</span>
+                            <span class="step-badge" id="step-badge-2">VERROUILLÉ</span>
+                        </div>
+                        <p class="step-desc">Isolez le bruit électromagnétique résiduel de la tempête solaire pour nettoyer les paquets d'impulsions.</p>
+                        <div class="step-control-row">
+                            <button type="button" class="step-action-btn" id="step2-btn" disabled>Appliquer le filtre passe-bande</button>
+                        </div>
+                    </div>
+
+                    <!-- ÉTAPE 3 -->
+                    <div class="decode-step locked" id="step-card-3">
+                        <div class="step-top">
+                            <span class="step-title">Étape 3 · Segmentation des groupes harmoniques</span>
+                            <span class="step-badge" id="step-badge-3">VERROUILLÉ</span>
+                        </div>
+                        <p class="step-desc">Regroupez les impulsions modulées en triplets mathématiques (suites de nombres premiers et rapports géométriques).</p>
+                        <div class="step-control-row">
+                            <button type="button" class="step-action-btn" id="step3-btn" disabled>Aligner la matrice binaire</button>
+                        </div>
+                    </div>
+
+                    <!-- ÉTAPE 4 -->
+                    <div class="decode-step locked" id="step-card-4">
+                        <div class="step-top">
+                            <span class="step-title">Étape 4 · Reconstitution de la séquence finale</span>
+                            <span class="step-badge" id="step-badge-4">VERROUILLÉ</span>
+                        </div>
+                        <p class="step-desc">Assemblez les blocs validés pour afficher la transcription scientifique complète.</p>
+                        <div class="step-control-row">
+                            <button type="button" class="step-action-btn" id="step4-btn" disabled>Révéler la séquence décodée</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION DE RÉVÉLATION FINALE + HYPOTHÈSES PROTOCOLE NOVA -->
+        <section class="revealed-message-box" id="revealed-message-box" aria-live="polite">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <span class="eyebrow" style="margin: 0;"><i data-lucide="check-circle"></i> SÉQUENCE RECONSTITUÉE · VALIDATION CCA</span>
+                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #5EEAD4;">PROTOCOLE NOVA · ANALYSE PRUDENTE</span>
+            </div>
+
+            <div class="decoded-output-banner">
+                <span class="seq-label">TRANSCRIPTION STRUCTURELLE DU SIGNAL (CYCLE 4,70 s) :</span>
+                <div class="seq-content">
+                    [2 · 3 · 5 · 7 · 11 · 13] — [RAPPORT ORBITAL KEPLER-452c : 1.00 : 1.618] — [COORDONNÉES RELATIVES : SECTEUR 7 · POINT S7-X · PROFONDEUR -142 M]
+                </div>
+            </div>
+
+            <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; margin: 0;">
+                La séquence répétée toutes les <strong>4,7 secondes</strong> ne contient pas de langage articulé, mais une <strong>signature mathématique ordonnée</strong> (suite des six premiers nombres premiers suivie d'un repère géométrique pointant vers le sous-sol immédiat de l'anomalie S7-X). Conformément au <strong>Protocole NOVA</strong>, le Centre de Contrôle Aurora présente les trois hypothèses scientifiques actuellement à l'étude :
+            </p>
+
+            <div class="hypotheses-grid">
+                <article class="hypo-card">
+                    <span class="hypo-tag">HYPOTHÈSE A · PRIVILÉGIÉE</span>
+                    <h3>Résonance harmonique de cavité</h3>
+                    <p>Le resserrement de 47 s à 4,7 s pourrait résulter d'une modification de pression géothermique dans une cavité cristalline souterraine située à 142 m de profondeur.</p>
+                </article>
+
+                <article class="hypo-card">
+                    <span class="hypo-tag">HYPOTHÈSE B · À L'ÉTUDE</span>
+                    <h3>Balise géophysique passive</h3>
+                    <p>La régularité mathématique des impulsions pourrait correspondre à un phénomène de rétroaction piézoélectrique auto-régulé encore inconnu sur Terre.</p>
+                </article>
+
+                <article class="hypo-card">
+                    <span class="hypo-tag">HYPOTHÈSE C · NON CONFIRMÉE</span>
+                    <h3>Artefact ou émetteur artificiel</h3>
+                    <p>Bien que la structure ordonnée intrigue la communauté scientifique, aucune preuve matérielle ne permet à ce stade d'attribuer le signal à une origine artificielle.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Thomas</li>
+                    <li>Lysandre</li>
+                    <li>Romain</li>
+                    <li>Oïhan</li>
+                    <li>Nicolas</li>
+                    <li>Mathieu</li>
+                    <li>Gauthier</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- 1. OSCILLOSCOPE SÉQUENCE 4,7 SECONDES (EVT13-C) ---
+        const canvas = document.getElementById("decoder-canvas");
+        const ctx = canvas.getContext("2d");
+        const seqCycleTimerEl = document.getElementById("seq-cycle-timer");
+        let decodeStage = 0; // 0 à 4
+        let tSim = 0;
+        let prevTs = performance.now();
+
+        function drawDecoderWave(nowTs) {
+            const dt = (nowTs - prevTs) / 1000;
+            prevTs = nowTs;
+            tSim += dt;
+
+            const cycle = 4.7;
+            const pos = tSim % cycle;
+            seqCycleTimerEl.textContent = `CYCLE : ${(cycle - pos).toFixed(2)} s`;
+
+            const w = canvas.width;
+            const h = canvas.height;
+            const mid = h / 2;
+
+            ctx.fillStyle = "#060e14";
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = "rgba(94, 234, 212, 0.08)";
+            ctx.lineWidth = 1;
+            for (let x = 0; x < w; x += 40) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+
+            ctx.beginPath();
+            ctx.lineWidth = 2.3;
+            ctx.strokeStyle = decodeStage >= 3 ? "#5EEAD4" : "#CB85FF";
+
+            // Plus decodeStage avance, plus le bruit diminue et les impulsions carrées apparaissent
+            const noiseAmp = Math.max(2, 22 - decodeStage * 5.5);
+            const pulseSharpness = 1 + decodeStage * 1.4;
+
+            for (let x = 0; x < w; x++) {
+                const nx = x / w;
+                const phase = (nx * 4.7 + tSim) % 4.7;
+                // Paquets d'impulsions structurées (2, 3, 5...)
+                const packet = Math.sin(nx * 28 - tSim * 6) > 0.45 ? 36 * (pulseSharpness / 4) : 0;
+                const noise = (Math.sin(nx * 130 + tSim * 25) + Math.cos(nx * 87 - tSim * 19)) * (noiseAmp * 0.45);
+                const y = mid - (packet + noise);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            requestAnimationFrame(drawDecoderWave);
+        }
+        requestAnimationFrame(drawDecoderWave);
+
+        // --- 2. MÉCANISME DE DÉCODAGE PROGRESSIF EN 4 ÉTAPES ---
+        const step1Slider = document.getElementById("step1-slider");
+        const step1Val = document.getElementById("step1-val");
+        const step1Btn = document.getElementById("step1-btn");
+        const step2Btn = document.getElementById("step2-btn");
+        const step3Btn = document.getElementById("step3-btn");
+        const step4Btn = document.getElementById("step4-btn");
+        const matrixStream = document.getElementById("matrix-stream");
+        const progressLabel = document.getElementById("decode-progress-label");
+        const revealedBox = document.getElementById("revealed-message-box");
+
+        step1Slider.addEventListener("input", () => {
+            step1Val.textContent = `${Number(step1Slider.value).toFixed(1)} s`;
+        });
+
+        function unlockStep(num) {
+            const card = document.getElementById(`step-card-${num}`);
+            const badge = document.getElementById(`step-badge-${num}`);
+            card.classList.remove("locked");
+            card.classList.add("active");
+            badge.textContent = "PRÊT";
+            document.getElementById(`step${num}-btn`).disabled = false;
+        }
+
+        function completeStep(num) {
+            const card = document.getElementById(`step-card-${num}`);
+            const badge = document.getElementById(`step-badge-${num}`);
+            card.classList.remove("active");
+            card.classList.add("done");
+            badge.textContent = "VALIDÉ ✓";
+            document.getElementById(`step${num}-btn`).disabled = true;
+            decodeStage = num;
+            progressLabel.textContent = `PROGRESSION : ${num * 25} %`;
+        }
+
+        step1Btn.addEventListener("click", () => {
+            step1Slider.value = "4.7";
+            step1Val.textContent = "4.7 s";
+            step1Slider.disabled = true;
+            completeStep(1);
+            matrixStream.innerHTML = `<span class="decoded-token">[SYNC 4.70s]</span> 01001101 10110010 [BRUIT_SOLAIRE] 00111010 <span class="decoded-token">[TRAME_OK]</span> 10101110 01100111`;
+            unlockStep(2);
+        });
+
+        step2Btn.addEventListener("click", () => {
+            completeStep(2);
+            matrixStream.innerHTML = `<span class="decoded-token">[SYNC 4.70s]</span> <span class="decoded-token">[FILTRE_NET]</span> 00000010 · 00000011 · 00000101 · 00000111 · 00001011 · 00001101 <span class="decoded-token">[HARMONIQUE]</span>`;
+            unlockStep(3);
+        });
+
+        step3Btn.addEventListener("click", () => {
+            completeStep(3);
+            matrixStream.innerHTML = `<span class="decoded-token">[PREMIERS : 2, 3, 5, 7, 11, 13]</span> — <span class="decoded-token">[RATIO : 1.618]</span> — <span class="decoded-token">[VECTEUR : S7-X / -142M]</span>`;
+            unlockStep(4);
+        });
+
+        step4Btn.addEventListener("click", () => {
+            completeStep(4);
+            revealedBox.classList.add("visible");
+            revealedBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+
+        document.getElementById("reset-decoder-btn").addEventListener("click", () => {
+            decodeStage = 0;
+            progressLabel.textContent = "PROGRESSION : 0 %";
+            revealedBox.classList.remove("visible");
+            step1Slider.disabled = false;
+            step1Slider.value = "8.2";
+            step1Val.textContent = "8.2 s";
+            matrixStream.textContent = "01001101 10110010 [BRUIT_SOLAIRE] 00111010 11000101 [NON_ALIGNÉ] 10101110 01100111 [TRAME_4.7S] 11100010 00101101";
+
+            [1, 2, 3, 4].forEach(n => {
+                const c = document.getElementById(`step-card-${n}`);
+                const b = document.getElementById(`step-badge-${n}`);
+                const btn = document.getElementById(`step${n}-btn`);
+                c.classList.remove("done", "active", "locked");
+                if (n === 1) {
+                    c.classList.add("active");
+                    b.textContent = "EN ATTENTE";
+                    btn.disabled = false;
+                } else {
+                    c.classList.add("locked");
+                    b.textContent = "VERROUILLÉ";
+                    btn.disabled = true;
+                }
+            });
+        });
+
+        // --- 3. BOUTON FIXE COM-DEGRAD & COMPTE À REBOURS MISSION ---
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+        const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            return h > 0 ? `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s` : `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        }
+
+        function syncSolarStormState() {
+            const now = Date.now();
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
+
+            if (!isStormActiveByTime) {
+                if (override === "off") sessionStorage.removeItem("alterra_com_override");
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+        }
+
+        toggleDegradBtn.addEventListener("click", () => {
+            const isCurrentlyDegraded = document.body.classList.contains("com-degrad");
+            sessionStorage.setItem("alterra_com_override", isCurrentlyDegraded ? "off" : "on");
+            syncSolarStormState();
+        });
+
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function masterTick() {
+            syncSolarStormState();
+            const distance = targetDate - Date.now();
+            if (distance <= 0) {
+                countdownEl.textContent = "00h 00m 00s";
+                countdownBox.classList.add("finished");
+                return;
+            }
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        }
+
+        masterTick();
+        setInterval(masterTick, 1000);
+    </script>
+</body>
+</html>
