@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronique Finale Odyssée IV — Alterra Corporation · Mission AURORA</title>
+    <link rel="stylesheet" href="../assets/css/font.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=27">
+    <link rel="stylesheet" href="../assets/css/light-mode.css">
+    <script src="../assets/Js/theme-toggle.js"></script>
+    <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* =========================================================
+           MISE EN SCÈNE : CHRONIQUE FINALE (PIÈCE MAÎTRESSE)
+           ========================================================= */
+        .masterpiece-hero {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-top: 4px solid var(--brand-lilac);
+            border-radius: 18px;
+            padding: 46px 42px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .masterpiece-hero::after {
+            content: "";
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(203, 133, 255, 0.16), transparent 70%);
+            pointer-events: none;
+        }
+
+        .masterpiece-kpis {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .kpi-pill {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .kpi-pill span {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .kpi-pill strong {
+            font-family: var(--font-subtitle);
+            font-size: 1.12rem;
+            color: var(--brand-lilac);
+            font-weight: 400;
+        }
+
+        /* Frise narrative en 5 actes */
+        .arc-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            position: relative;
+        }
+
+        .arc-chapter {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+            align-items: center;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-left: 4px solid var(--brand-lilac);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--shadow-card);
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .arc-chapter:hover {
+            border-color: var(--brand-lilac);
+            transform: translateY(-2px);
+        }
+
+        .arc-chapter.act-discovery { border-left-color: #5EEAD4; }
+        .arc-chapter.act-crisis { border-left-color: var(--brand-coral); }
+        .arc-chapter.act-signal { border-left-color: var(--brand-amber); }
+        .arc-chapter.act-crew { border-left-color: var(--brand-lilac); }
+
+        .act-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 6px;
+            background: var(--accent-purple-soft);
+            color: var(--brand-lilac);
+            margin-bottom: 12px;
+        }
+
+        .act-discovery .act-badge { background: var(--accent-teal-soft); color: #5EEAD4; }
+        .act-crisis .act-badge { background: var(--accent-coral-soft); color: var(--brand-coral); }
+        .act-signal .act-badge { background: var(--accent-amber-soft); color: var(--brand-amber); }
+
+        .arc-content h2 {
+            font-family: var(--font-title);
+            font-size: 1.38rem;
+            font-weight: 400;
+            letter-spacing: 0.03em;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .arc-content p {
+            font-family: var(--font-body);
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+            line-height: 1.72;
+            margin-bottom: 18px;
+        }
+
+        .arc-media {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .arc-media img {
+            width: 100%;
+            max-height: 290px;
+            object-fit: contain;
+            background: #070E14;
+            display: block;
+        }
+
+        .arc-media-caption {
+            padding: 10px 14px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-hairline);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Boîte Télémétrie & Analyses */
+        .transmission-box {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .waveform-visual {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            height: 44px;
+            padding: 0 10px;
+            background: rgba(203, 133, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .waveform-bar {
+            flex: 1;
+            background: var(--brand-lilac);
+            border-radius: 3px;
+            animation: pulseWave 1.4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseWave {
+            0% { height: 22%; opacity: 0.45; }
+            100% { height: 92%; opacity: 1; }
+        }
+
+        .crew-quote-card {
+            background: linear-gradient(135deg, rgba(73, 44, 120, 0.35), rgba(19, 63, 75, 0.35));
+            border: 1px solid rgba(203, 133, 255, 0.35);
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .crew-quote-card blockquote {
+            font-family: var(--font-body);
+            font-size: 1.02rem;
+            font-style: italic;
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        .crew-signature {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--brand-lilac);
+        }
+
+        /* Showcase des productions clés */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .showcase-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .showcase-item:hover {
+            border-color: var(--brand-lilac);
+            transform: translateY(-3px);
+        }
+
+        .showcase-item h3 {
+            font-family: var(--font-subtitle);
+            font-size: 0.96rem;
+            color: var(--text-primary);
+        }
+
+        .showcase-item p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            flex: 1;
+        }
+
+        /* Mode clair */
+        body.light-mode .masterpiece-hero,
+        body.light-mode .arc-chapter,
+        body.light-mode .showcase-item {
+            background: #FFFFFF !important;
+            border-color: rgba(73, 44, 120, 0.18) !important;
+        }
+
+        body.light-mode .kpi-pill,
+        body.light-mode .arc-media,
+        body.light-mode .transmission-box {
+            background: #F4F6FB !important;
+        }
+
+        @media (max-width: 960px) {
+            .arc-chapter {
+                grid-template-columns: 1fr;
+            }
+            .masterpiece-kpis {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .showcase-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="static-noise-overlay" aria-hidden="true"></div>
+    <div class="scan-tear-bar" aria-hidden="true"></div>
+
+    <!-- Bandeau d'alerte Tempête Solaire -->
+    <div class="com-alert-banner" role="alert">
+        <div class="com-alert-inner">
+            <div class="com-alert-text">
+                <i data-lucide="alert-triangle"></i>
+                <span>
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <a href="../index.html" class="header-brand">
+            <div class="logo-wrapper">
+                <img src="../assets/imgs/Logo.svg" alt="Logo Alterra Corporation">
+            </div>
+            <div class="brand-info">
+                <span class="big-title glitch-target" data-text="ALTERRA">ALTERRA</span>
+                <span class="brand-tag corrupt-text" data-clean="Cellule de Communication">Cellule de Communication</span>
+            </div>
+        </a>
+
+        <nav class="nav-accueil">
+            <ul>
+                <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal</a></li>
+                <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger active">
+                        <i data-lucide="compass"></i> Explorer <i data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="chronique.html" class="active"><i data-lucide="award"></i> Chronique Finale</a>
+                        <a href="galerie.html"><i data-lucide="aperture"></i> Galerie Kepler-452c</a>
+                        <a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte NOVA</a>
+                        <a href="decodeur.html"><i data-lucide="binary"></i> Décodeur 4,7s</a>
+                        <a href="equipage.html"><i data-lucide="users"></i> Équipage</a>
+                    </div>
+                </li>
+                <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
+                <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-countdown" title="Fin de mission : 4 Décembre 2026 à 17h00">
+            <div class="countdown-info">
+                <span class="countdown-label">Fin de mission</span>
+                <span class="countdown-timer" id="mission-countdown">--h --m --s</span>
+            </div>
+            <span class="status-indicator"></span>
+        </div>
+    </header>
+
+    <!-- Bouton simulation mode COM-DEGRAD -->
+    <div class="com-restore-bar">
+        <button type="button" class="com-toggle-btn" id="toggle-degrad-btn">
+            Simuler mode COM-DEGRAD
+        </button>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+
+        <!-- INTRODUCTION : SYNTHÈSE DE L'EXPÉDITION -->
+        <section class="masterpiece-hero">
+            <div class="eyebrow">
+                <i data-lucide="award"></i> <span>Archive Historique · Mission AURORA / Odyssée IV</span>
+            </div>
+            <h1 class="glitch-target" data-text="Kepler-452c : Le Récit Complet de l'Odyssée IV">
+                Kepler-452c : Le Récit Complet de l'Odyssée IV
+            </h1>
+            <p>
+                Pendant 32 heures d'opérations continues à <strong>1 400 années-lumière de la Terre</strong>, la <strong>Cellule de Communication d'Alterra</strong> a assuré le lien entre l'équipage de l'Odyssée IV et l'humanité. Retrouvez en cinq actes l'intégralité de cette épopée scientifique et humaine.
+            </p>
+            <div class="masterpiece-kpis">
+                <div class="kpi-pill">
+                    <span>Distance Terre</span>
+                    <strong>1 400 al</strong>
+                </div>
+                <div class="kpi-pill">
+                    <span>Atmosphère</span>
+                    <strong>78% N₂ · 20% O₂</strong>
+                </div>
+                <div class="kpi-pill">
+                    <span>Signal NOVA</span>
+                    <strong>Période 4,7 s</strong>
+                </div>
+                <div class="kpi-pill">
+                    <span>Équipage</span>
+                    <strong>6 / 6 Intègres</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- L'ARC COMPLET EN 5 ACTES -->
+        <section class="arc-timeline" aria-label="Chronologie complète de la mission">
+
+            <!-- ACTE I : ARRIVÉE EN ORBITE -->
+            <article class="arc-chapter">
+                <div class="arc-content">
+                    <span class="act-badge"><i data-lucide="orbit"></i> ACTE I · ARRIVÉE EN ORBITE</span>
+                    <h2>Insertion orbitale & Premier contact visuel</h2>
+                    <p>
+                        Après un transit interstellaire historique, le vaisseau <strong>Odyssey IV</strong> se place en orbite basse autour de <strong>Kepler-452c</strong>. Les premières images haute résolution de la vallée d'Aurelia et les sorties extravéhiculaires confirment la présence d'une atmosphère respirable et de bassins liquides stables.
+                    </p>
+                    <a href="galerie.html" class="btn-secondary">
+                        <i data-lucide="aperture"></i> Explorer les clichés officiels
+                    </a>
+                </div>
+                <div class="arc-media">
+                    <img src="../assets/imgs/instagram_post-2.webp" alt="Premier contact en orbite autour de Kepler-452c">
+                    <div class="arc-media-caption">
+                        <span>EVT-01 · Orbite Kepler-452c</span>
+                        <span>Cmdt. E. Ripley</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ACTE II : DÉCOUVERTE SCIENTIFIQUE -->
+            <article class="arc-chapter act-discovery">
+                <div class="arc-content">
+                    <span class="act-badge"><i data-lucide="sparkles"></i> ACTE II · DÉCOUVERTE SCIENTIFIQUE</span>
+                    <h2>L'anomalie NOVA et l'écosystème d'Aurelia</h2>
+                    <p>
+                        Les relevés spectroscopiques menés par la <strong>Dr. Sarah Chen</strong> et le <strong>Dr. S. Patel</strong> révèlent une signature biologique inédite dans le Secteur 7, accompagnée d'une impulsion électromagnétique régulière toutes les <strong>4,7 secondes</strong> baptisée <em>Signal NOVA</em>.
+                    </p>
+                    <a href="decouverte.html" class="btn-secondary">
+                        <i data-lucide="microscope"></i> Consulter le dossier NOVA
+                    </a>
+                </div>
+                <div class="transmission-box">
+                    <div class="brief-header">
+                        <span class="brief-title">Analyse Spectroscopique · Secteur 7</span>
+                        <span class="brief-badge" style="color:#5EEAD4;background:rgba(19,63,75,0.5);">BIOSIGNATURE</span>
+                    </div>
+                    <ul class="brief-list">
+                        <li><span>Zone d'observation</span><strong>Vallée d'Aurelia</strong></li>
+                        <li><span>Composé détecté</span><strong>Chlorophylle exotique</strong></li>
+                        <li><span>Période impulsionnelle</span><strong>4,70 s (NOVA)</strong></li>
+                        <li><span>Niveau de validation</span><strong>Confirmé · EVT-03</strong></li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ACTE III : CRISES & TEMPÊTE SOLAIRE -->
+            <article class="arc-chapter act-crisis">
+                <div class="arc-content">
+                    <span class="act-badge"><i data-lucide="siren"></i> ACTE III · GESTION DE CRISES</span>
+                    <h2>Tempête solaire & Lutte contre la désinformation</h2>
+                    <p>
+                        Frappé par une éruption solaire majeure (passage en mode dégradé <strong>COM-DEGRAD</strong>) et ciblé par une vague de fausses rumeurs annonçant la perte du vaisseau, le pôle communication déploie un protocole de crise : démenti officiel du Commandant Ripley, cellule de fact-checking en temps réel et suivi EVA sécurisé.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="crise.html" class="btn-secondary"><i data-lucide="shield-alert"></i> Protocole de crise</a>
+                        <a href="fact-checking.html" class="btn-secondary"><i data-lucide="shield-check"></i> Fact-Checking</a>
+                    </div>
+                </div>
+                <div class="transmission-box">
+                    <div class="brief-header">
+                        <span class="brief-title">Journal de Crise · Incidents Critiques</span>
+                        <span class="brief-badge" style="color:var(--brand-coral);background:rgba(250,114,76,0.18);">RÉSOLUS</span>
+                    </div>
+                    <ul class="brief-list">
+                        <li><span>EVT-02 · Silence radio</span><strong>Relais rétabli</strong></li>
+                        <li><span>EVT-04 · Tempête solaire</span><strong>Mode COM-DEGRAD</strong></li>
+                        <li><span>Désinformation réseau</span><strong>3 fake news démenties</strong></li>
+                        <li><span>Sortie EVA critique</span><strong>Équipage sécurisé</strong></li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ACTE IV : SIGNAL RETOUR -->
+            <article class="arc-chapter act-signal">
+                <div class="arc-content">
+                    <span class="act-badge"><i data-lucide="radio"></i> ACTE IV · SIGNAL RETOUR</span>
+                    <h2>Stabilisation télémétrique & Décodage de la trame 4,7s</h2>
+                    <p>
+                        À mesure que la tempête magnétique décroît, les antennes relais d'Alterra verrouillent à nouveau la porteuse principale de l'Odyssey IV. L'analyse complète de la séquence périodique confirme l'origine naturelle et harmonique du phénomène observé sur Kepler-452c.
+                    </p>
+                    <a href="decodeur.html" class="btn-secondary">
+                        <i data-lucide="binary"></i> Tester le décodeur 4,7s
+                    </a>
+                </div>
+                <div class="transmission-box">
+                    <div class="brief-header">
+                        <span class="brief-title">Télémétrie Réseau · Porteuse Deep-Space</span>
+                        <span class="brief-badge">SIGNAL VERROUILLÉ</span>
+                    </div>
+                    <div class="waveform-visual" aria-hidden="true">
+                        <div class="waveform-bar" style="animation-delay:0.0s"></div>
+                        <div class="waveform-bar" style="animation-delay:0.2s"></div>
+                        <div class="waveform-bar" style="animation-delay:0.4s"></div>
+                        <div class="waveform-bar" style="animation-delay:0.1s"></div>
+                        <div class="waveform-bar" style="animation-delay:0.5s"></div>
+                        <div class="waveform-bar" style="animation-delay:0.3s"></div>
+                        <div class="waveform-bar" style="animation-delay:0.6s"></div>
+                        <div class="waveform-bar" style="animation-delay:0.15s"></div>
+                        <div class="waveform-bar" style="animation-delay:0.35s"></div>
+                        <div class="waveform-bar" style="animation-delay:0.55s"></div>
+                        <div class="waveform-bar" style="animation-delay:0.25s"></div>
+                        <div class="waveform-bar" style="animation-delay:0.45s"></div>
+                    </div>
+                    <ul class="brief-list">
+                        <li><span>Intégrité des paquets</span><strong>99,4 %</strong></li>
+                        <li><span>Latence relais quantique</span><strong>Nominale</strong></li>
+                        <li><span>Statut modules 1 à 3</span><strong>Opérationnels</strong></li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ACTE V : MESSAGE FINAL DE L'ÉQUIPAGE -->
+            <article class="arc-chapter act-crew">
+                <div class="arc-content">
+                    <span class="act-badge"><i data-lucide="users"></i> ACTE V · MESSAGE FINAL DE L'ÉQUIPAGE</span>
+                    <h2>« Nous ne sommes plus seulement des observateurs »</h2>
+                    <div class="crew-quote-card">
+                        <blockquote>
+                            « Ici le Commandant Ellen Ripley, à bord de l'Odyssey IV. Malgré les tempêtes et le silence radio, nos six membres d'équipage sont sains et saufs. Sous nos yeux s'étend un monde vivant, baigné d'eau et de lumière ambrée. Ce que nous avons accompli ici appartient désormais à toute l'humanité. »
+                        </blockquote>
+                        <span class="crew-signature">
+                            — Transmission finale · Ripley, Patel, Chen, Davis, Laurent & Wong · 04/12/2026
+                        </span>
+                    </div>
+                </div>
+                <div class="arc-media">
+                    <img src="../assets/imgs/instagram_post-3.webp" alt="Vaisseau Odyssey IV en orbite">
+                    <div class="arc-media-caption">
+                        <span>ODYSSEY IV · Mission accomplie</span>
+                        <span>Kepler-452c</span>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- VALORISATION DES PRODUCTIONS DE LA CELLULE -->
+        <section>
+            <div class="section-header">
+                <div>
+                    <h2>Productions & Livrables de la Cellule</h2>
+                    <p>Accès direct aux supports créés durant les 32 heures de mission.</p>
+                </div>
+            </div>
+            <div class="showcase-grid">
+                <a href="postes.html" class="showcase-item">
+                    <span class="act-badge" style="margin-bottom:0;">12 Supports Officiels</span>
+                    <h3>Communiqués, Charte & Infographies</h3>
+                    <p>Consultation plein écran et téléchargement de l'ensemble des PDF et visuels produits par l'équipe.</p>
+                    <span class="module-link">Ouvrir la médiathèque <i data-lucide="arrow-right"></i></span>
+                </a>
+                <a href="dashboard.html" class="showcase-item">
+                    <span class="act-badge" style="margin-bottom:0;">Salle de Contrôle</span>
+                    <h3>Tableau de bord synthétique</h3>
+                    <p>Indicateurs clés, cartographie du Secteur 7 et chronologie interactive de l'expédition.</p>
+                    <span class="module-link">Voir la synthèse <i data-lucide="arrow-right"></i></span>
+                </a>
+                <a href="eva.html" class="showcase-item">
+                    <span class="act-badge" style="margin-bottom:0;">Télémétrie Temps Réel</span>
+                    <h3>Suivi EVA & Équipage</h3>
+                    <p>Fiches d'accréditation des 6 astronautes et constantes vitales en sortie extravéhiculaire.</p>
+                    <span class="module-link">Accéder au suivi EVA <i data-lucide="arrow-right"></i></span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <div class="footer-container">
+            <p class="footer-copy">© 2026 Alterra Corporation — Cellule de Communication.</p>
+            <div class="footer-team">
+                <h2>Équipe :</h2>
+                <ul>
+                    <li>Sarah</li>
+                    <li>Ellyna</li>
+                    <li>Thomas</li>
+                    <li>Pierre</li>
+                    <li>Samuel</li>
+                    <li>Célia</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+        const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
+        if (toggleDegradBtn) {
+            toggleDegradBtn.addEventListener("click", () => {
+                const isDegrad = document.body.classList.toggle("com-degrad");
+                toggleDegradBtn.textContent = isDegrad
+                    ? "Rétablir signal nominal"
+                    : "Simuler mode COM-DEGRAD";
+            });
+        }
+
+        const missionEnd = new Date("2026-12-04T17:00:00+01:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const bannerEtaEl = document.getElementById("banner-storm-eta");
+
+        function updateTimers() {
+            const now = Date.now();
+            const diff = Math.max(0, missionEnd - now);
+            const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+            const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+            const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+            const formatted = `${h}h ${m}m ${s}s`;
+
+            if (countdownEl) countdownEl.textContent = formatted;
+            if (bannerEtaEl) bannerEtaEl.textContent = formatted;
+        }
+
+        updateTimers();
+        setInterval(updateTimers, 1000);
+    </script>
+</body>
+</html>

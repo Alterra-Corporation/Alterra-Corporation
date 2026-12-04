@@ -122,35 +122,23 @@ body.com-degrad .com-alert-banner {
 }
 
 .com-toggle-btn {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(17, 31, 41, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(203, 133, 255, 0.35);
     color: #F8FAFC;
     font-family: var(--font-subtitle);
     font-size: 0.72rem;
-    padding: 5px 12px;
-    border-radius: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
     cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .com-toggle-btn:hover {
     background: var(--brand-purple);
     border-color: var(--brand-lilac);
-}
-
-.com-restore-bar {
-    display: flex;
-    justify-content: flex-end;
-    max-width: 1140px;
-    width: 100%;
-    margin: 18px auto 0 auto;
-    padding: 0 24px;
-    position: relative;
-    z-index: 10;
-}
-
-body.com-degrad .com-restore-bar {
-    display: none;
 }
 
 /* Calque static / neige électromagnétique */
@@ -342,7 +330,6 @@ body.com-degrad .telemetry-item:nth-child(odd) {
     z-index: 100;
 }
 
-/* Jonction hermétique juste sous le bandeau d'alerte sticky sur PC */
 body.com-degrad .header {
     top: 44px;
 }
@@ -447,7 +434,7 @@ body.com-degrad .header {
     background: var(--bg-subtle);
 }
 
-/* Encadré actif uniforme sur tous les onglets (liens directs + bouton Explorer) */
+/* Encadré actif uniforme sur tous les onglets */
 .nav-accueil a.active,
 .nav-dropdown-trigger.active,
 .nav-dropdown-menu a.active {
@@ -481,7 +468,6 @@ body.com-degrad .header {
     z-index: 200;
 }
 
-/* Pont invisible pour éviter que le menu se ferme quand la souris descend */
 .nav-dropdown::after {
     content: "";
     position: absolute;
@@ -677,7 +663,6 @@ body.com-degrad .status-indicator {
     overflow: hidden;
 }
 
-/* Barre latérale reprenant le dégradé officiel de la charte */
 .mission-brief-card::before {
     content: "";
     position: absolute;
@@ -1281,7 +1266,7 @@ body.com-degrad .brief-badge {
 footer {
     background: var(--bg-surface);
     border-top: 1px solid var(--border-hairline);
-    padding: 28px 40px;
+    padding: 28px 40px 84px 40px;
     margin-top: auto;
     width: 100%;
 }
@@ -1331,6 +1316,54 @@ footer {
     content: "·";
     margin: 0 8px;
     color: var(--text-muted);
+}
+
+/* =========================================================
+   CONTENEUR FLOTTANT FIXE EN BAS À DROITE (THÈME + COM-DEGRAD)
+   Empêche les boutons de bouger ou de se chevaucher
+   ========================================================= */
+.floating-controls-dock {
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 24px !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    animation: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    z-index: 9999 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    max-width: calc(100vw - 32px) !important;
+}
+
+.com-restore-bar,
+body.com-degrad .com-restore-bar,
+.theme-toggle-bar {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    animation: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+}
+
+.floating-controls-dock .com-toggle-btn,
+body.com-degrad .floating-controls-dock .com-toggle-btn {
+    position: static !important;
+    transform: none !important;
+    animation: none !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
 }
 
 /* =========================================================
@@ -1390,7 +1423,6 @@ footer {
 }
 
 @media (max-width: 768px) {
-    /* Bandeau d'alerte compact en haut sur mobile */
     .com-alert-banner {
         padding: 8px 12px;
         font-size: 0.7rem;
@@ -1408,19 +1440,17 @@ footer {
         gap: 7px;
     }
 
-    .com-toggle-btn {
-        padding: 5px 8px;
-        font-size: 0.65rem;
-        white-space: nowrap;
-        flex-shrink: 0;
+    .floating-controls-dock {
+        bottom: 12px !important;
+        right: 12px !important;
+        gap: 6px !important;
     }
 
-    .com-restore-bar {
-        margin: 12px auto 0 auto;
-        padding: 0 14px;
+    .floating-controls-dock .com-toggle-btn {
+        padding: 6px 9px !important;
+        font-size: 0.65rem !important;
     }
 
-    /* L'en-tête défile avec la page sur mobile pour ne pas bloquer l'écran */
     .header,
     body.com-degrad .header {
         position: relative;
@@ -1455,7 +1485,6 @@ footer {
         font-size: 0.74rem;
     }
 
-    /* Grille compacte sur mobile */
     .nav-accueil ul {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -1484,7 +1513,6 @@ footer {
         height: 13px;
     }
 
-    /* Conteneur principal & cartes */
     .main-container {
         margin: 18px auto 32px auto;
         padding: 0 14px;
@@ -1547,4 +1575,37 @@ footer {
     .incident-details-grid {
         grid-template-columns: 1fr;
     }
+}   
+
+html body .floating-controls-dock,
+html body.com-degrad .floating-controls-dock {
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 24px !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    animation: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    z-index: 9999 !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html body .floating-controls-dock .com-restore-bar,
+html body.com-degrad .floating-controls-dock .com-restore-bar,
+html body .floating-controls-dock .theme-toggle-bar {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    animation: none !important;
+    display: inline-flex !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }

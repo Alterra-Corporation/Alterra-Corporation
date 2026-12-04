@@ -4,7 +4,6 @@
 (function () {
     const STORAGE_KEY = "alterra_theme";
 
-    // Application immédiate du thème sauvegardé (évite le flash au chargement)
     if (localStorage.getItem(STORAGE_KEY) === "light") {
         document.documentElement.classList.add("light-mode");
         if (document.body) {
@@ -25,12 +24,10 @@
     function syncActiveNavigation() {
         const currentFile = window.location.pathname.split("/").pop() || "index.html";
 
-        // 1. Nettoyage de toutes les classes active codées en dur
         document.querySelectorAll(".nav-accueil a, .nav-dropdown-trigger").forEach((el) => {
             el.classList.remove("active");
         });
 
-        // 2. Détection et activation automatique de la page courante
         document.querySelectorAll(".nav-accueil a").forEach((link) => {
             const href = link.getAttribute("href");
             if (!href) return;
@@ -39,7 +36,6 @@
             if (hrefFile === currentFile) {
                 link.classList.add("active");
 
-                // Si le lien est dans le menu déroulant "Explorer", activer aussi le bouton parent
                 const parentDropdown = link.closest(".nav-dropdown");
                 if (parentDropdown) {
                     const trigger = parentDropdown.querySelector(".nav-dropdown-trigger");
@@ -51,27 +47,38 @@
         });
     }
 
-    function initThemeToggleButton() {
+    function initFloatingControls() {
         const isLight = localStorage.getItem(STORAGE_KEY) === "light";
         document.body.classList.toggle("light-mode", isLight);
 
-        // Création du bouton flottant s'il n'existe pas déjà
+        // 1. Création du conteneur dock fixe en bas à droite
+        let dock = document.querySelector(".floating-controls-dock");
+        if (!dock) {
+            dock = document.createElement("div");
+            dock.className = "floating-controls-dock";
+            document.body.appendChild(dock);
+        }
+
+        // 2. Création du bouton Mode clair / sombre
         let themeBtn = document.getElementById("theme-toggle-btn");
         if (!themeBtn) {
             const wrapper = document.createElement("div");
             wrapper.className = "theme-toggle-bar";
-            wrapper.style.cssText =
-                "position:fixed;bottom:20px;right:235px;z-index:9999;margin:0;padding:0;";
 
             themeBtn = document.createElement("button");
             themeBtn.type = "button";
             themeBtn.id = "theme-toggle-btn";
             themeBtn.className = "com-toggle-btn";
-            themeBtn.style.cssText =
-                "display:inline-flex;align-items:center;gap:6px;";
+            themeBtn.style.cssText = "display:inline-flex;align-items:center;gap:6px;";
 
             wrapper.appendChild(themeBtn);
-            document.body.appendChild(wrapper);
+            dock.appendChild(wrapper);
+        }
+
+        // 3. Déplacement forcé de .com-restore-bar à l'intérieur du dock
+        const restoreBar = document.querySelector(".com-restore-bar");
+        if (restoreBar && restoreBar.parentElement !== dock) {
+            dock.appendChild(restoreBar);
         }
 
         updateThemeButton(themeBtn, isLight);
@@ -88,10 +95,10 @@
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", () => {
             syncActiveNavigation();
-            initThemeToggleButton();
+            initFloatingControls();
         });
     } else {
         syncActiveNavigation();
-        initThemeToggleButton();
+        initFloatingControls();
     }
 })();
