@@ -55,15 +55,23 @@
 
         <nav class="nav-accueil">
             <ul>
-                <li><a href="index.html" class="active"><i data-lucide="home"></i> Accueil</a></li>
+                <li><a href="index.html"><i data-lucide="home"></i> Accueil</a></li>
                 <li><a href="html/dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
-                <li><a href="html/journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="html/journal.html"><i data-lucide="activity"></i> Journal</a></li>
                 <li><a href="html/eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
-                <li><a href="html/decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
-                <li><a href="html/decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger">
+                        <i data-lucide="compass"></i> Explorer <i data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="html/galerie.html"><i data-lucide="aperture"></i> Galerie Kepler-452c</a>
+                        <a href="html/decouverte.html"><i data-lucide="sparkles"></i> Découverte NOVA</a>
+                        <a href="html/decodeur.html"><i data-lucide="binary"></i> Décodeur 4,7s</a>
+                        <a href="html/equipage.html"><i data-lucide="users"></i> Équipage</a>
+                    </div>
+                </li>
                 <li><a href="html/fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
                 <li><a href="html/crise.html"><i data-lucide="siren"></i> Crise</a></li>
-                <li><a href="html/equipage.html"><i data-lucide="users"></i> Équipage</a></li>
             </ul>
         </nav>
 

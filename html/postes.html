@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Postes & Documents — Alterra Corporation · Mission Odyssée IV</title>
     <link rel="stylesheet" href="../assets/css/font.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=25">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=26">
     <link rel="stylesheet" href="../assets/css/light-mode.css">
-    <script src="../assets/js/theme-toggle.js"></script>
+    <script src="../assets/Js/theme-toggle.js"></script>
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- PDF.js pour un rendu propre des couvertures PDF sans barre de scroll -->
@@ -437,13 +437,13 @@
     <div class="static-noise-overlay" aria-hidden="true"></div>
     <div class="scan-tear-bar" aria-hidden="true"></div>
 
-    <!-- Bandeau d'alerte Tempête Solaire (phase de décroissance EVT-05) -->
+    <!-- Bandeau d'alerte Tempête Solaire -->
     <div class="com-alert-banner" role="alert">
         <div class="com-alert-inner">
             <div class="com-alert-text">
                 <i data-lucide="alert-triangle"></i>
                 <span>
-                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong>
                 </span>
             </div>
         </div>
@@ -465,13 +465,22 @@
             <ul>
                 <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
                 <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
-                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal</a></li>
                 <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
-                <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
-                <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger active">
+                        <i data-lucide="compass"></i> Explorer <i data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="galerie.html" class="active"><i data-lucide="aperture"></i> Galerie Kepler-452c</a>
+                        <a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte NOVA</a>
+                        <a href="decodeur.html"><i data-lucide="binary"></i> Décodeur 4,7s</a>
+                        <a href="equipage.html"><i data-lucide="users"></i> Équipage</a>
+                        <a href="postes.html"><i data-lucide="folder-open"></i> Postes & Docs</a>
+                    </div>
+                </li>
                 <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
                 <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
-                <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
             </ul>
         </nav>
 
@@ -496,25 +505,26 @@
         <!-- EN-TÊTE DE PAGE -->
         <section class="page-header-box">
             <div class="eyebrow">
-                <i data-lucide="folder-open"></i> <span class="corrupt-text" data-clean="Chronologie Officielle · SOC-01 à EVT-04">Chronologie Officielle · SOC-01 à EVT-04</span>
+                <i data-lucide="folder-open"></i> <span class="corrupt-text" data-clean="Chronologie Officielle · SOC-01 à EVT-05">Chronologie Officielle · SOC-01 à EVT-05</span>
             </div>
             <h1 class="glitch-target" data-text="Postes & Documents Officiels">Postes & Documents Officiels</h1>
             <p>
-                Consultez dans l'ordre chronologique de la mission l'ensemble des chartes, infographies, notes internes et communiqués officiels produits par la <strong>Cellule de Communication d'Alterra</strong>.
+                Consultez dans l'ordre chronologique de la mission l'ensemble des chartes, infographies, publications réseaux sociaux, notes internes et communiqués officiels produits par la <strong>Cellule de Communication d'Alterra</strong>.
             </p>
         </section>
 
         <!-- BARRE DE FILTRES -->
         <div class="posts-toolbar">
             <div class="filter-group" role="tablist" aria-label="Filtrer les publications">
-                <button type="button" class="filter-btn active" data-filter="all">Chronologie complète (9)</button>
-                <button type="button" class="filter-btn" data-filter="socle">Socle (SOC-01 / SOC-02)</button>
-                <button type="button" class="filter-btn" data-filter="evenements">Événements (EVT-01 à EVT-04)</button>
+                <button type="button" class="filter-btn active" data-filter="all">Chronologie complète (12)</button>
+                <button type="button" class="filter-btn" data-filter="socle">Socle (2)</button>
+                <button type="button" class="filter-btn" data-filter="evenements">Événements (7)</button>
+                <button type="button" class="filter-btn" data-filter="reseaux">Réseaux sociaux (3)</button>
             </div>
-            <span class="posts-count" id="posts-counter">Affichage : 9 documents dans l'ordre</span>
+            <span class="posts-count" id="posts-counter">Affichage : 12 documents dans l'ordre</span>
         </div>
 
-        <!-- GRILLE DES 9 DOCUMENTS CLASSÉS DANS L'ORDRE DE LA MISSION (SOC-01 -> EVT-04) -->
+        <!-- GRILLE DES 12 DOCUMENTS CLASSÉS DANS L'ORDRE DE LA MISSION -->
         <section class="posts-grid" id="posts-grid">
 
             <!-- 1. SOC-01 : IDENTITÉ GRAPHIQUE -->
@@ -586,7 +596,41 @@
                 </div>
             </article>
 
-            <!-- 3. EVT-01 : PREMIER CONTACT VISUEL — COMMUNIQUÉ PREMIÈRES IMAGES -->
+            <!-- 3. POST INSTAGRAM 01 : EN APPROCHE -->
+            <article class="post-card type-communique" data-category="reseaux">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="Publication Instagram 01 — En approche"
+                     data-file="Instagram_post-1.webp"
+                     data-type="image">
+                    <img data-doc-src="Instagram_post-1.webp" alt="Post Instagram En approche">
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Agrandir</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-communique"><i data-lucide="instagram"></i> 03 · POST IG 01</span>
+                        <span class="post-format">WEBP · Réseaux</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Post Instagram : En approche">
+                        Post Instagram : En approche
+                    </h3>
+                    <p class="post-excerpt">
+                        Publication grand public diffusée lors de la phase d'approche orbitale : sortie extravéhiculaire de l'équipage avant insertion autour de Kepler-452c.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="Publication Instagram 01 — En approche"
+                            data-file="Instagram_post-1.webp"
+                            data-type="image">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="Instagram_post-1.webp" download class="btn-secondary">
+                            <i data-lucide="download"></i> Télécharger
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. EVT-01 : PREMIER CONTACT VISUEL — COMMUNIQUÉ PREMIÈRES IMAGES -->
             <article class="post-card type-communique" data-category="evenements">
                 <div class="post-preview-box open-viewer-trigger"
                      data-title="EVT-01 — Communiqué « Premières images HD de Kepler-452c »"
@@ -598,7 +642,7 @@
                 </div>
                 <div class="post-body">
                     <div class="post-meta-top">
-                        <span class="post-tag tag-communique"><i data-lucide="image"></i> 03 · EVT-01</span>
+                        <span class="post-tag tag-communique"><i data-lucide="image"></i> 04 · EVT-01</span>
                         <span class="post-format">PDF · 03/12 10:02</span>
                     </div>
                     <h3 class="corrupt-text" data-clean="Communiqué « Premières images HD »">
@@ -621,7 +665,41 @@
                 </div>
             </article>
 
-            <!-- 4. EVT-02 : INCIDENT TECHNIQUE MINEUR — NOTE DE BRIEFING INTERNE -->
+            <!-- 5. POST INSTAGRAM 02 : PREMIER CONTACT -->
+            <article class="post-card type-communique" data-category="reseaux">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="Publication Instagram 02 — Premier contact"
+                     data-file="Instagram_post-2.webp"
+                     data-type="image">
+                    <img data-doc-src="Instagram_post-2.webp" alt="Post Instagram Premier contact">
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Agrandir</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-communique"><i data-lucide="instagram"></i> 05 · POST IG 02</span>
+                        <span class="post-format">WEBP · Réseaux</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Post Instagram : Premier contact">
+                        Post Instagram : Premier contact
+                    </h3>
+                    <p class="post-excerpt">
+                        Visuel social media célébrant l'insertion en orbite autour de Kepler-452c et le premier contact visuel avec sa haute atmosphère.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="Publication Instagram 02 — Premier contact"
+                            data-file="Instagram_post-2.webp"
+                            data-type="image">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="Instagram_post-2.webp" download class="btn-secondary">
+                            <i data-lucide="download"></i> Télécharger
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. EVT-02 : INCIDENT TECHNIQUE MINEUR — NOTE DE BRIEFING INTERNE -->
             <article class="post-card type-interne" data-category="evenements">
                 <div class="post-preview-box open-viewer-trigger"
                      data-title="EVT-02 — Note de briefing interne (Silence radio)"
@@ -632,7 +710,7 @@
                 </div>
                 <div class="post-body">
                     <div class="post-meta-top">
-                        <span class="post-tag tag-interne"><i data-lucide="lock"></i> 04 · EVT-02</span>
+                        <span class="post-tag tag-interne"><i data-lucide="lock"></i> 06 · EVT-02</span>
                         <span class="post-format">PNG · 03/12 11:01</span>
                     </div>
                     <h3 class="corrupt-text" data-clean="Note de briefing interne (Silence radio)">
@@ -655,7 +733,7 @@
                 </div>
             </article>
 
-            <!-- 5. EVT-02 : INFOGRAPHIE — ANATOMIE DE L'ODYSSEY IV -->
+            <!-- 7. EVT-02 : INFOGRAPHIE — ANATOMIE DE L'ODYSSEY IV -->
             <article class="post-card type-interne" data-category="evenements">
                 <div class="post-preview-box open-viewer-trigger"
                      data-title="EVT-02 — Infographie : Anatomie de l'Odyssey IV"
@@ -666,7 +744,7 @@
                 </div>
                 <div class="post-body">
                     <div class="post-meta-top">
-                        <span class="post-tag tag-interne"><i data-lucide="cpu"></i> 05 · EVT-02</span>
+                        <span class="post-tag tag-interne"><i data-lucide="cpu"></i> 07 · EVT-02</span>
                         <span class="post-format">PNG · 03/12 11:01</span>
                     </div>
                     <h3 class="corrupt-text" data-clean="Infographie : Anatomie de l'Odyssey IV">
@@ -689,20 +767,53 @@
                 </div>
             </article>
 
-            <!-- 6. EVT-03 : DÉCOUVERTE SCIENTIFIQUE — COMMUNIQUÉ KEPLER-452c -->
-            <article class="post-card type-communique" data-category="evenements">
+            <!-- 8. POST INSTAGRAM 03 : ODYSSEY IV -->
+            <article class="post-card type-communique" data-category="reseaux">
                 <div class="post-preview-box open-viewer-trigger"
-                     data-title="EVT-03 — Communiqué scientifique : Kepler-452c"
-                     data-file="communiqué_de_presse_Kepler.pdf"
-                     data-type="pdf">
-                    <span class="pdf-loading-hint">Chargement aperçu...</span>
-                    <canvas data-doc-pdf="communiqué_de_presse_Kepler.pdf"></canvas>
-                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Ouvrir PDF</span>
+                     data-title="Publication Instagram 03 — Odyssey IV en orbite"
+                     data-file="Instagram_post-3.webp"
+                     data-type="image">
+                    <img data-doc-src="Instagram_post-3.webp" alt="Post Instagram Odyssey IV">
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Agrandir</span>
                 </div>
                 <div class="post-body">
                     <div class="post-meta-top">
-                        <span class="post-tag tag-communique"><i data-lucide="sparkles"></i> 06 · EVT-03</span>
-                        <span class="post-format">PDF · 03/12 13:30</span>
+                        <span class="post-tag tag-communique"><i data-lucide="instagram"></i> 08 · POST IG 03</span>
+                        <span class="post-format">WEBP · Réseaux</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Post Instagram : Odyssey IV en orbite">
+                        Post Instagram : Odyssey IV en orbite
+                    </h3>
+                    <p class="post-excerpt">
+                        Point de situation grand public confirmant que le vaisseau Odyssey IV poursuit nominalement sa mission scientifique autour de Kepler-452c.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="Publication Instagram 03 — Odyssey IV en orbite"
+                            data-file="Instagram_post-3.webp"
+                            data-type="image">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="Instagram_post-3.webp" download class="btn-secondary">
+                            <i data-lucide="download"></i> Télécharger
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 9. EVT-03 : DÉCOUVERTE SCIENTIFIQUE — COMMUNIQUÉ KEPLER-452c -->
+            <article class="post-card type-communique" data-category="evenements">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="EVT-03 — Communiqué scientifique : Kepler-452c"
+                     data-file="Communique_EVT-03_Kepler-452c.png"
+                     data-type="image">
+                    <img data-doc-src="Communique_EVT-03_Kepler-452c.png" alt="Communiqué EVT-03 Kepler-452c">
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Agrandir</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-communique"><i data-lucide="sparkles"></i> 09 · EVT-03</span>
+                        <span class="post-format">PNG · 03/12 13:30</span>
                     </div>
                     <h3 class="corrupt-text" data-clean="Communiqué scientifique : Découverte Kepler-452c">
                         Communiqué scientifique : Découverte Kepler-452c
@@ -713,115 +824,117 @@
                     <div class="post-actions">
                         <button type="button" class="btn-primary open-viewer-trigger"
                             data-title="EVT-03 — Communiqué scientifique : Kepler-452c"
-                            data-file="communiqué_de_presse_Kepler.pdf"
-                            data-type="pdf">
-                            <i data-lucide="eye"></i> Voir
-                        </button>
-                        <a data-doc-href="communiqué_de_presse_Kepler.pdf" download class="btn-secondary">
-                            <i data-lucide="download"></i> PDF
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 7. EVT-03 : VISUEL RÉSEAUX SOCIAUX — ANNONCE DÉCOUVERTE -->
-            <article class="post-card type-communique" data-category="evenements">
-                <div class="post-preview-box open-viewer-trigger"
-                     data-title="EVT-03 — Visuel officiel de découverte (Réseaux)"
-                     data-file="visuel_decouverte_kepler.png"
-                     data-type="image">
-                    <img data-doc-src="visuel_decouverte_kepler.png" alt="Visuel découverte Kepler-452c">
-                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Agrandir</span>
-                </div>
-                <div class="post-body">
-                    <div class="post-meta-top">
-                        <span class="post-tag tag-communique"><i data-lucide="share-2"></i> 07 · EVT-03</span>
-                        <span class="post-format">PNG · 03/12 13:45</span>
-                    </div>
-                    <h3 class="corrupt-text" data-clean="Visuel officiel : Eau liquide confirmée">
-                        Visuel officiel : Eau liquide confirmée
-                    </h3>
-                    <p class="post-excerpt">
-                        Visuel grand public diffusé par la Cellule de Communication synthétisant les paramètres d'habitabilité de Kepler-452c.
-                    </p>
-                    <div class="post-actions">
-                        <button type="button" class="btn-primary open-viewer-trigger"
-                            data-title="EVT-03 — Visuel officiel de découverte (Réseaux)"
-                            data-file="visuel_decouverte_kepler.png"
+                            data-file="Communique_EVT-03_Kepler-452c.png"
                             data-type="image">
                             <i data-lucide="eye"></i> Voir
                         </button>
-                        <a data-doc-href="visuel_decouverte_kepler.png" download class="btn-secondary">
+                        <a data-doc-href="Communique_EVT-03_Kepler-452c.png" download class="btn-secondary">
                             <i data-lucide="download"></i> Télécharger
                         </a>
                     </div>
                 </div>
             </article>
 
-            <!-- 8. EVT-04 : ALERTE TEMPÊTE SOLAIRE — COMMUNIQUÉ D'URGENCE -->
-            <article class="post-card type-alert" data-category="evenements">
+            <!-- 10. EVT-03 : CITATION SCIENTIFIQUE — DR. SARAH CHEN -->
+            <article class="post-card type-communique" data-category="evenements">
                 <div class="post-preview-box open-viewer-trigger"
-                     data-title="EVT-04 — Bulletin d'alerte : Tempête solaire M4"
-                     data-file="bulletin_alerte_tempete_solaire.pdf"
+                     data-title="EVT-03 — Visuel Citation : Dr. Sarah Chen"
+                     data-file="visuel_citation-Dr_Sarah_Chen.pdf"
                      data-type="pdf">
                     <span class="pdf-loading-hint">Chargement aperçu...</span>
-                    <canvas data-doc-pdf="bulletin_alerte_tempete_solaire.pdf"></canvas>
+                    <canvas data-doc-pdf="visuel_citation-Dr_Sarah_Chen.pdf"></canvas>
                     <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Ouvrir PDF</span>
                 </div>
                 <div class="post-body">
                     <div class="post-meta-top">
-                        <span class="post-tag tag-alert"><i data-lucide="alert-triangle"></i> 08 · EVT-04</span>
-                        <span class="post-format">PDF · 03/12 15:01</span>
+                        <span class="post-tag tag-communique"><i data-lucide="quote"></i> 10 · EVT-03</span>
+                        <span class="post-format">PDF · 03/12 13:45</span>
                     </div>
-                    <h3 class="corrupt-text" data-clean="Bulletin d'alerte : Tempête solaire classe M4">
-                        Bulletin d'alerte : Tempête solaire classe M4
+                    <h3 class="corrupt-text" data-clean="Citation officielle : Dr. Sarah Chen">
+                        Citation officielle : Dr. Sarah Chen
                     </h3>
                     <p class="post-excerpt">
-                        Communiqué de crise détaillant le passage en mode COM-DEGRAD, la protection de l'équipage et l'état nominal des systèmes vitaux.
+                        Visuel officiel mettant en avant l'analyse exobiologique de la Dr. Sarah Chen sur le signal périodique NOVA de 4,7 secondes.
                     </p>
                     <div class="post-actions">
                         <button type="button" class="btn-primary open-viewer-trigger"
-                            data-title="EVT-04 — Bulletin d'alerte : Tempête solaire M4"
-                            data-file="bulletin_alerte_tempete_solaire.pdf"
+                            data-title="EVT-03 — Visuel Citation : Dr. Sarah Chen"
+                            data-file="visuel_citation-Dr_Sarah_Chen.pdf"
                             data-type="pdf">
                             <i data-lucide="eye"></i> Voir
                         </button>
-                        <a data-doc-href="bulletin_alerte_tempete_solaire.pdf" download class="btn-secondary">
+                        <a data-doc-href="visuel_citation-Dr_Sarah_Chen.pdf" download class="btn-secondary">
                             <i data-lucide="download"></i> PDF
                         </a>
                     </div>
                 </div>
             </article>
 
-            <!-- 9. EVT-04 : INFOGRAPHIE PÉDAGOGIQUE — COMPRENDRE LE MODE COM-DEGRAD -->
+            <!-- 11. EVT-04 : CRISE & DÉMENTI OFFICIEL — MESSAGE COMMANDANT RIPLEY -->
             <article class="post-card type-alert" data-category="evenements">
                 <div class="post-preview-box open-viewer-trigger"
-                     data-title="EVT-04 — Infographie : Liaison Terre-Orbite & COM-DEGRAD"
-                     data-file="infographie_com_degrad.png"
-                     data-type="image">
-                    <img data-doc-src="infographie_com_degrad.png" alt="Infographie mode COM-DEGRAD">
-                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Agrandir</span>
+                     data-title="EVT-04 — Message officiel : Commandant Ellen Ripley"
+                     data-file="message_officiel-Dr_Ellen_Ripley.pdf"
+                     data-type="pdf">
+                    <span class="pdf-loading-hint">Chargement aperçu...</span>
+                    <canvas data-doc-pdf="message_officiel-Dr_Ellen_Ripley.pdf"></canvas>
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Ouvrir PDF</span>
                 </div>
                 <div class="post-body">
                     <div class="post-meta-top">
-                        <span class="post-tag tag-alert"><i data-lucide="radio"></i> 09 · EVT-04</span>
-                        <span class="post-format">PNG · 03/12 15:20</span>
+                        <span class="post-tag tag-alert"><i data-lucide="shield-alert"></i> 11 · EVT-04</span>
+                        <span class="post-format">PDF · 03/12 14:40</span>
                     </div>
-                    <h3 class="corrupt-text" data-clean="Infographie : Liaison Terre-Orbite & COM-DEGRAD">
-                        Infographie : Liaison Terre-Orbite & COM-DEGRAD
+                    <h3 class="corrupt-text" data-clean="Message officiel : Commandant Ripley">
+                        Message officiel : Commandant Ripley
                     </h3>
                     <p class="post-excerpt">
-                        Schéma explicatif destiné au public sur l'impact des éruptions solaires sur la télémétrie et la procédure de retour nominal.
+                        Démenti officiel de crise réfutant les rumeurs de perte de contact et confirmant l'intégrité totale de l'équipage de l'Odyssée IV.
                     </p>
                     <div class="post-actions">
                         <button type="button" class="btn-primary open-viewer-trigger"
-                            data-title="EVT-04 — Infographie : Liaison Terre-Orbite & COM-DEGRAD"
-                            data-file="infographie_com_degrad.png"
-                            data-type="image">
+                            data-title="EVT-04 — Message officiel : Commandant Ellen Ripley"
+                            data-file="message_officiel-Dr_Ellen_Ripley.pdf"
+                            data-type="pdf">
                             <i data-lucide="eye"></i> Voir
                         </button>
-                        <a data-doc-href="infographie_com_degrad.png" download class="btn-secondary">
-                            <i data-lucide="download"></i> Télécharger
+                        <a data-doc-href="message_officiel-Dr_Ellen_Ripley.pdf" download class="btn-secondary">
+                            <i data-lucide="download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 12. EVT-04 : VISUEL RÉSEAUX — ALERTE DÉSINFORMATION -->
+            <article class="post-card type-alert" data-category="evenements">
+                <div class="post-preview-box open-viewer-trigger"
+                     data-title="EVT-04 — Visuel réseaux : Alerte désinformation"
+                     data-file="visuel_réseaux-alerte_désinformation.pdf"
+                     data-type="pdf">
+                    <span class="pdf-loading-hint">Chargement aperçu...</span>
+                    <canvas data-doc-pdf="visuel_réseaux-alerte_désinformation.pdf"></canvas>
+                    <span class="preview-overlay-badge"><i data-lucide="maximize-2"></i> Ouvrir PDF</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta-top">
+                        <span class="post-tag tag-alert"><i data-lucide="siren"></i> 12 · EVT-04</span>
+                        <span class="post-format">PDF · 03/12 14:55</span>
+                    </div>
+                    <h3 class="corrupt-text" data-clean="Visuel réseaux : Alerte désinformation">
+                        Visuel réseaux : Alerte désinformation
+                    </h3>
+                    <p class="post-excerpt">
+                        Affiche d'alerte diffusée sur les canaux officiels pour contrer la propagation de fausses informations autour de la mission Odyssée IV.
+                    </p>
+                    <div class="post-actions">
+                        <button type="button" class="btn-primary open-viewer-trigger"
+                            data-title="EVT-04 — Visuel réseaux : Alerte désinformation"
+                            data-file="visuel_réseaux-alerte_désinformation.pdf"
+                            data-type="pdf">
+                            <i data-lucide="eye"></i> Voir
+                        </button>
+                        <a data-doc-href="visuel_réseaux-alerte_désinformation.pdf" download class="btn-secondary">
+                            <i data-lucide="download"></i> PDF
                         </a>
                     </div>
                 </div>
@@ -834,12 +947,12 @@
     <div class="viewer-modal" id="viewer-modal" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
         <div class="viewer-content">
             <div class="viewer-header">
-                <span class="viewer-title" id="viewer-title">Document Officiel</span>
+                <h2 class="viewer-title" id="viewer-title">Document officiel</h2>
                 <div class="viewer-header-actions">
-                    <a href="#" download class="btn-secondary" id="viewer-download-btn" style="padding: 6px 12px; font-size: 0.72rem;">
+                    <a href="#" id="viewer-download-btn" download class="btn-secondary" style="padding:6px 12px;font-size:0.75rem;">
                         <i data-lucide="download"></i> Télécharger
                     </a>
-                    <button type="button" class="viewer-close" id="viewer-close-btn" aria-label="Fermer la visionneuse">
+                    <button type="button" class="viewer-close" id="viewer-close-btn" aria-label="Fermer">
                         <i data-lucide="x"></i>
                     </button>
                 </div>
@@ -851,42 +964,46 @@
     <!-- PIED DE PAGE -->
     <footer>
         <div class="footer-container">
-            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <p class="footer-copy">© 2026 Alterra Corporation — Cellule de Communication.</p>
             <div class="footer-team">
                 <h2>Équipe :</h2>
                 <ul>
+                    <li>Sarah</li>
+                    <li>Ellyna</li>
                     <li>Thomas</li>
-                    <li>Lysandre</li>
-                    <li>Romain</li>
-                    <li>Oïhan</li>
-                    <li>Nicolas</li>
-                    <li>Mathieu</li>
-                    <li>Gauthier</li>
+                    <li>Pierre</li>
+                    <li>Samuel</li>
+                    <li>Célia</li>
                 </ul>
             </div>
         </div>
     </footer>
 
     <script>
-        lucide.createIcons();
+        if (window.lucide) {
+            lucide.createIcons();
+        }
 
-        // --- 1. CHEMINS D'ACCÈS AUX DOCUMENTS ---
         const DOCS_BASE_PATH = "../assets/docs/";
 
-        document.querySelectorAll("[data-doc-src]").forEach(img => {
-            img.src = DOCS_BASE_PATH + encodeURIComponent(img.dataset.docSrc);
+        // 1. Résolution automatique des chemins d'images et téléchargements
+        document.querySelectorAll("[data-doc-src]").forEach((img) => {
+            const fileName = img.getAttribute("data-doc-src");
+            img.src = DOCS_BASE_PATH + encodeURIComponent(fileName);
         });
 
-        document.querySelectorAll("[data-doc-href]").forEach(link => {
-            link.href = DOCS_BASE_PATH + encodeURIComponent(link.dataset.docHref);
+        document.querySelectorAll("[data-doc-href]").forEach((link) => {
+            const fileName = link.getAttribute("data-doc-href");
+            link.href = DOCS_BASE_PATH + encodeURIComponent(fileName);
         });
 
-        // --- 2. RENDU DES APERÇUS PDF VIA PDF.JS ---
+        // 2. Rendu des miniatures PDF via PDF.js
         if (window.pdfjsLib) {
-            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+            pdfjsLib.GlobalWorkerOptions.workerSrc =
+                "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-            document.querySelectorAll("canvas[data-doc-pdf]").forEach(async canvas => {
-                const fileName = canvas.dataset.docPdf;
+            document.querySelectorAll("canvas[data-doc-pdf]").forEach(async (canvas) => {
+                const fileName = canvas.getAttribute("data-doc-pdf");
                 const url = DOCS_BASE_PATH + encodeURIComponent(fileName);
                 const hint = canvas.parentElement.querySelector(".pdf-loading-hint");
 
@@ -894,187 +1011,143 @@
                     const pdf = await pdfjsLib.getDocument(url).promise;
                     const page = await pdf.getPage(1);
                     const viewport = page.getViewport({ scale: 1.2 });
-                    const context = canvas.getContext("2d");
+
                     canvas.width = viewport.width;
                     canvas.height = viewport.height;
-                    await page.render({ canvasContext: context, viewport }).promise;
+
+                    const ctx = canvas.getContext("2d");
+                    await page.render({ canvasContext: ctx, viewport }).promise;
                     if (hint) hint.style.display = "none";
                 } catch (err) {
-                    if (hint) hint.textContent = "Aperçu PDF disponible à l'ouverture";
+                    if (hint) hint.textContent = "Aperçu PDF disponible au clic";
                 }
             });
         }
 
-        // --- 3. FILTRES CHRONOLOGIQUES ---
-        const filterBtns = document.querySelectorAll(".filter-btn");
+        // 3. Filtrage par catégorie
+        const filterButtons = document.querySelectorAll(".filter-btn");
         const postCards = document.querySelectorAll(".post-card");
         const postsCounter = document.getElementById("posts-counter");
 
-        filterBtns.forEach(btn => {
+        filterButtons.forEach((btn) => {
             btn.addEventListener("click", () => {
-                filterBtns.forEach(b => b.classList.remove("active"));
+                filterButtons.forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
 
-                const filter = btn.dataset.filter;
+                const filter = btn.getAttribute("data-filter");
                 let visibleCount = 0;
 
-                postCards.forEach(card => {
-                    const show = filter === "all" || card.dataset.category === filter;
-                    card.style.display = show ? "flex" : "none";
-                    if (show) visibleCount++;
+                postCards.forEach((card) => {
+                    const category = card.getAttribute("data-category");
+                    const match = filter === "all" || category === filter;
+                    card.classList.toggle("hidden", !match);
+                    if (match) visibleCount++;
                 });
 
-                postsCounter.textContent = `Affichage : ${visibleCount} document${visibleCount > 1 ? "s" : ""} dans l'ordre`;
+                if (postsCounter) {
+                    postsCounter.textContent = `Affichage : ${visibleCount} document${visibleCount > 1 ? "s" : ""} dans l'ordre`;
+                }
             });
         });
 
-        // --- 4. VISIONNEUSE MODALE (IMAGE & PDF) ---
+        // 4. Visionneuse plein écran (Images & PDF multi-pages)
         const viewerModal = document.getElementById("viewer-modal");
         const viewerTitle = document.getElementById("viewer-title");
         const viewerStage = document.getElementById("viewer-stage");
         const viewerDownloadBtn = document.getElementById("viewer-download-btn");
         const viewerCloseBtn = document.getElementById("viewer-close-btn");
 
-        async function openViewer(title, file, type) {
-            const url = DOCS_BASE_PATH + encodeURIComponent(file);
+        async function openViewer(title, fileName, type) {
+            const fileUrl = DOCS_BASE_PATH + encodeURIComponent(fileName);
             viewerTitle.textContent = title;
-            viewerDownloadBtn.href = url;
-            viewerDownloadBtn.setAttribute("download", file);
+            viewerDownloadBtn.href = fileUrl;
+            viewerDownloadBtn.setAttribute("download", fileName);
             viewerStage.innerHTML = "";
             viewerModal.classList.add("open");
 
             if (type === "image") {
                 const img = document.createElement("img");
-                img.src = url;
+                img.src = fileUrl;
                 img.alt = title;
                 viewerStage.appendChild(img);
             } else if (type === "pdf" && window.pdfjsLib) {
-                const pagesWrap = document.createElement("div");
-                pagesWrap.className = "viewer-pdf-pages";
-                viewerStage.appendChild(pagesWrap);
+                const container = document.createElement("div");
+                container.className = "viewer-pdf-pages";
+                container.innerHTML = '<p style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.85rem;">Chargement du document PDF...</p>';
+                viewerStage.appendChild(container);
 
                 try {
-                    const pdf = await pdfjsLib.getDocument(url).promise;
+                    const pdf = await pdfjsLib.getDocument(fileUrl).promise;
+                    container.innerHTML = "";
                     for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
                         const page = await pdf.getPage(pageNum);
                         const viewport = page.getViewport({ scale: 1.5 });
                         const canvas = document.createElement("canvas");
                         canvas.width = viewport.width;
                         canvas.height = viewport.height;
-                        pagesWrap.appendChild(canvas);
                         await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+                        container.appendChild(canvas);
                     }
                 } catch (e) {
-                    viewerStage.innerHTML = `<iframe src="${url}" title="${title}"></iframe>`;
+                    viewerStage.innerHTML = `<iframe src="${fileUrl}" title="${title}"></iframe>`;
                 }
-            } else {
-                viewerStage.innerHTML = `<iframe src="${url}" title="${title}"></iframe>`;
             }
         }
-
-        document.querySelectorAll(".open-viewer-trigger").forEach(trigger => {
-            trigger.addEventListener("click", () => {
-                openViewer(trigger.dataset.title, trigger.dataset.file, trigger.dataset.type);
-            });
-        });
 
         function closeViewer() {
             viewerModal.classList.remove("open");
             viewerStage.innerHTML = "";
         }
 
+        document.querySelectorAll(".open-viewer-trigger").forEach((trigger) => {
+            trigger.addEventListener("click", () => {
+                openViewer(
+                    trigger.getAttribute("data-title"),
+                    trigger.getAttribute("data-file"),
+                    trigger.getAttribute("data-type")
+                );
+            });
+        });
+
         viewerCloseBtn.addEventListener("click", closeViewer);
         viewerModal.addEventListener("click", (e) => {
             if (e.target === viewerModal) closeViewer();
         });
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && viewerModal.classList.contains("open")) closeViewer();
+            if (e.key === "Escape" && viewerModal.classList.contains("open")) {
+                closeViewer();
+            }
         });
 
-        // --- 5. MODE COM-DEGRAD & COMPTE À REBOURS FIN DE MISSION ---
-        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
-        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+        // 5. Simulation mode COM-DEGRAD & compte à rebours mission
         const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
-        const bannerStormEta = document.getElementById("banner-storm-eta");
-
-        function formatDuration(ms) {
-            if (ms <= 0) return "00m 00s";
-            const h = Math.floor(ms / (1000 * 60 * 60));
-            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
-            const s = Math.floor((ms % (1000 * 60)) / 1000);
-            return h > 0 ? `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s` : `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        if (toggleDegradBtn) {
+            toggleDegradBtn.addEventListener("click", () => {
+                const isDegrad = document.body.classList.toggle("com-degrad");
+                toggleDegradBtn.textContent = isDegrad
+                    ? "Rétablir signal nominal"
+                    : "Simuler mode COM-DEGRAD";
+            });
         }
 
-        function syncSolarStormState() {
-            const now = Date.now();
-            const remainingMs = STORM_END_MS - now;
-            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
-            const override = sessionStorage.getItem("alterra_com_override");
-
-            if (!isStormActiveByTime) {
-                if (override === "off") sessionStorage.removeItem("alterra_com_override");
-                const manualTest = override === "on";
-                document.body.classList.toggle("com-degrad", manualTest);
-                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
-                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
-                if (!manualTest) {
-                    document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
-                }
-                return;
-            }
-
-            const shouldBeDegraded = override !== "off";
-            document.body.classList.toggle("com-degrad", shouldBeDegraded);
-            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
-            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
-            if (!shouldBeDegraded) {
-                document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
-            }
-        }
-
-        toggleDegradBtn.addEventListener("click", () => {
-            const isCurrentlyDegraded = document.body.classList.contains("com-degrad");
-            sessionStorage.setItem("alterra_com_override", isCurrentlyDegraded ? "off" : "on");
-            syncSolarStormState();
-        });
-
-        const glitchChars = "#%01?/@*§$!&▓▒░";
-        setInterval(() => {
-            if (!document.body.classList.contains("com-degrad")) return;
-            const targets = Array.from(document.querySelectorAll(".corrupt-text"));
-            if (!targets.length) return;
-            const el = targets[Math.floor(Math.random() * targets.length)];
-            const clean = el.dataset.clean;
-            let arr = clean.split("");
-            const numChanges = Math.max(1, Math.floor(clean.length * 0.12));
-            for (let i = 0; i < numChanges; i++) {
-                const pos = Math.floor(Math.random() * arr.length);
-                if (arr[pos] !== " ") arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
-            }
-            el.textContent = arr.join("");
-            setTimeout(() => { if (el) el.textContent = el.dataset.clean; }, 200);
-        }, 1500);
-
-        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const missionEnd = new Date("2026-12-04T17:00:00+01:00").getTime();
         const countdownEl = document.getElementById("mission-countdown");
-        const countdownBox = document.querySelector(".header-countdown");
+        const bannerEtaEl = document.getElementById("banner-storm-eta");
 
-        function masterTick() {
-            syncSolarStormState();
-            const distance = targetDate - Date.now();
-            if (distance <= 0) {
-                countdownEl.textContent = "00h 00m 00s";
-                countdownBox.classList.add("finished");
-                return;
-            }
-            const totalHours = Math.floor(distance / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        function updateTimers() {
+            const now = Date.now();
+            const diff = Math.max(0, missionEnd - now);
+            const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+            const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+            const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+            const formatted = `${h}h ${m}m ${s}s`;
+
+            if (countdownEl) countdownEl.textContent = formatted;
+            if (bannerEtaEl) bannerEtaEl.textContent = formatted;
         }
 
-        masterTick();
-        setInterval(masterTick, 1000);
+        updateTimers();
+        setInterval(updateTimers, 1000);
     </script>
 </body>
 </html>

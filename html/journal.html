@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css?v=25">
     <link rel="stylesheet" href="../assets/css/light-mode.css">
-    <script src="../assets/js/theme-toggle.js"></script>
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -126,7 +125,7 @@
     <div class="static-noise-overlay" aria-hidden="true"></div>
     <div class="scan-tear-bar" aria-hidden="true"></div>
 
-    <!-- Bandeau d'alerte Tempête Solaire (phase de décroissance) -->
+    <!-- Bandeau d'alerte Tempête Solaire -->
     <div class="com-alert-banner" role="alert">
         <div class="com-alert-inner">
             <div class="com-alert-text">
@@ -154,13 +153,21 @@
             <ul>
                 <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
                 <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
-                <li><a href="journal.html" class="active"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal</a></li>
                 <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
-                <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
-                <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger active">
+                        <i data-lucide="compass"></i> Explorer <i data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="galerie.html" class="active"><i data-lucide="aperture"></i> Galerie Kepler-452c</a>
+                        <a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte NOVA</a>
+                        <a href="decodeur.html"><i data-lucide="binary"></i> Décodeur 4,7s</a>
+                        <a href="equipage.html"><i data-lucide="users"></i> Équipage</a>
+                    </div>
+                </li>
                 <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
                 <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
-                <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
             </ul>
         </nav>
 
@@ -227,7 +234,7 @@
                     </div>
                     <h1 class="glitch-target" data-text="Journal de bord technique">Journal de bord technique</h1>
                     <p>
-                        Suivi officiel des transmissions, opérations de maintenance et alertes environnementales relevés à bord de l'Odyssée IV en orbite autour de Kepler-452c.
+                        Suivi officiel intégral des transmissions, opérations de maintenance, découvertes scientifiques et alertes consignés à bord de l'<strong>Odyssey IV</strong> autour de Kepler-452c.
                     </p>
                 </div>
                 <button type="button" class="btn-secondary" id="lock-journal-btn" style="font-size: 0.78rem; padding: 8px 14px;">
@@ -240,31 +247,32 @@
         <section class="telemetry-bar">
             <div class="telemetry-item">
                 <span class="t-label">État des liaisons</span>
-                <span class="t-val text-amber" id="ship-global-state">65% (Décroissance)</span>
+                <span class="t-val text-emerald" id="ship-global-state">100% Nominal</span>
             </div>
             <div class="telemetry-item">
-                <span class="t-label">Événements consignés</span>
-                <span class="t-val text-lilac" id="count-total">03</span>
+                <span class="t-label">Transmissions consignées</span>
+                <span class="t-val text-lilac" id="count-total">12</span>
             </div>
             <div class="telemetry-item">
-                <span class="t-label">En cours / Préparation</span>
-                <span class="t-val text-teal" id="count-ongoing">02</span>
+                <span class="t-label">Signaux & Découvertes</span>
+                <span class="t-val text-teal" id="count-ongoing">06</span>
             </div>
             <div class="telemetry-item">
-                <span class="t-label">Incidents résolus</span>
-                <span class="t-val text-emerald" id="count-resolved">01</span>
+                <span class="t-label">Bulletins & Clôture</span>
+                <span class="t-val text-emerald" id="count-resolved">06</span>
             </div>
         </section>
 
         <!-- Filtres de consultation -->
         <section class="log-controls">
             <div class="filter-group">
-                <button class="filter-btn active" data-filter="all">Tous les rapports</button>
-                <button class="filter-btn" data-filter="en-cours">En cours / Préparation</button>
-                <button class="filter-btn" data-filter="resolu">Validés / Résolus</button>
+                <button class="filter-btn active" data-filter="all">Toutes les transmissions (12)</button>
+                <button class="filter-btn" data-filter="decouverte">Signal & Découverte</button>
+                <button class="filter-btn" data-filter="alerte">Alertes & Crises</button>
+                <button class="filter-btn" data-filter="bulletin">Bulletins & Clôture</button>
             </div>
             <span class="inc-date">
-                <i data-lucide="radio"></i> Dernière transmission : 03/12/2026 à 16:31 (EVT-05)
+                <i data-lucide="radio"></i> Dernière transmission : 04/12/2026 à 14:01 (EVT-14)
             </span>
         </section>
 
@@ -294,7 +302,7 @@
     <script>
         lucide.createIcons();
 
-        // --- 1. GESTION DU MODE DÉGRADÉ (TEMPÊTE EN DÉCROISSANCE JUSQU'À 22:01) ---
+        // --- 1. GESTION DU MODE DÉGRADÉ ---
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
         const STORM_END_MS = new Date("2026-12-03T22:01:00").getTime();
 
@@ -347,7 +355,6 @@
             syncSolarStormState();
         });
 
-        // Interférences atténuées (phase de décroissance : 1 seul texte touché toutes les 1,5 s)
         const glitchChars = "#%01?/@*§$!&▓▒░";
         setInterval(() => {
             if (!document.body.classList.contains("com-degrad")) return;
@@ -447,40 +454,175 @@
             countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
         }
 
-        // --- 4. REGISTRE OFFICIEL DES ÉVÉNEMENTS (EVT-05, EVT-04, EVT-02) ---
-        const incidents = [
+        // --- 4. REGISTRE OFFICIEL COMPLET DES TRANSMISSIONS (EVT-14 À EVT-02) ---
+        const journalEntries = [
+            {
+                id: "EVT-14",
+                tag: "CONCLUSION",
+                filterGroup: "bulletin",
+                timestamp: "04/12/2026 à 14:01",
+                statusText: "Clôture Mission · Message Officiel",
+                title: "Message final de l'équipage - fin de mission",
+                gravity: "conclusion",
+                transmission:
+                    "« Ici l'équipage de l'Odyssey IV, au complet. Dans quelques heures, vous allez présenter notre histoire au monde. On voulait vous dire... merci. Merci de raconter ce qu'on vit. Merci de nous défendre quand les rumeurs s'emballent. Merci de nous rappeler pourquoi on est ici quand le doute s'installe. Vous êtes notre voix, notre lien avec la Terre. Sans vous, cette mission ne serait que des données dans un serveur. Avec vous, c'est une histoire humaine. À bientôt, la Terre. On a une planète à explorer. »",
+                protocol:
+                    "Transmission officielle de clôture de l'équipage complet (Ripley, Patel, Laurent, Wong, Silva, Davis) adressée aux cellules de communication du Centre de Contrôle Aurora avant le bilan final de 17h00.",
+                steps: ["Signal retour analysé (10:31)", "Bilan scientifique compilé", "Message final à la Terre (14:01)"]
+            },
+            {
+                id: "EVT-13",
+                tag: "INFORMATION · ALERTE MAXIMALE",
+                filterGroup: "decouverte",
+                timestamp: "04/12/2026 à 10:31",
+                statusText: "Cycle 4,7 s · Séquence Structurée",
+                title: "Le signal retour",
+                gravity: "mystere",
+                transmission:
+                    "LOG AUTOMATIQUE - ALERTE MAXIMALE : La structure cristalline du secteur 7 a modifié son cycle de pulsation. Fréquence passée de 47 secondes à 4,7 secondes. Le champ électromagnétique a décuplé. Le spectre du signal ne correspond plus à rien de naturel. Il contient une séquence qui se répète. Une séquence structurée. Le Dr. Patel est en larmes dans le module scientifique. Le Lt. Laurent est à ses côtés. Transmission de la Cdt. Ripley : « Toutes les cellules du CCA, écoutez-moi. Oubliez les crises. Oubliez les rumeurs. Oubliez le classement. Ce qui se passe ici est plus grand que nous tous. Quelque chose a répondu. Et c est à vous de décider ce que l humanité dit en retour. Répondez. »",
+                protocol:
+                    "Accélération ×10 du cycle (47 s → 4,7 s), champ électromagnétique décuplé et détection d'une séquence répétitive structurée. Module de décodage et d'émission activé pour le CCA.",
+                steps: ["Pulsation 47 s → 4,7 s", "Champ EM décuplé", "Appel à réponse de la Cdt. Ripley"]
+            },
+            {
+                id: "EVT-12",
+                tag: "RESPIRATION",
+                filterGroup: "bulletin",
+                timestamp: "04/12/2026 à 05:31",
+                statusText: "Situation Stabilisée",
+                title: "Accalmie - la crise retombe",
+                gravity: "info",
+                transmission:
+                    "« Les familles ont été rassurées. Ma mère m'a envoyé un message, elle va bien. Merci pour votre réactivité. Ça nous a secoués, cette histoire de deepfake. Ça rappelle qu'on est loin... et qu'on compte sur vous là-bas. Restez vigilants. »",
+                protocol:
+                    "Désescalade médiatique confirmée après la diffusion de la preuve de vie vidéo et du démenti officiel du CCA. Maintien de la veille contre la désinformation.",
+                steps: ["Démenti & preuve vidéo diffusés", "Famille du Dr Silva rassurée", "Veille maintenue au CCA"]
+            },
+            {
+                id: "EVT-11",
+                tag: "ALERTE",
+                filterGroup: "alerte",
+                timestamp: "04/12/2026 à 03:31",
+                statusText: "Crise Médias · +2000% Appels",
+                title: "Crise médiatique totale - familles harcelées",
+                gravity: "haute",
+                transmission:
+                    "Situation critique. #AuroraAlien repris par 4 médias TV nationaux. La mère du Dr. Silva harcelée par des journalistes à son domicile. Deepfake vidéo montrant un « alien dans le vaisseau » en circulation. Appels au standard CCA : +2000%. Nécessité de réponse coordonnée immédiate tous canaux.",
+                protocol:
+                    "Activation immédiate de la cellule de crise : publication du démenti officiel ferme (EVT11-A), diffusion de la preuve de vie vidéo des 6 membres d'équipage (EVT11-C) et ouverture du Centre de Crise en ligne (EVT11-D).",
+                steps: ["Reprise #AuroraAlien par 4 TV", "Deepfake & harcèlement détectés", "Riposte coordonnée déclenchée"]
+            },
+            {
+                id: "EVT-10",
+                tag: "INFORMATION",
+                filterGroup: "alerte",
+                timestamp: "04/12/2026 à 02:01",
+                statusText: "Alerte Sécurité & Intégrité",
+                title: "Manipulation et désinformation",
+                gravity: "moyenne",
+                transmission:
+                    "ALERTE SÉCURITÉ CCA : Une cellule de communication a été identifiée comme ayant manipulé les systèmes de scoring du Centre de Contrôle. Plus de 3 600 CM frauduleux ont été injectés dans le classement. En parallèle, le hashtag #AuroraAlien est en tendance mondiale. Un compte complotiste affirme que le CCA cache une forme de vie extraterrestre. La rumeur est reprise par plusieurs médias. La commandante Ripley réagit : « CCA, on vient de voir le hashtag #AuroraAlien. C est n importe quoi. Nous avons trouvé une structure cristalline, pas des petits hommes verts. Et pour la cellule qui a triché... on est déçus. L équipage est unanime : restez factuel, restez intègre. On compte sur vous. »",
+                protocol:
+                    "Audit de sécurité du classement CCA, déploiement de la page de Fact-Checking interactive (EVT10-D) et rappel strict du Protocole NOVA par la commandante Ripley.",
+                steps: ["3 600 CM frauduleux détectés", "Tendance #AuroraAlien réfutée", "Rappel éthique Cdt. Ripley"]
+            },
+            {
+                id: "EVT-09",
+                tag: "INFORMATION · PROTOCOLE NOVA",
+                filterGroup: "decouverte",
+                timestamp: "04/12/2026 à 00:01",
+                statusText: "Cycle 47 s · Protocole NOVA",
+                title: "Découverte confirmée - Protocole NOVA",
+                gravity: "decouverte",
+                transmission:
+                    "Ce que Laurent et Wong ont trouvé... c'est une structure cristalline bioluminescente. Elle mesure 3,2 mètres de haut. Elle émet de la lumière selon un cycle de 47 secondes. Et le signal de tout à l'heure... il venait de là. La structure génère un champ électromagnétique faible mais mesurable. Ce n'est pas un artefact. Ce n'est pas un bug. C'est quelque chose de fondamentalement nouveau. Activation du protocole NOVA (Notification d'Observation Vérifiée Anomale). Communication à calibrer avec une extrême précision.",
+                protocol:
+                    "VOCABULAIRE INTERDIT : vie, extraterrestre, alien, organisme, créature. VOCABULAIRE AUTORISÉ : phénomène naturel inexpliqué, structure d'origine inconnue, découverte scientifique majeure, anomalie géologique active.",
+                steps: ["Structure 3,2 m · Cycle 47 s", "Champ EM faible mesuré", "Protocole NOVA activé (00:01)"]
+            },
+            {
+                id: "EVT-08",
+                tag: "INFORMATION",
+                filterGroup: "decouverte",
+                timestamp: "03/12/2026 à 22:01",
+                statusText: "Exploration Secteur 7",
+                title: "EVA en direct - exploration du secteur 7",
+                gravity: "decouverte",
+                transmission:
+                    "« CCA, Laurent et Wong en approche du secteur 7. Visibilité correcte. Sol stable. On aperçoit... attendez... il y a quelque chose qui reflète la lumière à 200 mètres. Ce n'est pas rocheux. On continue. C'est... c'est une formation cristalline. Jamais vu ça. Elle est translucide, haute d'environ 3 mètres, et elle... elle pulse. Faiblement, mais de manière régulière. Patel va perdre la tête quand il verra les images. »",
+                protocol:
+                    "Sortie extravéhiculaire menée par le Pilote EVA A. Laurent et l'Ingénieure de bord T. Wong dans le secteur 7 de la vallée d'Aurelia. Transmission télémétrique et imagerie directe vers le module scientifique du Dr S. Patel.",
+                steps: ["Approche secteur 7 (22:01)", "Objet réfléchissant à 200 m", "Formation cristalline pulsante"]
+            },
+            {
+                id: "EVT-07",
+                tag: "MYSTÈRE",
+                filterGroup: "decouverte",
+                timestamp: "03/12/2026 à 19:46",
+                statusText: "Briefing Confidentiel",
+                title: "Briefing confidentiel - le signal",
+                gravity: "mystere",
+                transmission:
+                    "« Ce soir, nos systèmes ont capté un signal anormal en provenance de la vallée d'Aurelia, secteur 7. Fréquence inconnue, durée 3 min 42s, aucune correspondance dans nos bases. Le Dr. Patel demande une EVA d'investigation d'urgence. La commandante Ripley évalue les risques. Ce signal... il ne correspond à rien de connu. Ça peut être géologique, atmosphérique, ou... quelque chose d'autre. La fréquence est trop régulière pour être du bruit. Il FAUT qu'on aille voir. »",
+                protocol:
+                    "Analyse préliminaire par l'Astrophysicien Dr S. Patel et évaluation des protocoles de sécurité par la Commandante E. Ripley avant autorisation de la sortie EVA dans le secteur 7.",
+                steps: ["Analyse fréquence régulière", "Demande EVA du Dr Patel", "Validation risques Cdt. Ripley"]
+            },
+            {
+                id: "EVT-06",
+                tag: "MYSTÈRE · LOG AUTOMATIQUE",
+                filterGroup: "decouverte",
+                timestamp: "03/12/2026 à 18:31",
+                statusText: "Durée : 3 min 42s",
+                title: "Signal anormal - log automatique",
+                gravity: "mystere",
+                transmission:
+                    "Détection signal électromagnétique anormal. Source : Vallée d'Aurelia, secteur 7. Durée : 3 min 42s. Fréquence : non répertoriée dans les bases de données connues. Équipage informé.",
+                protocol:
+                    "Enregistrement automatique par les capteurs passifs de l'Odyssey IV. Transmission immédiate de l'alerte spectrométrique à la passerelle et au module scientifique.",
+                steps: ["Détection Vallée d'Aurelia S7", "Enregistrement 3 min 42s", "Équipage alerté (18:31)"]
+            },
             {
                 id: "EVT-05",
-                category: "RESPIRATION · TRANSMISSION ODYSSEY IV",
-                startTime: "2026-12-03T16:31:00",
-                endTime: "2026-12-03T21:30:00",
-                durationLabel: "Préparation EVA ce soir",
-                nature: "Point d'étape — Rapport de fin de journée & Préparation EVA site Delta",
+                tag: "RESPIRATION",
+                filterGroup: "bulletin",
+                timestamp: "03/12/2026 à 16:31",
+                statusText: "Signal en stabilisation",
+                title: "Point d'étape — Rapport de fin de journée",
                 gravity: "info",
-                impact: "« CCA, rapport de fin de journée. Tempête solaire en décroissance, signal qui se stabilise. L'équipage va bien. Le capteur est réparé. On se prépare pour la suite : première EVA de reconnaissance sur le site Delta prévue ce soir. Laurent et Wong sont impatients. Bonne soirée, la Terre. »",
-                resolution: "Signal en cours de stabilisation (65 %). L'équipage (Cmdt. E. Ripley, S. Patel, E. Silva, N. Davis) finalise la check-list de sortie extravéhiculaire pour le Pilote EVA A. Laurent et l'Ingénieure de bord T. Wong sur le site Delta."
+                transmission:
+                    "« CCA, rapport de fin de journée. Tempête solaire en décroissance, signal qui se stabilise. L'équipage va bien. Le capteur est réparé. On se prépare pour la suite : première EVA de reconnaissance sur le site Delta prévue ce soir. Laurent et Wong sont impatients. Bonne soirée, la Terre. »",
+                protocol:
+                    "Bilan opérationnel positif confirmant la réparation du capteur thermique du Module 3, la décroissance de la tempête solaire et la préparation de l'équipe EVA.",
+                steps: ["Tempête en décroissance", "Capteur Module 3 réparé", "Équipage prêt pour EVA"]
             },
             {
                 id: "EVT-04",
-                category: "MÉTÉO SPATIALE",
-                startTime: "2026-12-03T15:01:00",
-                endTime: "2026-12-03T22:01:00",
-                durationLabel: "En décroissance",
-                nature: "Tempête solaire de classe M4 — Phase de décroissance",
+                tag: "MÉTÉO SPATIALE",
+                filterGroup: "alerte",
+                timestamp: "03/12/2026 à 15:01",
+                statusText: "Tempête Résorbée",
+                title: "Tempête solaire de classe M4 — Interférences radio",
                 gravity: "moyenne",
-                impact: "Signal en cours de stabilisation (débit remonté de 10 % à 65 %). Aucun dommage matériel ni humain.",
-                resolution: "Décroissance confirmée par la transmission EVT-05 à 16:31. Retour complet à 100 % attendu d'ici 22:01."
+                transmission:
+                    "Éjection de masse coronale modérée impactant temporairement la bande passante Terre-Orbite. Passage préventif en mode COM-DEGRAD et renforcement du blindage électromagnétique.",
+                protocol:
+                    "Décroissance confirmée à 16:31 (EVT-05) et liaison nominale intégralement rétablie à 22:01. Aucun impact sur la santé des 6 membres d'équipage.",
+                steps: ["Pic M4 détecté (15:01)", "Mode COM-DEGRAD actif", "Liaison nominale rétablie (22:01)"]
             },
             {
                 id: "EVT-02",
-                category: "MAINTENANCE SYSTÈME",
-                startTime: "2026-12-03T11:01:00",
-                endTime: "2026-12-03T15:01:00",
-                durationLabel: "4h00",
-                nature: "Défaillance capteur thermique — Module 3",
-                gravity: "faible",
-                impact: "Négligeable — Le circuit de mesure redondant a assuré la continuité des relevés.",
-                resolution: "Capteur thermique remplacé, recalibré et confirmé pleinement opérationnel dans le rapport de fin de journée EVT-05."
+                tag: "MAINTENANCE SYSTÈME",
+                filterGroup: "bulletin",
+                timestamp: "03/12/2026 à 11:01",
+                statusText: "Résolu (100 %)",
+                title: "Défaillance capteur thermique — Module 3",
+                gravity: "info",
+                transmission:
+                    "Anomalie de télémétrie isolée sur le capteur thermique secondaire du Module 3. Bascule automatique sur le circuit redondant.",
+                protocol:
+                    "Remplacement et recalibrage effectués par l'ingénieur N. Davis. Statut nominal confirmé par l'équipage.",
+                steps: ["Anomalie isolée (11:01)", "Intervention N. Davis", "Capteur opérationnel (15:01)"]
             }
         ];
 
@@ -490,136 +632,88 @@
         const countTotalEl = document.getElementById("count-total");
         const countOngoingEl = document.getElementById("count-ongoing");
         const countResolvedEl = document.getElementById("count-resolved");
-        const shipGlobalStateEl = document.getElementById("ship-global-state");
-
-        function formatDateTime(dateObj) {
-            const day = String(dateObj.getDate()).padStart(2, "0");
-            const month = String(dateObj.getMonth() + 1).padStart(2, "0");
-            const year = dateObj.getFullYear();
-            const hours = String(dateObj.getHours()).padStart(2, "0");
-            const mins = String(dateObj.getMinutes()).padStart(2, "0");
-            return `${day}/${month}/${year} à ${hours}:${mins}`;
-        }
-
-        function formatRemainingTime(ms) {
-            if (ms <= 0) return "00m 00s";
-            const h = Math.floor(ms / (1000 * 60 * 60));
-            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
-            const s = Math.floor((ms % (1000 * 60)) / 1000);
-            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
-            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
-        }
 
         function getGravityBadge(gravity) {
             const labels = {
-                info: { text: "Statut : Bulletin Mission", cls: "grav-low" },
-                faible: { text: "Gravité : Faible", cls: "grav-low" },
-                moyenne: { text: "Gravité : Moyenne (Décroissance)", cls: "grav-med" },
-                haute: { text: "Gravité : Haute", cls: "grav-high" }
+                conclusion: { text: "Conclusion · Fin de mission", cls: "grav-med" },
+                mystere: { text: "Anomalie · Mystère S7", cls: "grav-low" },
+                decouverte: { text: "Découverte · Protocole NOVA", cls: "grav-low" },
+                info: { text: "Bulletin Mission", cls: "grav-low" },
+                moyenne: { text: "Alerte · Surveillance", cls: "grav-med" },
+                haute: { text: "Alerte Critique · Crise", cls: "grav-high" }
             };
             return labels[gravity] || labels.info;
         }
 
-        function getIncidentComputedState(inc, now) {
-            const startMs = new Date(inc.startTime).getTime();
-            const endMs = new Date(inc.endTime).getTime();
-            const remainingMs = endMs - now;
-            const isResolved = remainingMs <= 0;
-
-            return {
-                startDate: new Date(startMs),
-                endDate: new Date(endMs),
-                remainingMs,
-                isResolved,
-                status: isResolved ? "resolu" : "en-cours"
-            };
-        }
-
-        function renderIncidents() {
-            const now = Date.now();
-            const enrichedIncidents = incidents.map(inc => ({
-                ...inc,
-                computed: getIncidentComputedState(inc, now)
-            }));
-
-            const total = enrichedIncidents.length;
-            const ongoing = enrichedIncidents.filter(i => !i.computed.isResolved).length;
-            const resolved = enrichedIncidents.filter(i => i.computed.isResolved).length;
+        function renderJournal() {
+            const total = journalEntries.length;
+            const decouverteCount = journalEntries.filter(i => i.filterGroup === "decouverte").length;
+            const bulletinCount = journalEntries.filter(i => i.filterGroup === "bulletin" || i.filterGroup === "alerte").length;
 
             countTotalEl.textContent = String(total).padStart(2, "0");
-            countOngoingEl.textContent = String(ongoing).padStart(2, "0");
-            countResolvedEl.textContent = String(resolved).padStart(2, "0");
+            countOngoingEl.textContent = String(decouverteCount).padStart(2, "0");
+            countResolvedEl.textContent = String(bulletinCount).padStart(2, "0");
 
-            const stormActive = !getIncidentComputedState(incidents[1], now).isResolved;
-            shipGlobalStateEl.textContent = stormActive ? "65% (Décroissance)" : "100% Nominal";
-            shipGlobalStateEl.className = stormActive ? "t-val text-amber" : "t-val text-emerald";
-
-            const filtered = enrichedIncidents.filter(item => {
+            const filtered = journalEntries.filter(item => {
                 if (currentFilter === "all") return true;
-                return item.computed.status === currentFilter;
+                return item.filterGroup === currentFilter;
             });
-
-            if (filtered.length === 0) {
-                incidentListEl.innerHTML = `
-                    <div class="module-card">
-                        <p>Aucun rapport dans cette catégorie pour le moment.</p>
-                    </div>
-                `;
-                return;
-            }
 
             incidentListEl.innerHTML = filtered.map(inc => {
                 const grav = getGravityBadge(inc.gravity);
-                const { startDate, endDate, remainingMs, isResolved } = inc.computed;
-                const isBulletin = inc.id === "EVT-05";
+                const isAlert = inc.gravity === "haute";
+                const isMystery = inc.gravity === "mystere" || inc.gravity === "decouverte";
+                const isConclusion = inc.gravity === "conclusion";
+
+                let borderStyle = "";
+                if (isAlert) borderStyle = "border-left-color: var(--brand-coral);";
+                else if (isMystery) borderStyle = "border-left-color: var(--brand-lilac);";
+                else if (isConclusion) borderStyle = "border-left-color: var(--brand-amber);";
 
                 return `
-                <article class="incident-card ${isResolved ? 'is-resolved' : 'is-ongoing'}" style="${isBulletin ? 'border-left-color: var(--brand-lilac);' : ''}" data-id="${inc.id}">
+                <article class="incident-card is-resolved" style="${borderStyle}" data-id="${inc.id}">
                     <div class="incident-top">
                         <div class="incident-meta">
                             <span class="inc-code">${inc.id}</span>
-                            <span class="inc-date"><i data-lucide="calendar"></i> ${formatDateTime(startDate)} · ${inc.durationLabel}</span>
+                            <span class="inc-date"><i data-lucide="calendar"></i> ${inc.timestamp}</span>
                             <span class="badge-gravity ${grav.cls}">${grav.text}</span>
                         </div>
 
                         <div>
-                            <span class="status-pill ${isResolved ? 'status-done' : 'status-progress'}" style="${isBulletin && !isResolved ? 'background: var(--accent-purple-soft); color: var(--brand-lilac);' : ''}">
-                                <span class="dot" style="${isBulletin && !isResolved ? 'background: var(--brand-lilac);' : ''}"></span>
-                                ${isResolved
-                                    ? `Validé / Résolu (${formatDateTime(endDate).split(' à ')[1]})`
-                                    : `${isBulletin ? 'Début EVA prévu dans' : 'Fin estimée dans'} <strong class="live-eta" data-end="${endDate.getTime()}">${formatRemainingTime(remainingMs)}</strong>`
-                                }
+                            <span class="status-pill ${isAlert ? 'status-progress' : 'status-done'}" style="${isMystery ? 'background: var(--accent-purple-soft); color: var(--brand-lilac);' : ''}">
+                                <span class="dot" style="${isMystery ? 'background: var(--brand-lilac);' : ''}"></span>
+                                ${inc.statusText}
                             </span>
                         </div>
                     </div>
 
-                    <h2 class="incident-title">${inc.nature}</h2>
+                    <h2 class="incident-title">${inc.title}</h2>
 
                     <div class="incident-details-grid">
                         <div class="detail-box">
-                            <span class="detail-label">${isBulletin ? 'Transmission Odyssey IV' : 'Impact & Fenêtre'}</span>
-                            <p style="${isBulletin ? 'font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary);' : ''}">${inc.impact}</p>
+                            <span class="detail-label">Transmission Odyssey IV</span>
+                            <p style="font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.6; color: var(--text-primary);">${inc.transmission}</p>
                         </div>
                         <div class="detail-box">
-                            <span class="detail-label">${isBulletin ? 'Opérations à venir (Site Delta)' : 'Protocole & Résolution'}</span>
-                            <p>${inc.resolution}</p>
+                            <span class="detail-label">Protocole CCA & Contexte</span>
+                            <p>${inc.protocol}</p>
                         </div>
                     </div>
 
                     <div class="status-timeline">
                         <div class="step done">
                             <span class="step-dot"></span>
-                            <span>1. ${isBulletin ? 'Transmission reçue' : 'Signalement'} (${formatDateTime(startDate).split(' à ')[1]})</span>
+                            <span>1. ${inc.steps[0]}</span>
                         </div>
-                        <div class="step-line ${isResolved ? 'done' : ''}"></div>
-                        <div class="step ${isResolved ? 'done' : 'active'}" style="${isBulletin && !isResolved ? 'color: var(--brand-lilac);' : ''}">
+                        <div class="step-line done"></div>
+                        <div class="step done">
                             <span class="step-dot"></span>
-                            <span>2. ${isBulletin ? 'Préparation EVA Laurent & Wong' : `Décroissance (${inc.durationLabel})`}</span>
+                            <span>2. ${inc.steps[1]}</span>
                         </div>
-                        <div class="step-line ${isResolved ? 'done' : ''}"></div>
-                        <div class="step ${isResolved ? 'done' : ''}">
+                        <div class="step-line done"></div>
+                        <div class="step done">
                             <span class="step-dot"></span>
-                            <span>3. ${isBulletin ? 'Sortie site Delta (21:30)' : `Signal nominal (${formatDateTime(endDate).split(' à ')[1]})`}</span>
+                            <span>3. ${inc.steps[2]}</span>
                         </div>
                     </div>
                 </article>
@@ -629,29 +723,11 @@
             lucide.createIcons();
         }
 
-        let lastResolvedCount = -1;
+        renderJournal();
+
         function tick() {
             syncSolarStormState();
             updateMissionCountdown();
-
-            const now = Date.now();
-            const resolvedCount = incidents.filter(inc => getIncidentComputedState(inc, now).isResolved).length;
-
-            if (resolvedCount !== lastResolvedCount) {
-                lastResolvedCount = resolvedCount;
-                renderIncidents();
-                return;
-            }
-
-            document.querySelectorAll(".live-eta").forEach(el => {
-                const endMs = Number(el.dataset.end);
-                const rem = endMs - now;
-                if (rem <= 0) {
-                    renderIncidents();
-                } else {
-                    el.textContent = formatRemainingTime(rem);
-                }
-            });
         }
 
         document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -659,12 +735,13 @@
                 document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
                 currentFilter = btn.dataset.filter;
-                renderIncidents();
+                renderJournal();
             });
         });
 
         tick();
         setInterval(tick, 1000);
     </script>
+    <script src="../assets/js/theme-toggle.js"></script>
 </body>
 </html>

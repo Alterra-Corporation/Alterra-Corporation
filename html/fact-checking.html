@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css?v=25">
     <link rel="stylesheet" href="../assets/css/light-mode.css">
-    <script src="../assets/js/theme-toggle.js"></script>
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -23,7 +22,7 @@
         .com-alert-banner .com-toggle-btn { display: none !important; }
 
         /* =========================================================
-           EVT10-D — PAGE DE FACT-CHECKING INTERACTIVE (CARTES FLIP)
+           EVT10-D — PAGE DE FACT-CHECKING INTERACTIVE (MASONRY + FLIP)
            ========================================================= */
         .fc-toolbar {
             display: flex;
@@ -50,16 +49,21 @@
             color: var(--text-secondary);
         }
 
+        /* Disposition Masonry CSS : hauteur fluide selon le contenu, sans effet escalier */
         .fc-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
+            column-count: 2;
+            column-gap: 22px;
+            display: block;
         }
 
-        /* Carte Flip 3D */
+        /* Carte Flip 3D adaptable à la hauteur du contenu */
         .fc-card {
+            break-inside: avoid;
+            -webkit-column-break-inside: avoid;
+            page-break-inside: avoid;
+            margin-bottom: 22px;
             perspective: 1200px;
-            min-height: 310px;
+            display: block;
         }
 
         .fc-card.hidden {
@@ -69,8 +73,7 @@
         .fc-card-inner {
             position: relative;
             width: 100%;
-            height: 100%;
-            min-height: 310px;
+            display: grid;
             transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
             transform-style: preserve-3d;
         }
@@ -80,8 +83,7 @@
         }
 
         .fc-face {
-            position: absolute;
-            inset: 0;
+            grid-area: 1 / 1;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
             background: var(--bg-surface);
@@ -91,7 +93,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 14px;
+            gap: 16px;
             box-shadow: var(--shadow-card);
         }
 
@@ -137,12 +139,17 @@
             color: var(--text-muted);
         }
 
+        /* Typographie fluide et lisible pour les affirmations longues */
         .fc-claim {
-            font-family: var(--font-subtitle);
-            font-size: 1.05rem;
-            line-height: 1.45;
+            font-family: var(--font-body);
+            font-size: 1.04rem;
+            font-weight: 600;
+            line-height: 1.5;
+            letter-spacing: -0.01em;
             color: var(--text-primary);
             margin: 0;
+            overflow-wrap: break-word;
+            word-break: break-word;
         }
 
         .fc-front-hint {
@@ -189,20 +196,23 @@
 
         .fc-explanation {
             font-family: var(--font-body);
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             color: var(--text-secondary);
-            line-height: 1.55;
+            line-height: 1.6;
             margin: 0;
+            overflow-wrap: break-word;
+            word-break: break-word;
         }
 
         .fc-source-box {
             background: rgba(255, 255, 255, 0.04);
             border-left: 2px solid #5EEAD4;
-            padding: 7px 11px;
+            padding: 8px 12px;
             border-radius: 6px;
             font-family: var(--font-mono);
             font-size: 0.72rem;
             color: var(--text-primary);
+            overflow-wrap: break-word;
         }
 
         .fc-back-actions {
@@ -210,6 +220,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         .fc-mini-btn {
@@ -378,7 +389,7 @@
 
         @media (max-width: 920px) {
             .fc-grid {
-                grid-template-columns: 1fr;
+                column-count: 1;
             }
             .fc-form-grid {
                 grid-template-columns: 1fr;
@@ -419,13 +430,21 @@
             <ul>
                 <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
                 <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
-                <li><a href="journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
+                <li><a href="journal.html"><i data-lucide="activity"></i> Journal</a></li>
                 <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
-                <li><a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte</a></li>
-                <li><a href="decodeur.html"><i data-lucide="binary"></i> Décodeur</a></li>
-                <li><a href="fact-checking.html" class="active"><i data-lucide="shield-check"></i> Fact-Check</a></li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger active">
+                        <i data-lucide="compass"></i> Explorer <i data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="galerie.html" class="active"><i data-lucide="aperture"></i> Galerie Kepler-452c</a>
+                        <a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte NOVA</a>
+                        <a href="decodeur.html"><i data-lucide="binary"></i> Décodeur 4,7s</a>
+                        <a href="equipage.html"><i data-lucide="users"></i> Équipage</a>
+                    </div>
+                </li>
+                <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
                 <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
-                <li><a href="equipage.html"><i data-lucide="users"></i> Équipage</a></li>
             </ul>
         </nav>
 
@@ -461,7 +480,7 @@
         <!-- BARRE DE FILTRES PAR VERDICT -->
         <div class="fc-toolbar">
             <div class="filter-group" role="tablist" aria-label="Filtrer par verdict">
-                <button type="button" class="filter-btn active" data-filter="all">Toutes (6)</button>
+                <button type="button" class="filter-btn active" data-filter="all" id="filter-all-btn">Toutes (6)</button>
                 <button type="button" class="filter-btn" data-filter="faux">Faux</button>
                 <button type="button" class="filter-btn" data-filter="trompeur">Trompeur</button>
                 <button type="button" class="filter-btn" data-filter="vrai">Vrai</button>
@@ -471,7 +490,7 @@
             </div>
         </div>
 
-        <!-- GRILLE DES CARTES DE FACT-CHECKING -->
+        <!-- GRILLE DES CARTES DE FACT-CHECKING (MASONRY) -->
         <section class="fc-grid" id="fc-grid"></section>
 
         <!-- FORMULAIRE POUR AJOUTER FACILEMENT UNE NOUVELLE RUMEUR -->
@@ -585,9 +604,14 @@
         let currentFilter = "all";
 
         const fcGrid = document.getElementById("fc-grid");
+        const filterAllBtn = document.getElementById("filter-all-btn");
 
         function renderFactCards() {
             fcGrid.innerHTML = "";
+            if (filterAllBtn) {
+                filterAllBtn.textContent = `Toutes (${rumorsList.length})`;
+            }
+
             rumorsList.forEach(item => {
                 const isVisible = currentFilter === "all" || item.verdict === currentFilter;
                 const card = document.createElement("article");
@@ -799,5 +823,6 @@
         masterTick();
         setInterval(masterTick, 1000);
     </script>
+    <script src="../assets/js/theme-toggle.js"></script>
 </body>
 </html>
