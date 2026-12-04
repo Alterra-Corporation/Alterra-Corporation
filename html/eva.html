@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
     <link rel="stylesheet" href="../assets/css/light-mode.css">
-    <script src="../assets/js/theme-toggle.js"></script>
+    <script src="../assets/Js/theme-toggle.js"></script>
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -595,13 +595,13 @@
                 <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
                 <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
                 <li><a href="journal.html"><i data-lucide="activity"></i> Journal</a></li>
-                <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
+                <li><a href="eva.html" class="active"><i data-lucide="navigation"></i> EVA Live</a></li>
                 <li class="nav-dropdown">
-                    <button type="button" class="nav-dropdown-trigger active">
+                    <button type="button" class="nav-dropdown-trigger">
                         <i data-lucide="compass"></i> Explorer <i data-lucide="chevron-down"></i>
                     </button>
                     <div class="nav-dropdown-menu">
-                        <a href="chronique.html" class="active"><i data-lucide="award"></i> Chronique Finale</a>
+                        <a href="chronique.html"><i data-lucide="award"></i> Chronique Finale</a>
                         <a href="galerie.html"><i data-lucide="aperture"></i> Galerie Kepler-452c</a>
                         <a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte NOVA</a>
                         <a href="decodeur.html"><i data-lucide="binary"></i> Décodeur 4,7s</a>
@@ -791,266 +791,282 @@
                                 <text x="235" y="257" fill="#94A3B8" font-family="monospace" font-size="8">UHF 98 DB</text>
                             </g>
 
-                            <!-- POI 2 : Équipe EVA en direct -->
-                            <g class="map-poi" id="eva-team-marker" data-poi-idx="2" data-name="Équipe EVA (A. Laurent & T. Wong)" data-desc="Progression pédestre à 1,4 km au nord-est de la base. Distance restante jusqu'à S7-X : 350 m." data-coords="14°19'S · 71°14'E">
-                                <circle id="eva-halo" cx="405" cy="172" r="19" fill="rgba(94, 234, 212, 0.24)" stroke="#5EEAD4" stroke-width="1" stroke-dasharray="3 2"/>
-                                <circle id="eva-core" class="poi-core" cx="405" cy="172" r="7" fill="#5EEAD4" stroke="#060E15" stroke-width="2"/>
-                                <text id="eva-label" x="342" y="144" fill="#5EEAD4" font-family="monospace" font-size="10.5" font-weight="bold">● ÉQUIPE EVA (LIVE)</text>
+                            <!-- POI 2 : Équipe EVA (Laurent & Wong) -->
+                            <g class="map-poi" id="eva-team-poi" data-poi-idx="2" data-name="Équipe EVA-02 (A. Laurent & T. Wong)" data-desc="Progression vers la crête Nord. Vitesse : 2,4 km/h · Cap 048° NE · Distance cible : 185 m." data-coords="14°19'S · 71°14'E">
+                                <circle id="eva-team-halo" cx="405" cy="172" r="18" fill="rgba(94, 234, 212, 0.22)" stroke="#5EEAD4" stroke-width="1"/>
+                                <circle class="poi-core" id="eva-team-core" cx="405" cy="172" r="6.5" fill="#5EEAD4" stroke="#060E15" stroke-width="2"/>
+                                <text id="eva-team-label" x="345" y="152" fill="#5EEAD4" font-family="monospace" font-size="10.5" font-weight="bold">● ÉQUIPE EVA-02</text>
+                                <text id="eva-team-sub" x="345" y="163" fill="#CBD5E1" font-family="monospace" font-size="8">CAP 048° · 2,4 KM/H</text>
                             </g>
 
-                            <!-- POI 3 : Anomalie / Structure Cristalline -->
-                            <g class="map-poi" data-poi-idx="3" data-name="Anomalie S7-X · Structure cristalline" data-desc="Formation minérale cristalline émettant une pulsation toutes les 47,0 secondes." data-coords="14°18'S · 71°19'E">
-                                <polygon points="525,107 535,118 525,129 515,118" fill="#3B0764" stroke="#CB85FF" stroke-width="2"/>
-                                <circle class="poi-core" cx="525" cy="118" r="4" fill="#F0ABFC"/>
-                                <text x="468" y="92" fill="#E879F9" font-family="monospace" font-size="10.5" font-weight="bold">ANOMALIE S7-X</text>
-                                <text x="468" y="103" fill="#C084FC" font-family="monospace" font-size="8">PULSE 47.0 S</text>
+                            <!-- POI 3 : Source du Signal (Secteur 7-X) -->
+                            <g class="map-poi" data-poi-idx="3" data-name="Anomalie Cristalline S7-X (Protocole NOVA)" data-desc="Structure cristalline bioluminescente de 3,2 m émettant une pulsation périodique." data-coords="14°17'S · 71°19'E">
+                                <circle cx="525" cy="118" r="15" fill="rgba(203, 133, 255, 0.25)"/>
+                                <circle class="poi-core" cx="525" cy="118" r="6.5" fill="#CB85FF" stroke="#060E15" stroke-width="2"/>
+                                <text x="540" y="114" fill="#E9D5FF" font-family="monospace" font-size="10.5" font-weight="bold">ANOMALIE S7-X</text>
+                                <text x="540" y="126" fill="#CB85FF" font-family="monospace" font-size="8.5">SIGNAL NOVA · 3,2 M</text>
                             </g>
                         </g>
 
-                        <!-- Règle des graduations géodésiques (bords gauche & haut) -->
-                        <text x="42" y="15" fill="#64748B" font-family="monospace" font-size="8.5">71°04'E</text>
-                        <text x="195" y="15" fill="#64748B" font-family="monospace" font-size="8.5">71°08'E</text>
-                        <text x="355" y="15" fill="#64748B" font-family="monospace" font-size="8.5">71°13'E</text>
-                        <text x="515" y="15" fill="#64748B" font-family="monospace" font-size="8.5">71°18'E</text>
+                        <!-- Repères de grille périphériques fixes -->
+                        <text x="42" y="16" fill="#64748B" font-family="monospace" font-size="8.5">71°00'E</text>
+                        <text x="200" y="16" fill="#64748B" font-family="monospace" font-size="8.5">71°06'E</text>
+                        <text x="360" y="16" fill="#64748B" font-family="monospace" font-size="8.5">71°12'E</text>
+                        <text x="520" y="16" fill="#64748B" font-family="monospace" font-size="8.5">71°18'E</text>
+                        <text x="6" y="75" fill="#64748B" font-family="monospace" font-size="8.5">14°16'</text>
+                        <text x="6" y="195" fill="#64748B" font-family="monospace" font-size="8.5">14°19'</text>
+                        <text x="6" y="315" fill="#64748B" font-family="monospace" font-size="8.5">14°22'</text>
 
-                        <text x="4" y="55" fill="#64748B" font-family="monospace" font-size="8">14°18'</text>
-                        <text x="4" y="175" fill="#64748B" font-family="monospace" font-size="8">14°20'</text>
-                        <text x="4" y="295" fill="#64748B" font-family="monospace" font-size="8">14°22'</text>
-
-                        <!-- Rose des vents (Boussole Nord) en haut à gauche -->
-                        <g transform="translate(64, 52)">
-                            <circle cx="0" cy="0" r="16" fill="rgba(6, 14, 21, 0.78)" stroke="rgba(94, 234, 212, 0.35)" stroke-width="1"/>
-                            <polygon points="0,-11 3.5,0 0,-3 -3.5,0" fill="#5EEAD4"/>
-                            <polygon points="0,11 3.5,0 0,3 -3.5,0" fill="#64748B"/>
-                            <text x="-3.5" y="-13" fill="#5EEAD4" font-family="monospace" font-size="8" font-weight="bold">N</text>
+                        <!-- Rose des vents & Échelle -->
+                        <g transform="translate(612, 336)">
+                            <circle cx="16" cy="16" r="15" fill="rgba(6, 14, 21, 0.85)" stroke="rgba(94, 234, 212, 0.35)" stroke-width="1"/>
+                            <polygon points="16,4 19,16 16,13 13,16" fill="#5EEAD4"/>
+                            <polygon points="16,28 19,16 16,19 13,16" fill="#64748B"/>
+                            <text x="13" y="11" fill="#F8FAFC" font-family="monospace" font-size="7" font-weight="bold">N</text>
                         </g>
-
-                        <!-- Légende & Échelle graphique en bas -->
-                        <line x1="36" y1="392" x2="116" y2="392" stroke="#5EEAD4" stroke-width="2"/>
-                        <line x1="36" y1="387" x2="36" y2="397" stroke="#5EEAD4" stroke-width="2"/>
-                        <line x1="116" y1="387" x2="116" y2="397" stroke="#5EEAD4" stroke-width="2"/>
-                        <text x="124" y="395" fill="#94A3B8" font-family="monospace" font-size="9.5">500 M · RELIEF TOPO + THALWEG</text>
+                        <g transform="translate(46, 352)">
+                            <line x1="0" y1="6" x2="80" y2="6" stroke="#5EEAD4" stroke-width="1.5"/>
+                            <line x1="0" y1="2" x2="0" y2="10" stroke="#5EEAD4" stroke-width="1.5"/>
+                            <line x1="80" y1="2" x2="80" y2="10" stroke="#5EEAD4" stroke-width="1.5"/>
+                            <text x="16" y="3" fill="#94A3B8" font-family="monospace" font-size="8">250 M</text>
+                        </g>
                     </svg>
 
-                    <div class="map-hud-coords" id="map-cursor-coords">CURSEUR : 14°19.4'S · 71°13.8'E</div>
+                    <div class="map-hud-coords" id="map-hud-coords">CURSEUR : 14°19'12"S · 71°14'05"E</div>
                 </div>
 
+                <!-- Fiche dynamique du point cliqué -->
                 <div class="map-poi-detail" id="map-poi-detail">
                     <div>
-                        <strong id="poi-detail-title">Équipe EVA (A. Laurent & T. Wong)</strong>
-                        <span id="poi-detail-desc">Progression pédestre à 1,4 km au nord-est de la base. Distance restante jusqu'à S7-X : 350 m.</span>
+                        <strong id="poi-detail-title">Équipe EVA-02 (A. Laurent & T. Wong)</strong>
+                        <span id="poi-detail-desc">Progression vers la crête Nord. Vitesse : 2,4 km/h · Cap 048° NE · Distance cible : 185 m.</span>
                     </div>
                     <span class="map-poi-coords" id="poi-detail-coords">14°19'S · 71°14'E</span>
                 </div>
             </div>
 
-            <!-- TÉLÉMÉTRIE DES COMBINAISONS -->
+            <!-- PANNEAU DROITE : TÉLÉMÉTRIE DES COMBINAISONS -->
             <div class="eva-panel">
                 <div class="panel-header">
-                    <h2 class="panel-title"><i data-lucide="activity"></i> Télémétrie combinaisons</h2>
-                    <span class="panel-tag" id="suit-sync-tag">NOMINAL</span>
+                    <h2 class="panel-title"><i data-lucide="activity"></i> Constantes combinaisons</h2>
+                    <span class="panel-tag">BIOMÉTRIE LIVE</span>
                 </div>
 
                 <div class="suit-cards">
-                    <div class="suit-card">
+                    <article class="suit-card">
                         <div class="suit-card-top">
                             <div>
                                 <div class="suit-astronaut">A. Laurent</div>
-                                <div class="suit-role">Spécialiste EVA · Géologie</div>
+                                <div class="suit-role">Pilote EVA · Combinaison MK-IV #01</div>
                             </div>
-                            <span class="suit-status-pill">EN SORTIE</span>
+                            <span class="suit-status-pill">NOMINAL</span>
                         </div>
                         <div class="suit-metrics">
                             <div class="metric-item">
-                                <span class="metric-label">OXYGÈNE (O₂)</span>
-                                <span class="metric-val" id="laurent-o2" style="color: #0D9488;">84 %</span>
+                                <span class="metric-label">Réserve O₂</span>
+                                <span class="metric-val" id="laurent-o2">84 %</span>
                             </div>
                             <div class="metric-item">
-                                <span class="metric-label">BATTERIE</span>
-                                <span class="metric-val">79 %</span>
+                                <span class="metric-label">Rythme card.</span>
+                                <span class="metric-val" id="laurent-bpm">96 bpm</span>
                             </div>
                             <div class="metric-item">
-                                <span class="metric-label">TEMP. EXT.</span>
-                                <span class="metric-val">+14.2 °C</span>
+                                <span class="metric-label">Pression comb.</span>
+                                <span class="metric-val">29,6 kPa</span>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="suit-card">
+                    <article class="suit-card">
                         <div class="suit-card-top">
                             <div>
                                 <div class="suit-astronaut">T. Wong</div>
-                                <div class="suit-role">Ingénieur Systèmes · Capteurs</div>
+                                <div class="suit-role">Ingénieure Système · Combinaison MK-IV #02</div>
                             </div>
-                            <span class="suit-status-pill">EN SORTIE</span>
+                            <span class="suit-status-pill">NOMINAL</span>
                         </div>
                         <div class="suit-metrics">
                             <div class="metric-item">
-                                <span class="metric-label">OXYGÈNE (O₂)</span>
-                                <span class="metric-val" id="wong-o2" style="color: #0D9488;">86 %</span>
+                                <span class="metric-label">Réserve O₂</span>
+                                <span class="metric-val" id="wong-o2">86 %</span>
                             </div>
                             <div class="metric-item">
-                                <span class="metric-label">BATTERIE</span>
-                                <span class="metric-val">82 %</span>
+                                <span class="metric-label">Rythme card.</span>
+                                <span class="metric-val" id="wong-bpm">91 bpm</span>
                             </div>
                             <div class="metric-item">
-                                <span class="metric-label">LIAISON</span>
-                                <span class="metric-val" style="color: var(--brand-lilac);">98 dB</span>
+                                <span class="metric-label">Pression comb.</span>
+                                <span class="metric-val">29,7 kPa</span>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="suit-card">
+                    <article class="suit-card">
                         <div class="suit-card-top">
                             <div>
-                                <div class="suit-astronaut">Atmosphère · Secteur 7</div>
-                                <div class="suit-role">Capteurs environnementaux</div>
+                                <div class="suit-astronaut">Atmosphère Secteur 7</div>
+                                <div class="suit-role">Sondes externes combinées</div>
                             </div>
-                            <span class="panel-tag">STABLE</span>
+                            <span class="suit-status-pill" style="color: var(--brand-lilac); border-color: rgba(203,133,255,0.4); background: rgba(203,133,255,0.12);">ACTIF</span>
                         </div>
                         <div class="suit-metrics">
                             <div class="metric-item">
-                                <span class="metric-label">PRESSION</span>
-                                <span class="metric-val">1.18 bar</span>
+                                <span class="metric-label">Temp. sol</span>
+                                <span class="metric-val">-14,2 °C</span>
                             </div>
                             <div class="metric-item">
-                                <span class="metric-label">VENT</span>
-                                <span class="metric-val">12 km/h</span>
+                                <span class="metric-label">Vent surface</span>
+                                <span class="metric-val">11 km/h NE</span>
                             </div>
                             <div class="metric-item">
-                                <span class="metric-label">RADIATIONS</span>
-                                <span class="metric-val" style="color: #059669;">Faibles</span>
+                                <span class="metric-label">Champ EM</span>
+                                <span class="metric-val" style="color: var(--brand-lilac);">+42 µT</span>
                             </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION INFÉRIEURE : FIL HORODATÉ + RELEVÉS TERRAIN -->
+        <!-- SECTION INFÉRIEURE : FIL DE PROGRESSION HORODATÉ + RELEVÉS & VISUELS TERRAIN -->
         <section class="eva-bottom-grid">
             <div class="eva-panel">
                 <div class="panel-header">
-                    <h2 class="panel-title"><i data-lucide="radio"></i> Fil de mises à jour EVA</h2>
-                    <span class="panel-tag" id="feed-count-badge">5 entrées</span>
+                    <h2 class="panel-title"><i data-lucide="radio"></i> Fil de progression horodaté</h2>
+                    <span class="panel-tag">CANAL VOCAL & LOGS</span>
                 </div>
 
                 <div class="eva-feed-list" id="eva-feed-list">
-                    <article class="feed-entry alert-entry">
+                    <div class="feed-entry alert-entry">
                         <div class="feed-entry-head">
-                            <span class="feed-time">10:28 · LIVE</span>
-                            <span class="feed-author">T. Wong · Spectromètre</span>
+                            <span class="feed-time">22:18 UTC · SECTEUR 7-X</span>
+                            <span class="feed-author">T. Wong (Ingénieure)</span>
                         </div>
                         <p class="feed-text">
-                            Approche à moins de 350 m de l'anomalie S7-X. Le détecteur magnétique confirme une résonance cristalline régulière toutes les 47 secondes.
+                            « Capteurs spectrométriques verrouillés sur l'affleurement cristallin S7-X. L'intensité lumineuse suit une période stricte de 47,0 secondes. Aucune toxicité atmosphérique relevée autour du périmètre. »
                         </p>
-                    </article>
+                    </div>
 
-                    <article class="feed-entry">
+                    <div class="feed-entry">
                         <div class="feed-entry-head">
-                            <span class="feed-time">10:14</span>
-                            <span class="feed-author">A. Laurent · Surface</span>
+                            <span class="feed-time">22:04 UTC · CRÊTE NORD</span>
+                            <span class="feed-author">A. Laurent (Pilote EVA)</span>
                         </div>
                         <p class="feed-text">
-                            Carottage géologique n°2 effectué sur la strate de silicates hydratés. Échantillon scellé dans le conteneur hermétique B.
+                            « Franchissement du talus rocheux effectué. Le sol basaltique offre une excellente adhérence. Nous sommes à moins de 200 mètres de la source du signal. »
                         </p>
-                    </article>
+                    </div>
 
-                    <article class="feed-entry">
+                    <div class="feed-entry">
                         <div class="feed-entry-head">
-                            <span class="feed-time">09:52</span>
-                            <span class="feed-author">N. Davis · Passerelle</span>
+                            <span class="feed-time">21:35 UTC · BALISE S7-A</span>
+                            <span class="feed-author">T. Wong (Ingénieure)</span>
                         </div>
                         <p class="feed-text">
-                            Balise relais S7-A opérationnelle. La bande passante vidéo et télémétrique entre le Secteur 7 et l'orbite est nominalement verrouillée.
+                            « Déploiement et ancrage du répéteur UHF S7-A terminés. Le débit de liaison avec la passerelle de l'Odyssée IV est remonté à 98 %. »
                         </p>
-                    </article>
+                    </div>
 
-                    <article class="feed-entry">
+                    <div class="feed-entry">
                         <div class="feed-entry-head">
-                            <span class="feed-time">09:26</span>
-                            <span class="feed-author">T. Wong · Surface</span>
+                            <span class="feed-time">20:42 UTC · SAS ODYSSÉE-LAND</span>
+                            <span class="feed-author">Cmdt. E. Ripley (Passerelle)</span>
                         </div>
                         <p class="feed-text">
-                            Franchissement du thalweg nord de la vallée d'Aurelia. Gravité locale estimée à 1,12 G, progression fluide.
+                            « Dépressurisation nominale. Feu vert du Centre de Contrôle Aurora pour la sortie EVA-02 en direction de la vallée d'Aurelia. »
                         </p>
-                    </article>
-
-                    <article class="feed-entry">
-                        <div class="feed-entry-head">
-                            <span class="feed-time">08:46</span>
-                            <span class="feed-author">E. Ripley · Commandement</span>
-                        </div>
-                        <p class="feed-text">
-                            Dépressurisation du sas et sortie confirmée pour A. Laurent et T. Wong. Début officiel de l'EVA-02 dans le Secteur 7.
-                        </p>
-                    </article>
+                    </div>
                 </div>
 
                 <form class="feed-add-form" id="feed-add-form">
-                    <input type="text" class="feed-add-input" id="feed-add-input" placeholder="Ajouter une note d'observation visiteur..." required>
-                    <button type="submit" class="btn-secondary">Publier</button>
+                    <input type="text" class="feed-add-input" id="feed-new-msg" placeholder="Ajouter une note de suivi au journal EVA..." required>
+                    <button type="submit" class="btn-primary" style="padding: 9px 14px; font-size: 0.78rem;">
+                        <i data-lucide="send" style="width:14px;height:14px;"></i> Publier
+                    </button>
                 </form>
             </div>
 
             <div class="eva-panel">
                 <div class="panel-header">
-                    <h2 class="panel-title"><i data-lucide="camera"></i> Captures & relevés de surface</h2>
-                    <span class="panel-tag">SECTEUR 7 · ARCHIVES LIVE</span>
+                    <h2 class="panel-title"><i data-lucide="camera"></i> Données & captures terrain</h2>
+                    <span class="panel-tag">CAPTEURS EMBARQUÉS</span>
                 </div>
 
                 <div class="field-captures-grid">
                     <article class="capture-card">
                         <div class="capture-visual">
-                            <span class="capture-badge">CAM-EVA-01</span>
-                            <svg viewBox="0 0 320 150" role="img" aria-label="Relevé optique Crête Nord Vallée d'Aurelia">
+                            <span class="capture-badge">CAM-CASQUE #01</span>
+                            <svg viewBox="0 0 300 150" aria-hidden="true">
                                 <defs>
                                     <linearGradient id="skyAurelia" x1="0" y1="0" x2="0" y2="1">
                                         <stop offset="0%" stop-color="#1E1B4B"/>
-                                        <stop offset="55%" stop-color="#4C1D95"/>
-                                        <stop offset="100%" stop-color="#F59E0B"/>
+                                        <stop offset="65%" stop-color="#312E81"/>
+                                        <stop offset="100%" stop-color="#0F172A"/>
                                     </linearGradient>
                                 </defs>
-                                <rect width="320" height="150" fill="url(#skyAurelia)"/>
-                                <circle cx="245" cy="46" r="16" fill="#FDE68A" opacity="0.85"/>
-                                <path d="M 0 112 L 55 82 L 118 98 L 185 68 L 252 92 L 320 74 L 320 150 L 0 150 Z" fill="#18122B"/>
-                                <path d="M 0 125 L 82 104 L 160 118 L 240 96 L 320 112 L 320 150 L 0 150 Z" fill="#0B0F1A"/>
-                                <line x1="145" y1="30" x2="175" y2="30" stroke="#5EEAD4" stroke-width="1"/>
-                                <line x1="160" y1="15" x2="160" y2="45" stroke="#5EEAD4" stroke-width="1"/>
-                                <text x="12" y="138" fill="#5EEAD4" font-family="monospace" font-size="9">ALT +410M · SPECTRE IR/OPT · 10:22 UTC</text>
+                                <rect width="300" height="150" fill="url(#skyAurelia)"/>
+                                <circle cx="235" cy="36" r="14" fill="#FDE68A" opacity="0.85"/>
+                                <polygon points="0,150 0,92 68,68 135,98 205,62 300,90 300,150" fill="#0B131A"/>
+                                <polygon points="205,62 214,88 196,88" fill="#CB85FF"/>
+                                <circle cx="205" cy="76" r="24" fill="#CB85FF" opacity="0.22"/>
                             </svg>
                         </div>
                         <div class="capture-info">
-                            <h3 class="capture-title">Crête Nord · Vallée d'Aurelia</h3>
-                            <span class="capture-meta">14°19'S · Visibilité 18 km</span>
+                            <h3 class="capture-title">Horizon Vallée d'Aurelia — Visée NE</h3>
+                            <span class="capture-meta">22:12 UTC · Éclat cristallin à 185 m</span>
                         </div>
                     </article>
 
                     <article class="capture-card">
                         <div class="capture-visual">
-                            <span class="capture-badge">ORBIT-REL-04</span>
-                            <svg viewBox="0 0 320 150" role="img" aria-label="Télémétrie orbitale Odyssée IV">
-                                <rect width="320" height="150" fill="#060D16"/>
-                                <circle cx="160" cy="195" r="125" fill="#1E293B" stroke="#CB85FF" stroke-width="1.5"/>
-                                <ellipse cx="160" cy="72" rx="115" ry="26" fill="none" stroke="#5EEAD4" stroke-width="1" stroke-dasharray="4 4"/>
-                                <circle cx="222" cy="52" r="5" fill="#5EEAD4"/>
-                                <circle cx="222" cy="52" r="11" fill="none" stroke="#5EEAD4" stroke-width="1"/>
-                                <text x="172" y="38" fill="#5EEAD4" font-family="monospace" font-size="9">ODYSSÉE IV</text>
-                                <text x="12" y="138" fill="#CB85FF" font-family="monospace" font-size="9">ORBITE BASSE 412 KM · LIEN 98 DB</text>
+                            <span class="capture-badge">SPECTRO-S7</span>
+                            <svg viewBox="0 0 300 150" aria-hidden="true">
+                                <rect width="300" height="150" fill="#060E15"/>
+                                <line x1="20" y1="125" x2="280" y2="125" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                                <polyline points="20,115 55,112 75,42 95,114 130,110 150,28 170,112 205,113 225,45 245,114 280,112" fill="none" stroke="#CB85FF" stroke-width="2.5"/>
+                                <text x="132" y="20" fill="#5EEAD4" font-family="monospace" font-size="9">PIC 47,0 S</text>
                             </svg>
                         </div>
                         <div class="capture-info">
-                            <h3 class="capture-title">Relais orbital Odyssée IV</h3>
-                            <span class="capture-meta">Altitude 412 km · Débit 65 %</span>
+                            <h3 class="capture-title">Spectre électromagnétique S7-X</h3>
+                            <span class="capture-meta">22:16 UTC · Harmonique régulière 47,0 s</span>
                         </div>
                     </article>
-                </div>
 
-                <div class="map-poi-detail" style="margin-top: auto;">
-                    <div>
-                        <strong>Protocole de sécurité EVA-02</strong>
-                        <span>Retour au module atterrisseur programmé dès que les réserves O₂ atteignent 45 % ou sur ordre du Centre de Contrôle Aurora.</span>
-                    </div>
+                    <article class="capture-card">
+                        <div class="capture-visual">
+                            <span class="capture-badge">CAROTTE #02</span>
+                            <svg viewBox="0 0 300 150" aria-hidden="true">
+                                <rect width="300" height="150" fill="#09151E"/>
+                                <rect x="45" y="45" width="210" height="60" rx="8" fill="#132634" stroke="#5EEAD4" stroke-width="1.2"/>
+                                <rect x="60" y="55" width="55" height="40" rx="4" fill="#334155"/>
+                                <rect x="122" y="55" width="65" height="40" rx="4" fill="#4C1D95"/>
+                                <rect x="194" y="55" width="46" height="40" rx="4" fill="#0F766E"/>
+                                <text x="65" y="122" fill="#94A3B8" font-family="monospace" font-size="9">BASALTE · QUARTZ PIEZO · SILICATES</text>
+                            </svg>
+                        </div>
+                        <div class="capture-info">
+                            <h3 class="capture-title">Prélèvement géologique B-07</h3>
+                            <span class="capture-meta">21:54 UTC · Forte teneur en quartz piézo</span>
+                        </div>
+                    </article>
+
+                    <article class="capture-card">
+                        <div class="capture-visual">
+                            <span class="capture-badge">LIDAR SOL</span>
+                            <svg viewBox="0 0 300 150" aria-hidden="true">
+                                <rect width="300" height="150" fill="#060E15"/>
+                                <ellipse cx="150" cy="78" rx="105" ry="42" fill="none" stroke="rgba(94,234,212,0.28)" stroke-width="1.2"/>
+                                <ellipse cx="150" cy="78" rx="70" ry="27" fill="none" stroke="rgba(94,234,212,0.45)" stroke-width="1.2"/>
+                                <ellipse cx="150" cy="78" rx="34" ry="13" fill="none" stroke="#CB85FF" stroke-width="1.6"/>
+                                <circle cx="150" cy="78" r="4" fill="#CB85FF"/>
+                            </svg>
+                        </div>
+                        <div class="capture-info">
+                            <h3 class="capture-title">Scan LiDAR 3D du dôme cristallin</h3>
+                            <span class="capture-meta">22:19 UTC · Hauteur mesurée : 3,20 m</span>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -1058,223 +1074,250 @@
 
     <footer>
         <div class="footer-container">
-            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <p class="footer-copy">© 2026 Alterra Corporation — Cellule de Communication.</p>
             <div class="footer-team">
                 <h2>Équipe :</h2>
                 <ul>
+                    <li>Sarah</li>
+                    <li>Ellyna</li>
                     <li>Thomas</li>
-                    <li>Lysandre</li>
-                    <li>Romain</li>
-                    <li>Oïhan</li>
-                    <li>Nicolas</li>
-                    <li>Mathieu</li>
-                    <li>Gauthier</li>
+                    <li>Pierre</li>
+                    <li>Samuel</li>
+                    <li>Célia</li>
                 </ul>
             </div>
         </div>
     </footer>
 
     <script>
-        lucide.createIcons();
+        if (window.lucide) {
+            lucide.createIcons();
+        }
 
-        // --- 1. CARTE INTERACTIVE AVANCÉE DU SECTEUR 7 (ZOOM, PAN, CALQUES, SIMULATION) ---
+        // --- 1. CHRONOMÈTRE EVA EN DIRECT + FLUCTUATION BIOMÉTRIQUE ---
+        let evaSeconds = 1 * 3600 + 42 * 60 + 18;
+        const evaTimerEl = document.getElementById("eva-elapsed-timer");
+        const laurentBpmEl = document.getElementById("laurent-bpm");
+        const wongBpmEl = document.getElementById("wong-bpm");
+
+        function updateEvaLiveMetrics() {
+            evaSeconds++;
+            const h = String(Math.floor(evaSeconds / 3600)).padStart(2, "0");
+            const m = String(Math.floor((evaSeconds % 3600) / 60)).padStart(2, "0");
+            const s = String(evaSeconds % 60).padStart(2, "0");
+            if (evaTimerEl) evaTimerEl.textContent = `${h}h ${m}m ${s}s`;
+
+            if (evaSeconds % 4 === 0 && laurentBpmEl && wongBpmEl) {
+                const lBpm = 94 + Math.floor(Math.random() * 6);
+                const wBpm = 89 + Math.floor(Math.random() * 5);
+                laurentBpmEl.textContent = `${lBpm} bpm`;
+                wongBpmEl.textContent = `${wBpm} bpm`;
+            }
+        }
+        setInterval(updateEvaLiveMetrics, 1000);
+
+        // --- 2. CARTE TOPOGRAPHIQUE INTERACTIVE (ZOOM, PAN, CALQUES, AVANCÉE EVA) ---
         const mapSvg = document.getElementById("sector-map-svg");
         const viewportGroup = document.getElementById("map-viewport-group");
         const zoomBadge = document.getElementById("map-zoom-badge");
-        const cursorCoordsHud = document.getElementById("map-cursor-coords");
+        const hudCoords = document.getElementById("map-hud-coords");
+        const poiTitle = document.getElementById("poi-detail-title");
+        const poiDesc = document.getElementById("poi-detail-desc");
+        const poiCoords = document.getElementById("poi-detail-coords");
+        const allPois = document.querySelectorAll(".map-poi");
+        const poiChips = document.querySelectorAll(".poi-chip-btn");
 
-        let mapScale = 1;
+        let mapZoom = 1;
         let panX = 0;
         let panY = 0;
-        let isDraggingMap = false;
-        let dragStartX = 0;
-        let dragStartY = 0;
+        let isPanning = false;
+        let startPanX = 0;
+        let startPanY = 0;
 
         function applyMapTransform() {
-            viewportGroup.setAttribute("transform", `translate(${panX}, ${panY}) scale(${mapScale})`);
-            zoomBadge.textContent = `ZOOM ${Math.round(mapScale * 100)} % · 1 CARRÉ = ${Math.round(250 / mapScale)} M`;
+            const cx = 340;
+            const cy = 205;
+            const tx = cx * (1 - mapZoom) + panX;
+            const ty = cy * (1 - mapZoom) + panY;
+            viewportGroup.setAttribute("transform", `translate(${tx}, ${ty}) scale(${mapZoom})`);
+            if (zoomBadge) {
+                zoomBadge.textContent = `ZOOM ${Math.round(mapZoom * 100)} % · 1 CARRÉ = 250 M`;
+            }
         }
 
+        function selectPoi(idx) {
+            const targetPoi = document.querySelector(`.map-poi[data-poi-idx="${idx}"]`);
+            if (!targetPoi) return;
+            poiTitle.textContent = targetPoi.dataset.name;
+            poiDesc.textContent = targetPoi.dataset.desc;
+            poiCoords.textContent = targetPoi.dataset.coords;
+
+            poiChips.forEach(chip => {
+                chip.classList.toggle("active", chip.dataset.poiIdx === String(idx));
+            });
+        }
+
+        allPois.forEach(poi => {
+            poi.addEventListener("click", (e) => {
+                e.stopPropagation();
+                selectPoi(poi.dataset.poiIdx);
+            });
+        });
+
+        poiChips.forEach(chip => {
+            chip.addEventListener("click", () => {
+                selectPoi(chip.dataset.poiIdx);
+            });
+        });
+
         document.getElementById("map-zoom-in").addEventListener("click", () => {
-            mapScale = Math.min(2.4, +(mapScale + 0.35).toFixed(2));
+            mapZoom = Math.min(2.4, +(mapZoom + 0.25).toFixed(2));
             applyMapTransform();
         });
 
         document.getElementById("map-zoom-out").addEventListener("click", () => {
-            mapScale = Math.max(1, +(mapScale - 0.35).toFixed(2));
-            if (mapScale === 1) { panX = 0; panY = 0; }
+            mapZoom = Math.max(0.85, +(mapZoom - 0.25).toFixed(2));
+            if (mapZoom <= 1) { panX = 0; panY = 0; }
             applyMapTransform();
         });
 
         document.getElementById("map-zoom-reset").addEventListener("click", () => {
-            mapScale = 1;
+            mapZoom = 1;
             panX = 0;
             panY = 0;
             applyMapTransform();
         });
 
-        mapSvg.addEventListener("mousedown", e => {
-            if (mapScale <= 1) return;
-            isDraggingMap = true;
-            dragStartX = e.clientX - panX;
-            dragStartY = e.clientY - panY;
-        });
-
-        window.addEventListener("mousemove", e => {
-            const rect = mapSvg.getBoundingClientRect();
-            if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
-                const relX = (e.clientX - rect.left) / rect.width;
-                const relY = (e.clientY - rect.top) / rect.height;
-                const latMin = (17.5 + relY * 5.2).toFixed(1);
-                const lonMin = (3.5 + relX * 16.5).toFixed(1);
-                cursorCoordsHud.textContent = `CURSEUR : 14°${latMin}'S · 71°${lonMin}'E`;
-            }
-            if (!isDraggingMap) return;
-            panX = Math.max(-320, Math.min(80, e.clientX - dragStartX));
-            panY = Math.max(-200, Math.min(80, e.clientY - dragStartY));
+        mapSvg.addEventListener("wheel", (e) => {
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 0.15 : -0.15;
+            mapZoom = Math.min(2.4, Math.max(0.85, +(mapZoom + delta).toFixed(2)));
+            if (mapZoom <= 1) { panX = 0; panY = 0; }
             applyMapTransform();
+        }, { passive: false });
+
+        mapSvg.addEventListener("mousedown", (e) => {
+            if (e.target.closest(".map-poi")) return;
+            isPanning = true;
+            startPanX = e.clientX - panX;
+            startPanY = e.clientY - panY;
         });
 
-        window.addEventListener("mouseup", () => { isDraggingMap = false; });
+        window.addEventListener("mousemove", (e) => {
+            if (isPanning) {
+                panX = Math.max(-220, Math.min(220, e.clientX - startPanX));
+                panY = Math.max(-140, Math.min(140, e.clientY - startPanY));
+                applyMapTransform();
+            }
+        });
 
-        // Calques interactifs
+        window.addEventListener("mouseup", () => {
+            isPanning = false;
+        });
+
+        mapSvg.addEventListener("mousemove", (e) => {
+            const rect = mapSvg.getBoundingClientRect();
+            const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+            const latMin = 15 + Math.round(relY * 8);
+            const latSec = Math.floor((relY * 480) % 60);
+            const lonMin = Math.round(relX * 20);
+            const lonSec = Math.floor((relX * 1200) % 60);
+            hudCoords.textContent = `CURSEUR : 14°${String(latMin).padStart(2, "0")}'${String(latSec).padStart(2, "0")}"S · 71°${String(lonMin).padStart(2, "0")}'${String(lonSec).padStart(2, "0")}"E`;
+        });
+
+        // Bascule des calques Relief / Champ EM
         const toggleTopoBtn = document.getElementById("toggle-topo-btn");
         const layerTopo = document.getElementById("layer-topo");
         toggleTopoBtn.addEventListener("click", () => {
-            const visible = layerTopo.style.display !== "none";
-            layerTopo.style.display = visible ? "none" : "inline";
-            toggleTopoBtn.classList.toggle("active", !visible);
+            const active = toggleTopoBtn.classList.toggle("active");
+            layerTopo.style.display = active ? "inline" : "none";
         });
 
         const toggleRadBtn = document.getElementById("toggle-rad-btn");
-        const layerRadiation = document.getElementById("layer-radiation");
+        const layerRad = document.getElementById("layer-radiation");
         toggleRadBtn.addEventListener("click", () => {
-            const visible = layerRadiation.style.display !== "none";
-            layerRadiation.style.display = visible ? "none" : "inline";
-            toggleRadBtn.classList.toggle("active", !visible);
+            const active = toggleRadBtn.classList.toggle("active");
+            layerRad.style.display = active ? "inline" : "none";
         });
 
-        // Simulation progression EVA sur le tracé GPS vers S7-X (525, 118)
-        let evaProgressRatio = 0;
-        const simMoveBtn = document.getElementById("sim-move-btn");
-        const evaMarker = document.getElementById("eva-team-marker");
-        const evaHalo = document.getElementById("eva-halo");
-        const evaCore = document.getElementById("eva-core");
-        const evaLabel = document.getElementById("eva-label");
-        const evaPathDone = document.getElementById("eva-path-done");
-        const evaPathPlan = document.getElementById("eva-path-plan");
+        // Simulation d'avancée de l'équipe EVA vers l'anomalie S7-X
+        const evaSteps = [
+            { x: 405, y: 172, coords: "14°19'S · 71°14'E", desc: "Progression vers la crête Nord. Vitesse : 2,4 km/h · Cap 048° NE · Distance cible : 185 m." },
+            { x: 445, y: 154, coords: "14°18'S · 71°16'E", desc: "Approche périmètre magnétique S7-X. Vitesse : 1,8 km/h · Distance cible : 110 m." },
+            { x: 488, y: 134, coords: "14°17'S · 71°18'E", desc: "Contact visuel direct avec la structure cristalline. Distance cible : 45 m." },
+            { x: 512, y: 123, coords: "14°17'S · 71°19'E", desc: "Stationnement sur site S7-X. Déploiement des capteurs NOVA en cours." }
+        ];
+        let evaStepIdx = 0;
 
-        simMoveBtn.addEventListener("click", () => {
-            evaProgressRatio = evaProgressRatio >= 1 ? 0 : +(evaProgressRatio + 0.25).toFixed(2);
-            const x = Math.round(405 + (525 - 405) * evaProgressRatio);
-            const y = Math.round(172 + (118 - 172) * evaProgressRatio);
-            const distLeft = Math.round(350 * (1 - evaProgressRatio));
+        document.getElementById("sim-move-btn").addEventListener("click", () => {
+            evaStepIdx = (evaStepIdx + 1) % evaSteps.length;
+            const st = evaSteps[evaStepIdx];
 
-            evaHalo.setAttribute("cx", x);
-            evaHalo.setAttribute("cy", y);
-            evaCore.setAttribute("cx", x);
-            evaCore.setAttribute("cy", y);
-            evaLabel.setAttribute("x", x - 63);
-            evaLabel.setAttribute("y", y - 28);
-            evaPathDone.setAttribute("d", `M 125 302 L 175 274 L 220 245 L 270 232 L 315 215 L 362 194 L 405 172 L ${x} ${y}`);
-            evaPathPlan.setAttribute("d", `M ${x} ${y} L 525 118`);
+            document.getElementById("eva-team-halo").setAttribute("cx", st.x);
+            document.getElementById("eva-team-halo").setAttribute("cy", st.y);
+            document.getElementById("eva-team-core").setAttribute("cx", st.x);
+            document.getElementById("eva-team-core").setAttribute("cy", st.y);
+            document.getElementById("eva-team-label").setAttribute("x", st.x - 60);
+            document.getElementById("eva-team-label").setAttribute("y", st.y - 20);
+            document.getElementById("eva-team-sub").setAttribute("x", st.x - 60);
+            document.getElementById("eva-team-sub").setAttribute("y", st.y - 9);
 
-            const desc = distLeft > 0
-                ? `Progression pédestre en cours. Distance restante jusqu'à l'anomalie S7-X : ${distLeft} m.`
-                : `Équipe EVA sur site S7-X ! Prélèvement d'échantillons cristallins en cours.`;
-            evaMarker.dataset.desc = desc;
-            selectPoiByIndex(2);
+            document.getElementById("eva-path-done").setAttribute("d", `M 125 302 L 175 274 L 220 245 L 270 232 L 315 215 L 362 194 L ${st.x} ${st.y}`);
+            document.getElementById("eva-path-plan").setAttribute("d", `M ${st.x} ${st.y} L 525 118`);
+
+            const evaPoi = document.getElementById("eva-team-poi");
+            evaPoi.dataset.coords = st.coords;
+            evaPoi.dataset.desc = st.desc;
+            selectPoi(2);
         });
 
-        // Sélection POI
-        const poiElements = Array.from(document.querySelectorAll(".map-poi"));
-        const poiChips = Array.from(document.querySelectorAll(".poi-chip-btn"));
-        const poiTitle = document.getElementById("poi-detail-title");
-        const poiDesc = document.getElementById("poi-detail-desc");
-        const poiCoords = document.getElementById("poi-detail-coords");
-
-        function selectPoiByIndex(idx) {
-            const target = poiElements.find(el => el.dataset.poiIdx === String(idx));
-            if (!target) return;
-            poiTitle.textContent = target.dataset.name;
-            poiDesc.textContent = target.dataset.desc;
-            poiCoords.textContent = target.dataset.coords;
-            poiChips.forEach(c => c.classList.toggle("active", c.dataset.poiIdx === String(idx)));
-        }
-
-        poiElements.forEach(el => {
-            el.addEventListener("click", () => selectPoiByIndex(el.dataset.poiIdx));
-        });
-
-        poiChips.forEach(chip => {
-            chip.addEventListener("click", () => selectPoiByIndex(chip.dataset.poiIdx));
-        });
-
-        // --- 2. CHRONOMÈTRE EVA & PING TÉLÉMÉTRIQUE VISITEUR ---
-        let evaSeconds = 1 * 3600 + 42 * 60 + 18;
-        const evaTimerEl = document.getElementById("eva-elapsed-timer");
-        const pingBtn = document.getElementById("ping-telemetry-btn");
+        // --- 3. AJOUT DE NOTE & PING TÉLÉMÉTRIQUE ---
         const feedList = document.getElementById("eva-feed-list");
-        const feedCountBadge = document.getElementById("feed-count-badge");
-        const suitSyncTag = document.getElementById("suit-sync-tag");
 
-        function updateFeedCount() {
-            const count = feedList.querySelectorAll(".feed-entry").length;
-            feedCountBadge.textContent = `${count} entrées`;
+        function appendFeedEntry(author, text, isAlert = false) {
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")} UTC · LIVE`;
+            const entry = document.createElement("div");
+            entry.className = `feed-entry${isAlert ? " alert-entry" : ""}`;
+            entry.innerHTML = `
+                <div class="feed-entry-head">
+                    <span class="feed-time">${timeStr}</span>
+                    <span class="feed-author">${author}</span>
+                </div>
+                <p class="feed-text">${text}</p>
+            `;
+            feedList.prepend(entry);
         }
 
-        setInterval(() => {
-            evaSeconds++;
-            const h = Math.floor(evaSeconds / 3600);
-            const m = Math.floor((evaSeconds % 3600) / 60);
-            const s = evaSeconds % 60;
-            evaTimerEl.textContent = `${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
-        }, 1000);
-
-        pingBtn.addEventListener("click", () => {
-            const now = new Date();
-            const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-            suitSyncTag.textContent = `PING OK · ${hhmm}`;
-
-            const entry = document.createElement("article");
-            entry.className = "feed-entry alert-entry";
-            entry.innerHTML = `
-                <div class="feed-entry-head">
-                    <span class="feed-time">${hhmm} · PING CCA</span>
-                    <span class="feed-author">Balise Relais S7-A</span>
-                </div>
-                <p class="feed-text">
-                    Accusé de réception télémétrique confirmé : position verrouillée dans le Secteur 7, combinaisons nominales.
-                </p>
-            `;
-            feedList.prepend(entry);
-            updateFeedCount();
-        });
-
-        document.getElementById("feed-add-form").addEventListener("submit", e => {
+        document.getElementById("feed-add-form").addEventListener("submit", (e) => {
             e.preventDefault();
-            const input = document.getElementById("feed-add-input");
-            const text = input.value.trim();
-            if (!text) return;
-
-            const now = new Date();
-            const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-            const entry = document.createElement("article");
-            entry.className = "feed-entry";
-            entry.innerHTML = `
-                <div class="feed-entry-head">
-                    <span class="feed-time">${hhmm} · NOTE</span>
-                    <span class="feed-author">Terminal Public CCA</span>
-                </div>
-                <p class="feed-text"></p>
-            `;
-            entry.querySelector(".feed-text").textContent = text;
-            feedList.prepend(entry);
+            const input = document.getElementById("feed-new-msg");
+            const val = input.value.trim();
+            if (!val) return;
+            appendFeedEntry("Opérateur CCA (Journal)", val, false);
             input.value = "";
-            updateFeedCount();
         });
 
-        // --- 3. MODE COM-DEGRAD & COMPTE À REBOURS ---
+        document.getElementById("ping-telemetry-btn").addEventListener("click", (e) => {
+            const btn = e.currentTarget;
+            btn.disabled = true;
+            btn.innerHTML = '<i data-lucide="loader-2" style="width:15px;height:15px;"></i> Ping en transit...';
+            if (window.lucide) lucide.createIcons();
+
+            setTimeout(() => {
+                appendFeedEntry(
+                    "Accusé Combinaisons MK-IV",
+                    "Ping télémétrique confirmé (latence 1,4 s via relais S7-A). Constantes vitales d'A. Laurent et T. Wong 100 % nominales.",
+                    true
+                );
+                btn.disabled = false;
+                btn.innerHTML = '<i data-lucide="radar" style="width:15px;height:15px;"></i> Demander un ping télémétrique';
+                if (window.lucide) lucide.createIcons();
+            }, 900);
+        });
+
+        // --- 4. TEMPÊTE SOLAIRE & COMPTE À REBOURS MISSION ---
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
         const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
         const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
@@ -1285,7 +1328,8 @@
             const h = Math.floor(ms / (1000 * 60 * 60));
             const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
             const s = Math.floor((ms % (1000 * 60)) / 1000);
-            return h > 0 ? `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s` : `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
         }
 
         function syncSolarStormState() {
@@ -1298,7 +1342,7 @@
                 if (override === "off") sessionStorage.removeItem("alterra_com_override");
                 const manualTest = override === "on";
                 document.body.classList.toggle("com-degrad", manualTest);
-                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+                toggleDegradBtn.textContent = manualTest ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
                 if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
                 if (!manualTest) {
                     document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
@@ -1308,7 +1352,7 @@
 
             const shouldBeDegraded = override !== "off";
             document.body.classList.toggle("com-degrad", shouldBeDegraded);
-            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
             if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
             if (!shouldBeDegraded) {
                 document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
@@ -1326,38 +1370,54 @@
             if (!document.body.classList.contains("com-degrad")) return;
             const targets = Array.from(document.querySelectorAll(".corrupt-text"));
             if (!targets.length) return;
+
             const el = targets[Math.floor(Math.random() * targets.length)];
             const clean = el.dataset.clean;
             let arr = clean.split("");
             const numChanges = Math.max(1, Math.floor(clean.length * 0.12));
+
             for (let i = 0; i < numChanges; i++) {
                 const pos = Math.floor(Math.random() * arr.length);
-                if (arr[pos] !== " ") arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
+                if (arr[pos] !== " ") {
+                    arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
+                }
             }
             el.textContent = arr.join("");
-            setTimeout(() => { if (el) el.textContent = el.dataset.clean; }, 200);
+
+            setTimeout(() => {
+                if (el) el.textContent = el.dataset.clean;
+            }, 200);
         }, 1500);
 
-        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const missionTargetDate = new Date("2026-12-04T17:00:00").getTime();
         const countdownEl = document.getElementById("mission-countdown");
         const countdownBox = document.querySelector(".header-countdown");
 
-        function masterTick() {
-            syncSolarStormState();
-            const distance = targetDate - Date.now();
+        function updateMissionCountdown() {
+            const now = Date.now();
+            const distance = missionTargetDate - now;
+
             if (distance <= 0) {
-                countdownEl.textContent = "00h 00m 00s";
-                countdownBox.classList.add("finished");
+                if (countdownEl) countdownEl.textContent = "00h 00m 00s";
+                if (countdownBox) countdownBox.classList.add("finished");
                 return;
             }
+
             const totalHours = Math.floor(distance / (1000 * 60 * 60));
             const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+
+            if (countdownEl) {
+                countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+            }
         }
 
-        masterTick();
-        setInterval(masterTick, 1000);
+        syncSolarStormState();
+        updateMissionCountdown();
+        setInterval(() => {
+            syncSolarStormState();
+            updateMissionCountdown();
+        }, 1000);
     </script>
 </body>
 </html>

@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
     <link rel="stylesheet" href="../assets/css/light-mode.css">
-    <script src="../assets/js/theme-toggle.js"></script>
+    <script src="../assets/Js/theme-toggle.js"></script>
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -306,11 +306,11 @@
                         <i data-lucide="compass"></i> Explorer <i data-lucide="chevron-down"></i>
                     </button>
                     <div class="nav-dropdown-menu">
-                        <a href="chronique.html" class="active"><i data-lucide="award"></i> Chronique Finale</a>
+                        <a href="chronique.html"><i data-lucide="award"></i> Chronique Finale</a>
                         <a href="galerie.html"><i data-lucide="aperture"></i> Galerie Kepler-452c</a>
                         <a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte NOVA</a>
                         <a href="decodeur.html"><i data-lucide="binary"></i> Décodeur 4,7s</a>
-                        <a href="equipage.html"><i data-lucide="users"></i> Équipage</a>
+                        <a href="equipage.html" class="active"><i data-lucide="users"></i> Équipage</a>
                     </div>
                 </li>
                 <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
@@ -372,24 +372,25 @@
 
     <footer>
         <div class="footer-container">
-            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <p class="footer-copy">© 2026 Alterra Corporation — Cellule de Communication.</p>
             <div class="footer-team">
                 <h2>Équipe :</h2>
                 <ul>
+                    <li>Sarah</li>
+                    <li>Ellyna</li>
                     <li>Thomas</li>
-                    <li>Lysandre</li>
-                    <li>Romain</li>
-                    <li>Oïhan</li>
-                    <li>Nicolas</li>
-                    <li>Mathieu</li>
-                    <li>Gauthier</li>
+                    <li>Pierre</li>
+                    <li>Samuel</li>
+                    <li>Célia</li>
                 </ul>
             </div>
         </div>
     </footer>
 
     <script>
-        lucide.createIcons();
+        if (window.lucide) {
+            lucide.createIcons();
+        }
 
         // --- 1. CHARGEMENT DE L'ÉQUIPAGE DEPUIS assets/data/equipage.json (EVT11-E) ---
         const FALLBACK_CREW_DATA = {
@@ -516,7 +517,9 @@
                 crewGrid.appendChild(card);
             });
 
-            lucide.createIcons();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
         }
 
         async function loadCrewJson() {
@@ -569,7 +572,7 @@
                 if (override === "off") sessionStorage.removeItem("alterra_com_override");
                 const manualTest = override === "on";
                 document.body.classList.toggle("com-degrad", manualTest);
-                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+                toggleDegradBtn.textContent = manualTest ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
                 if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
                 if (!manualTest) {
                     document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
@@ -579,7 +582,7 @@
 
             const shouldBeDegraded = override !== "off";
             document.body.classList.toggle("com-degrad", shouldBeDegraded);
-            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
             if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
             if (!shouldBeDegraded) {
                 document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });

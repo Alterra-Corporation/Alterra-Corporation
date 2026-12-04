@@ -4,27 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Erreur 404 — Signal introuvable · Alterra Corporation</title>
+    <script>
+        // Garantit la résolution des chemins relatifs (CSS, JS, images, liens)
+        // même lorsqu'une erreur 404 survient sur une sous-route profonde (ex: /dossier/inexistant).
+        (function () {
+            const path = window.location.pathname;
+            const repoMatch = path.match(/^\/([^\/]+)\//);
+            const isGitHubPagesSubpath = window.location.hostname.endsWith("github.io") && repoMatch;
+            const baseHref = isGitHubPagesSubpath ? `/${repoMatch[1]}/` : "/";
+            const baseEl = document.createElement("base");
+            baseEl.href = baseHref;
+            document.head.appendChild(baseEl);
+        })();
+    </script>
     <link rel="stylesheet" href="assets/css/font.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=15">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/light-mode.css">
+    <script src="assets/Js/theme-toggle.js"></script>
     <link rel="icon" href="assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        body.com-degrad .com-restore-bar { display: block !important; }
+        .com-alert-banner .com-toggle-btn { display: none !important; }
+
+        /* =========================================================
+           MISE EN PAGE SPÉCIFIQUE : PAGE 404 (SIGNAL INTROUVABLE)
+           ========================================================= */
         .error-404-section {
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px 0;
+            padding: 16px 0;
         }
 
         .error-404-card {
             width: 100%;
-            max-width: 680px;
+            max-width: 760px;
             background: var(--bg-surface);
             border: 1px solid var(--border-strong);
             border-top: 3px solid var(--brand-coral);
-            border-radius: 16px;
-            padding: 48px 40px;
+            border-radius: 18px;
+            padding: 46px 40px;
             text-align: center;
             box-shadow: var(--shadow-card);
             position: relative;
@@ -38,7 +59,7 @@
             top: 0;
             bottom: 0;
             width: 4px;
-            background: linear-gradient(180deg, var(--brand-lilac) 0%, var(--brand-purple) 35%, var(--brand-teal) 70%, var(--brand-amber) 100%);
+            background: linear-gradient(180deg, var(--brand-lilac) 0%, var(--brand-purple) 35%, #5EEAD4 70%, var(--brand-amber) 100%);
         }
 
         .error-code-display {
@@ -46,10 +67,10 @@
             font-size: 5.5rem;
             line-height: 1;
             letter-spacing: 0.08em;
-            background: linear-gradient(135deg, var(--brand-lilac) 0%, var(--brand-coral) 60%, var(--brand-amber) 100%);
+            background: linear-gradient(135deg, var(--brand-lilac) 0%, var(--brand-coral) 55%, var(--brand-amber) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin: 10px 0 18px 0;
+            margin: 12px 0 18px 0;
             display: inline-block;
         }
 
@@ -64,9 +85,9 @@
         .error-404-card p {
             font-family: var(--font-body);
             color: var(--text-secondary);
-            font-size: 1rem;
+            font-size: 0.98rem;
             line-height: 1.7;
-            max-width: 520px;
+            max-width: 560px;
             margin: 0 auto 24px auto;
         }
 
@@ -75,13 +96,15 @@
             align-items: center;
             gap: 8px;
             font-family: var(--font-mono);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             background: var(--bg-canvas);
             border: 1px solid var(--border-hairline);
-            padding: 8px 14px;
+            padding: 9px 15px;
             border-radius: 8px;
             margin-bottom: 28px;
+            max-width: 100%;
+            word-break: break-all;
         }
 
         .error-actions {
@@ -89,20 +112,93 @@
             justify-content: center;
             gap: 12px;
             flex-wrap: wrap;
+            margin-bottom: 32px;
         }
 
-        @media (max-width: 600px) {
+        /* Raccourcis de réorientation rapide */
+        .quick-relays-box {
+            border-top: 1px solid var(--border-hairline);
+            padding-top: 24px;
+            text-align: left;
+        }
+
+        .quick-relays-label {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .quick-relays-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .quick-relay-link {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 11px 14px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+            font-size: 0.86rem;
+            transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .quick-relay-link svg {
+            width: 16px;
+            height: 16px;
+            color: var(--brand-lilac);
+            flex-shrink: 0;
+        }
+
+        .quick-relay-link:hover {
+            border-color: var(--brand-lilac);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Harmonisation Mode Clair */
+        body.light-mode .error-404-card {
+            background: #FFFFFF !important;
+            border-color: rgba(73, 44, 120, 0.22) !important;
+            border-top: 3px solid #DC2626 !important;
+        }
+
+        body.light-mode .error-telemetry-tag,
+        body.light-mode .quick-relay-link {
+            background: #F4F6FB !important;
+            border-color: rgba(73, 44, 120, 0.18) !important;
+        }
+
+        body.light-mode .quick-relay-link svg {
+            color: #6D28D9 !important;
+        }
+
+        @media (max-width: 680px) {
             .error-404-card {
-                padding: 36px 24px;
+                padding: 34px 22px;
             }
             .error-code-display {
                 font-size: 4rem;
+            }
+            .quick-relays-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Calques d'interférences électromagnétiques intenses -->
+    <!-- Calques d'interférences électromagnétiques -->
     <div class="static-noise-overlay" aria-hidden="true"></div>
     <div class="scan-tear-bar" aria-hidden="true"></div>
 
@@ -112,12 +208,9 @@
             <div class="com-alert-text">
                 <i data-lucide="alert-triangle"></i>
                 <span>
-                    ALERTE CCA — SECONDE TEMPÊTE SOLAIRE CLASSE M4 · PROTOCOLE COM-DEGRAD (DÉBIT 10 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
                 </span>
             </div>
-            <button type="button" class="com-toggle-btn" id="disable-degrad-btn">
-                Forcer liaison nominale
-            </button>
         </div>
     </div>
 
@@ -136,11 +229,23 @@
         <nav class="nav-accueil">
             <ul>
                 <li><a href="index.html"><i data-lucide="home"></i> Accueil</a></li>
-                <li><a href="html/a-propos.html"><i data-lucide="info"></i> À propos</a></li>
-                <li><a href="html/journal.html"><i data-lucide="activity"></i> Journal de bord</a></li>
-                <li><a href="html/galerie.html"><i data-lucide="image"></i> Galerie</a></li>
-                <li><a href="html/postes.html"><i data-lucide="radio"></i> Postes</a></li>
-                <li><a href="html/hero.html"><i data-lucide="users"></i> Héros</a></li>
+                <li><a href="html/dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
+                <li><a href="html/journal.html"><i data-lucide="activity"></i> Journal</a></li>
+                <li><a href="html/eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger">
+                        <i data-lucide="compass"></i> Explorer <i data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="html/chronique.html"><i data-lucide="award"></i> Chronique Finale</a>
+                        <a href="html/galerie.html"><i data-lucide="aperture"></i> Galerie Kepler-452c</a>
+                        <a href="html/decouverte.html"><i data-lucide="sparkles"></i> Découverte NOVA</a>
+                        <a href="html/decodeur.html"><i data-lucide="binary"></i> Décodeur 4,7s</a>
+                        <a href="html/equipage.html"><i data-lucide="users"></i> Équipage</a>
+                    </div>
+                </li>
+                <li><a href="html/fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
+                <li><a href="html/crise.html"><i data-lucide="siren"></i> Crise</a></li>
             </ul>
         </nav>
 
@@ -153,10 +258,10 @@
         </div>
     </header>
 
-    <!-- Bouton discret pour réactiver le mode auto ou la simulation -->
+    <!-- Bouton flottant contrôle liaison -->
     <div class="com-restore-bar">
-        <button type="button" class="com-toggle-btn" id="enable-degrad-btn">
-            Mode auto (tempête solaire)
+        <button type="button" class="com-toggle-btn" id="toggle-degrad-btn">
+            Simuler mode COM-DEGRAD
         </button>
     </div>
 
@@ -178,11 +283,11 @@
                 </h1>
 
                 <p>
-                    Les coordonnées demandées ne correspondent à aucune archive active du Centre de Contrôle d'<strong>Alterra Corporation</strong>. Le relais a peut-être été déplacé ou corrompu lors de la tempête solaire en cours.
+                    Les coordonnées demandées ne correspondent à aucune archive active du Centre de Contrôle d'<strong>Alterra Corporation</strong>. Le relais a peut-être été déplacé ou désindexé lors des ajustements orbitaux autour de Kepler-452c.
                 </p>
 
                 <div class="error-telemetry-tag">
-                    <i data-lucide="terminal" style="width: 14px; height: 14px; color: var(--brand-lilac);"></i>
+                    <i data-lucide="terminal" style="width: 14px; height: 14px; color: var(--brand-lilac); flex-shrink: 0;"></i>
                     <span id="lost-path-display">SIGNAL_LOST // KEPLER-452C_RELAY_NULL</span>
                 </div>
 
@@ -190,9 +295,40 @@
                     <a href="index.html" class="btn-primary">
                         <i data-lucide="home"></i> Retour au Centre de Contrôle
                     </a>
-                    <a href="html/journal.html" class="btn-secondary">
-                        <i data-lucide="activity"></i> Consulter le journal de bord
+                    <a href="html/dashboard.html" class="btn-secondary">
+                        <i data-lucide="layout-dashboard"></i> Tableau de bord mission
                     </a>
+                </div>
+
+                <!-- Accès rapides vers les sections clés -->
+                <div class="quick-relays-box">
+                    <span class="quick-relays-label">Relais opérationnels disponibles</span>
+                    <div class="quick-relays-grid">
+                        <a href="html/chronique.html" class="quick-relay-link">
+                            <i data-lucide="award"></i>
+                            <span>Chronique Finale</span>
+                        </a>
+                        <a href="html/eva.html" class="quick-relay-link">
+                            <i data-lucide="navigation"></i>
+                            <span>Suivi EVA Live</span>
+                        </a>
+                        <a href="html/decodeur.html" class="quick-relay-link">
+                            <i data-lucide="binary"></i>
+                            <span>Décodeur 4,7s</span>
+                        </a>
+                        <a href="html/fact-checking.html" class="quick-relay-link">
+                            <i data-lucide="shield-check"></i>
+                            <span>Fact-Checking</span>
+                        </a>
+                        <a href="html/crise.html" class="quick-relay-link">
+                            <i data-lucide="siren"></i>
+                            <span>Centre de Crise</span>
+                        </a>
+                        <a href="html/journal.html" class="quick-relay-link">
+                            <i data-lucide="activity"></i>
+                            <span>Journal de bord</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -201,24 +337,25 @@
     <!-- PIED DE PAGE -->
     <footer>
         <div class="footer-container">
-            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <p class="footer-copy">© 2026 Alterra Corporation — Cellule de Communication.</p>
             <div class="footer-team">
                 <h2>Équipe :</h2>
                 <ul>
+                    <li>Sarah</li>
+                    <li>Ellyna</li>
                     <li>Thomas</li>
-                    <li>Lysandre</li>
-                    <li>Romain</li>
-                    <li>Oïhan</li>
-                    <li>Nicolas</li>
-                    <li>Mathieu</li>
-                    <li>Gauthier</li>
+                    <li>Pierre</li>
+                    <li>Samuel</li>
+                    <li>Célia</li>
                 </ul>
             </div>
         </div>
     </footer>
 
     <script>
-        lucide.createIcons();
+        if (window.lucide) {
+            lucide.createIcons();
+        }
 
         // Affiche le chemin URL introuvable dans l'encart télémétrique
         const lostPathEl = document.getElementById("lost-path-display");
@@ -230,8 +367,7 @@
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
         const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
 
-        const disableDegradBtn = document.getElementById("disable-degrad-btn");
-        const enableDegradBtn = document.getElementById("enable-degrad-btn");
+        const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
         const bannerStormEta = document.getElementById("banner-storm-eta");
 
         function formatDuration(ms) {
@@ -256,7 +392,7 @@
                 const manualTest = override === "on";
                 document.body.classList.toggle("com-degrad", manualTest);
                 if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
-                enableDegradBtn.textContent = "Simuler mode COM-DEGRAD";
+                toggleDegradBtn.textContent = manualTest ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
                 if (!manualTest) {
                     document.querySelectorAll(".corrupt-text").forEach(el => {
                         el.textContent = el.dataset.clean;
@@ -268,7 +404,7 @@
             const shouldBeDegraded = override !== "off";
             document.body.classList.toggle("com-degrad", shouldBeDegraded);
             if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
-            enableDegradBtn.textContent = "Revenir au mode auto (tempête active)";
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
             if (!shouldBeDegraded) {
                 document.querySelectorAll(".corrupt-text").forEach(el => {
                     el.textContent = el.dataset.clean;
@@ -276,49 +412,36 @@
             }
         }
 
-        disableDegradBtn.addEventListener("click", () => {
-            sessionStorage.setItem("alterra_com_override", "off");
+        toggleDegradBtn.addEventListener("click", () => {
+            const isCurrentlyDegraded = document.body.classList.contains("com-degrad");
+            sessionStorage.setItem("alterra_com_override", isCurrentlyDegraded ? "off" : "on");
             syncSolarStormState();
         });
 
-        enableDegradBtn.addEventListener("click", () => {
-            const now = Date.now();
-            const isStormActiveByTime = now >= STORM_START_MS && now < STORM_END_MS;
-            if (isStormActiveByTime) {
-                sessionStorage.removeItem("alterra_com_override");
-            } else {
-                sessionStorage.setItem("alterra_com_override", "on");
-            }
-            syncSolarStormState();
-        });
-
-        // Corruption de texte intense toutes les 650 ms en mode dégradé
+        // Corruption de texte atténuée en mode dégradé
         const glitchChars = "#%01?/@*§$!&▓▒░";
         setInterval(() => {
             if (!document.body.classList.contains("com-degrad")) return;
             const targets = Array.from(document.querySelectorAll(".corrupt-text"));
             if (!targets.length) return;
 
-            const burstCount = Math.min(3, targets.length);
-            for (let b = 0; b < burstCount; b++) {
-                const el = targets[Math.floor(Math.random() * targets.length)];
-                const clean = el.dataset.clean;
-                let arr = clean.split("");
-                const numChanges = Math.max(2, Math.floor(clean.length * 0.25));
+            const el = targets[Math.floor(Math.random() * targets.length)];
+            const clean = el.dataset.clean;
+            let arr = clean.split("");
+            const numChanges = Math.max(1, Math.floor(clean.length * 0.12));
 
-                for (let i = 0; i < numChanges; i++) {
-                    const pos = Math.floor(Math.random() * arr.length);
-                    if (arr[pos] !== " ") {
-                        arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
-                    }
+            for (let i = 0; i < numChanges; i++) {
+                const pos = Math.floor(Math.random() * arr.length);
+                if (arr[pos] !== " ") {
+                    arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
                 }
-                el.textContent = arr.join("");
-
-                setTimeout(() => {
-                    if (el) el.textContent = el.dataset.clean;
-                }, 260);
             }
-        }, 650);
+            el.textContent = arr.join("");
+
+            setTimeout(() => {
+                if (el) el.textContent = el.dataset.clean;
+            }, 200);
+        }, 1500);
 
         // --- 2. COMPTE À REBOURS FIN DE MISSION (4 DÉCEMBRE 2026 À 17H00) ---
         const targetDate = new Date("2026-12-04T17:00:00").getTime();
@@ -330,8 +453,8 @@
             const distance = targetDate - now;
 
             if (distance <= 0) {
-                countdownEl.textContent = "00h 00m 00s";
-                countdownBox.classList.add("finished");
+                if (countdownEl) countdownEl.textContent = "00h 00m 00s";
+                if (countdownBox) countdownBox.classList.add("finished");
                 return;
             }
 

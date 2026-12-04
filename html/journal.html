@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
     <link rel="stylesheet" href="../assets/css/light-mode.css">
+    <script src="../assets/Js/theme-toggle.js"></script>
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -43,15 +44,15 @@
             color: #5C6280 !important;
         }
 
-        body.light-mode .telemetry-bar,
-        body.light-mode .incident-card,
-        body.light-mode .detail-box {
+        body.light-mode .telemetry-item,
+        body.light-mode .incident-card {
             background: #FFFFFF !important;
             border-color: rgba(73, 44, 120, 0.16) !important;
         }
 
         body.light-mode .detail-box {
             background: #F6F7FC !important;
+            border-color: rgba(73, 44, 120, 0.14) !important;
         }
 
         body.light-mode .text-lilac { color: #6D28D9 !important; }
@@ -98,17 +99,20 @@
             color: #6D28D9 !important;
         }
 
+        body.light-mode .filter-group {
+            background: #FFFFFF !important;
+            border-color: rgba(73, 44, 120, 0.18) !important;
+        }
+
         body.light-mode .filter-btn {
-            background: #F4F1FC !important;
+            background: transparent !important;
             color: #3D425B !important;
-            border-color: rgba(73, 44, 120, 0.22) !important;
         }
 
         body.light-mode .filter-btn.active,
         body.light-mode .filter-btn:hover {
             background: #6D28D9 !important;
             color: #FFFFFF !important;
-            border-color: #6D28D9 !important;
         }
     </style>
 </head>
@@ -123,7 +127,7 @@
             <div class="com-alert-text">
                 <i data-lucide="alert-triangle"></i>
                 <span>
-                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Fin estimée dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Fin estimée dans <strong id="banner-storm-eta">--h --m --s</strong>
                 </span>
             </div>
         </div>
@@ -145,14 +149,14 @@
             <ul>
                 <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
                 <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
-                <li><a href="journal.html"><i data-lucide="activity"></i> Journal</a></li>
+                <li><a href="journal.html" class="active"><i data-lucide="activity"></i> Journal</a></li>
                 <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
                 <li class="nav-dropdown">
-                    <button type="button" class="nav-dropdown-trigger active">
+                    <button type="button" class="nav-dropdown-trigger">
                         <i data-lucide="compass"></i> Explorer <i data-lucide="chevron-down"></i>
                     </button>
                     <div class="nav-dropdown-menu">
-                        <a href="chronique.html" class="active"><i data-lucide="award"></i> Chronique Finale</a>
+                        <a href="chronique.html"><i data-lucide="award"></i> Chronique Finale</a>
                         <a href="galerie.html"><i data-lucide="aperture"></i> Galerie Kepler-452c</a>
                         <a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte NOVA</a>
                         <a href="decodeur.html"><i data-lucide="binary"></i> Décodeur 4,7s</a>
@@ -276,24 +280,25 @@
     <!-- PIED DE PAGE -->
     <footer>
         <div class="footer-container">
-            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <p class="footer-copy">© 2026 Alterra Corporation — Cellule de Communication.</p>
             <div class="footer-team">
                 <h2>Équipe :</h2>
                 <ul>
+                    <li>Sarah</li>
+                    <li>Ellyna</li>
                     <li>Thomas</li>
-                    <li>Lysandre</li>
-                    <li>Romain</li>
-                    <li>Oïhan</li>
-                    <li>Nicolas</li>
-                    <li>Mathieu</li>
-                    <li>Gauthier</li>
+                    <li>Pierre</li>
+                    <li>Samuel</li>
+                    <li>Célia</li>
                 </ul>
             </div>
         </div>
     </footer>
 
     <script>
-        lucide.createIcons();
+        if (window.lucide) {
+            lucide.createIcons();
+        }
 
         // --- 1. GESTION DU MODE DÉGRADÉ ---
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
@@ -321,7 +326,7 @@
                 if (override === "off") sessionStorage.removeItem("alterra_com_override");
                 const manualTest = override === "on";
                 document.body.classList.toggle("com-degrad", manualTest);
-                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+                toggleDegradBtn.textContent = manualTest ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
                 if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
                 if (!manualTest) {
                     document.querySelectorAll(".corrupt-text").forEach(el => {
@@ -333,7 +338,7 @@
 
             const shouldBeDegraded = override !== "off";
             document.body.classList.toggle("com-degrad", shouldBeDegraded);
-            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
             if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
             if (!shouldBeDegraded) {
                 document.querySelectorAll(".corrupt-text").forEach(el => {
@@ -386,7 +391,7 @@
             authGate.classList.add("hidden");
             journalContent.classList.remove("hidden");
             sessionStorage.setItem("alterra_journal_unlocked", "true");
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function lockJournal() {
@@ -420,7 +425,7 @@
             togglePwdBtn.innerHTML = isPwd
                 ? '<i data-lucide="eye-off"></i>'
                 : '<i data-lucide="eye"></i>';
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         });
 
         lockJournalBtn.addEventListener("click", lockJournal);
@@ -600,141 +605,100 @@
                 transmission:
                     "Éjection de masse coronale modérée impactant temporairement la bande passante Terre-Orbite. Passage préventif en mode COM-DEGRAD et renforcement du blindage électromagnétique.",
                 protocol:
-                    "Décroissance confirmée à 16:31 (EVT-05) et liaison nominale intégralement rétablie à 22:01. Aucun impact sur la santé des 6 membres d'équipage.",
-                steps: ["Pic M4 détecté (15:01)", "Mode COM-DEGRAD actif", "Liaison nominale rétablie (22:01)"]
+                    "Basculer les communications sur la fréquence relais secondaire, limiter l'envoi de flux vidéo haute définition et informer le public du ralentissement télémétrique.",
+                steps: ["Pic solaire détecté (15:01)", "Passage mode COM-DEGRAD", "Stabilisation débit (22:01)"]
             },
             {
                 id: "EVT-02",
-                tag: "MAINTENANCE SYSTÈME",
+                tag: "TECHNIQUE",
                 filterGroup: "bulletin",
                 timestamp: "03/12/2026 à 11:01",
-                statusText: "Résolu (100 %)",
-                title: "Défaillance capteur thermique — Module 3",
+                statusText: "Capteur Remplacé",
+                title: "Anomalie capteur thermique — Module 3",
                 gravity: "info",
                 transmission:
-                    "Anomalie de télémétrie isolée sur le capteur thermique secondaire du Module 3. Bascule automatique sur le circuit redondant.",
+                    "Dérive de lecture relevée sur le capteur externe B-03 du Module 3 lors de la stabilisation orbitale. Aucune incidence sur la pressurisation ni sur la sécurité de l'équipage.",
                 protocol:
-                    "Remplacement et recalibrage effectués par l'ingénieur N. Davis. Statut nominal confirmé par l'équipage.",
-                steps: ["Anomalie isolée (11:01)", "Intervention N. Davis", "Capteur opérationnel (15:01)"]
+                    "Basculer sur la sonde redondante, diffuser une note de briefing interne (EVT-02) et programmer le recalibrage par l'ingénieure T. Wong.",
+                steps: ["Dérive relevée (11:01)", "Bascule sonde redondante", "Recalibrage terminé (16:00)"]
             }
         ];
 
-        let currentFilter = "all";
-
         const incidentListEl = document.getElementById("incident-list");
-        const countTotalEl = document.getElementById("count-total");
-        const countOngoingEl = document.getElementById("count-ongoing");
-        const countResolvedEl = document.getElementById("count-resolved");
+        const filterBtns = document.querySelectorAll(".filter-btn");
 
         function getGravityBadge(gravity) {
-            const labels = {
-                conclusion: { text: "Conclusion · Fin de mission", cls: "grav-med" },
-                mystere: { text: "Anomalie · Mystère S7", cls: "grav-low" },
-                decouverte: { text: "Découverte · Protocole NOVA", cls: "grav-low" },
-                info: { text: "Bulletin Mission", cls: "grav-low" },
-                moyenne: { text: "Alerte · Surveillance", cls: "grav-med" },
-                haute: { text: "Alerte Critique · Crise", cls: "grav-high" }
-            };
-            return labels[gravity] || labels.info;
+            if (gravity === "haute") return { label: "Criticité : Haute", cls: "grav-high", cardCls: "is-high-alert" };
+            if (gravity === "moyenne" || gravity === "mystere") return { label: "Priorité : Élevée", cls: "grav-med", cardCls: "" };
+            return { label: "Statut : Validé", cls: "grav-low", cardCls: "is-resolved" };
         }
 
-        function renderJournal() {
-            const total = journalEntries.length;
-            const decouverteCount = journalEntries.filter(i => i.filterGroup === "decouverte").length;
-            const bulletinCount = journalEntries.filter(i => i.filterGroup === "bulletin" || i.filterGroup === "alerte").length;
+        function renderJournal(filter = "all") {
+            incidentListEl.innerHTML = "";
+            const filtered = filter === "all"
+                ? journalEntries
+                : journalEntries.filter((entry) => entry.filterGroup === filter);
 
-            countTotalEl.textContent = String(total).padStart(2, "0");
-            countOngoingEl.textContent = String(decouverteCount).padStart(2, "0");
-            countResolvedEl.textContent = String(bulletinCount).padStart(2, "0");
-
-            const filtered = journalEntries.filter(item => {
-                if (currentFilter === "all") return true;
-                return item.filterGroup === currentFilter;
-            });
-
-            incidentListEl.innerHTML = filtered.map(inc => {
-                const grav = getGravityBadge(inc.gravity);
-                const isAlert = inc.gravity === "haute";
-                const isMystery = inc.gravity === "mystere" || inc.gravity === "decouverte";
-                const isConclusion = inc.gravity === "conclusion";
-
-                let borderStyle = "";
-                if (isAlert) borderStyle = "border-left-color: var(--brand-coral);";
-                else if (isMystery) borderStyle = "border-left-color: var(--brand-lilac);";
-                else if (isConclusion) borderStyle = "border-left-color: var(--brand-amber);";
-
-                return `
-                <article class="incident-card is-resolved" style="${borderStyle}" data-id="${inc.id}">
+            filtered.forEach((entry) => {
+                const grav = getGravityBadge(entry.gravity);
+                const card = document.createElement("article");
+                card.className = `incident-card ${grav.cardCls}`;
+                card.innerHTML = `
                     <div class="incident-top">
                         <div class="incident-meta">
-                            <span class="inc-code">${inc.id}</span>
-                            <span class="inc-date"><i data-lucide="calendar"></i> ${inc.timestamp}</span>
-                            <span class="badge-gravity ${grav.cls}">${grav.text}</span>
+                            <span class="inc-code">${entry.id}</span>
+                            <span class="inc-date"><i data-lucide="clock"></i> ${entry.timestamp}</span>
+                            <span class="badge-gravity ${grav.cls}">${entry.tag}</span>
                         </div>
-
-                        <div>
-                            <span class="status-pill ${isAlert ? 'status-progress' : 'status-done'}" style="${isMystery ? 'background: var(--accent-purple-soft); color: var(--brand-lilac);' : ''}">
-                                <span class="dot" style="${isMystery ? 'background: var(--brand-lilac);' : ''}"></span>
-                                ${inc.statusText}
-                            </span>
-                        </div>
+                        <span class="status-pill status-done">
+                            <span class="dot"></span> ${entry.statusText}
+                        </span>
                     </div>
 
-                    <h2 class="incident-title">${inc.title}</h2>
+                    <h3 class="incident-title">${entry.title}</h3>
 
                     <div class="incident-details-grid">
                         <div class="detail-box">
-                            <span class="detail-label">Transmission Odyssey IV</span>
-                            <p style="font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.6; color: var(--text-primary);">${inc.transmission}</p>
+                            <span class="detail-label">Protocole & Directives CCA</span>
+                            <p>${entry.protocol}</p>
                         </div>
                         <div class="detail-box">
-                            <span class="detail-label">Protocole CCA & Contexte</span>
-                            <p>${inc.protocol}</p>
+                            <span class="detail-label">Transcription & Log Télémétrique</span>
+                            <p>${entry.transmission}</p>
                         </div>
                     </div>
 
                     <div class="status-timeline">
-                        <div class="step done">
-                            <span class="step-dot"></span>
-                            <span>1. ${inc.steps[0]}</span>
-                        </div>
+                        <div class="step done"><span class="step-dot"></span> ${entry.steps[0]}</div>
                         <div class="step-line done"></div>
-                        <div class="step done">
-                            <span class="step-dot"></span>
-                            <span>2. ${inc.steps[1]}</span>
-                        </div>
+                        <div class="step done"><span class="step-dot"></span> ${entry.steps[1]}</div>
                         <div class="step-line done"></div>
-                        <div class="step done">
-                            <span class="step-dot"></span>
-                            <span>3. ${inc.steps[2]}</span>
-                        </div>
+                        <div class="step active"><span class="step-dot"></span> ${entry.steps[2]}</div>
                     </div>
-                </article>
                 `;
-            }).join("");
+                incidentListEl.appendChild(card);
+            });
 
-            lucide.createIcons();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
         }
 
-        renderJournal();
-
-        function tick() {
-            syncSolarStormState();
-            updateMissionCountdown();
-        }
-
-        document.querySelectorAll(".filter-btn").forEach(btn => {
+        filterBtns.forEach((btn) => {
             btn.addEventListener("click", () => {
-                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                filterBtns.forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
-                currentFilter = btn.dataset.filter;
-                renderJournal();
+                renderJournal(btn.getAttribute("data-filter"));
             });
         });
 
-        tick();
-        setInterval(tick, 1000);
+        renderJournal("all");
+        syncSolarStormState();
+        updateMissionCountdown();
+        setInterval(() => {
+            syncSolarStormState();
+            updateMissionCountdown();
+        }, 1000);
     </script>
-    <script src="../assets/js/theme-toggle.js"></script>
 </body>
 </html>

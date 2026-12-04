@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
     <link rel="stylesheet" href="../assets/css/light-mode.css">
-    <script src="../assets/js/theme-toggle.js"></script>
+    <script src="../assets/Js/theme-toggle.js"></script>
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -120,10 +120,10 @@
             line-height: 1.65;
         }
 
-        /* Grille de l'équipe au sol (7 membres) */
+        /* Grille de l'équipe au sol (6 membres) */
         .ground-team-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 18px;
         }
 
@@ -266,11 +266,11 @@
                 <li><a href="journal.html"><i data-lucide="activity"></i> Journal</a></li>
                 <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
                 <li class="nav-dropdown">
-                    <button type="button" class="nav-dropdown-trigger active">
+                    <button type="button" class="nav-dropdown-trigger">
                         <i data-lucide="compass"></i> Explorer <i data-lucide="chevron-down"></i>
                     </button>
                     <div class="nav-dropdown-menu">
-                        <a href="chronique.html" class="active"><i data-lucide="award"></i> Chronique Finale</a>
+                        <a href="chronique.html"><i data-lucide="award"></i> Chronique Finale</a>
                         <a href="galerie.html"><i data-lucide="aperture"></i> Galerie Kepler-452c</a>
                         <a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte NOVA</a>
                         <a href="decodeur.html"><i data-lucide="binary"></i> Décodeur 4,7s</a>
@@ -319,7 +319,7 @@
                     À <strong>1 400 années-lumière</strong> de la Terre dans la constellation du Cygne, chaque paquet de données transmis par l'Odyssée IV traverse un environnement spatial exigeant. La <strong>Cellule de Communication d'Alterra (CCA)</strong> a pour mission de capter, décoder et rendre publiques en toute transparence les données télémétriques, les clichés haute résolution et les bulletins de bord de l'équipage.
                 </p>
                 <p>
-                    Même lors d'épisodes de météo spatiale sévère — comme la récente tempête solaire de classe M4 (<code>EVT-04</code>), actuellement en phase de décroissance — nos équipes au sol maintiennent un canal prioritaire avec le vaisseau pour accompagner les opérations critiques, dont la sortie extravéhiculaire sur le <strong>site Delta</strong>.
+                    Même lors d'épisodes de météo spatiale sévère — comme la tempête solaire de classe M4 (<code>EVT-04</code>), actuellement en phase de décroissance — nos équipes au sol maintiennent un canal prioritaire avec le vaisseau pour accompagner les opérations critiques, dont la sortie extravéhiculaire sur le <strong>Secteur 7</strong>.
                 </p>
             </article>
 
@@ -330,7 +330,7 @@
                     <li><span>Cible planétaire</span><strong>Kepler-452c</strong></li>
                     <li><span>Distance Terre</span><strong>1 400 al</strong></li>
                     <li><span>Durée du transit</span><strong>18 mois</strong></li>
-                    <li><span>Secteurs d'étude</span><strong>Aurelia · Zone Alpha · Site Delta</strong></li>
+                    <li><span>Secteurs d'étude</span><strong>Aurelia · Zone Alpha · Secteur 7</strong></li>
                     <li><span>Équipage embarqué</span><strong>6 astronautes</strong></li>
                 </ul>
             </aside>
@@ -356,9 +356,9 @@
 
                 <article class="pillar-card">
                     <div class="module-icon teal"><i data-lucide="footprints"></i></div>
-                    <h3 class="corrupt-text" data-clean="2. Reconnaissance site Delta">2. Reconnaissance site Delta</h3>
+                    <h3 class="corrupt-text" data-clean="2. Exploration du Secteur 7">2. Exploration du Secteur 7</h3>
                     <p>
-                        Déployer une première sortie extravéhiculaire (EVA) menée par A. Laurent et T. Wong pour analyser la composition minérale et atmosphérique au sol.
+                        Déployer les sorties extravéhiculaires (EVA) menées par A. Laurent et T. Wong pour analyser la composition minérale et l'origine du signal de 4,7 s au sol.
                     </p>
                 </article>
 
@@ -366,7 +366,7 @@
                     <div class="module-icon amber"><i data-lucide="shield-check"></i></div>
                     <h3 class="corrupt-text" data-clean="3. Transparence & Télémétrie">3. Transparence & Télémétrie</h3>
                     <p>
-                        Consigner chaque événement technique (<code>EVT-02</code> à <code>EVT-05</code>) dans le journal de bord public et garantir l'intégrité du lien entre l'équipage et la Terre.
+                        Consigner chaque événement technique (<code>EVT-01</code> à <code>EVT-10</code>) dans le journal de bord public et garantir l'intégrité du lien entre l'équipage et la Terre.
                     </p>
                 </article>
             </div>
@@ -377,7 +377,7 @@
             <div class="section-header">
                 <div>
                     <h2 class="glitch-target" data-text="L'équipe au sol · Centre de Contrôle">L'équipe au sol · Centre de Contrôle</h2>
-                    <p>Les 7 membres de la Cellule de Communication d'Alterra Corporation mobilisés sur Terre.</p>
+                    <p>Les 6 membres de la Cellule de Communication d'Alterra Corporation mobilisés sur Terre.</p>
                 </div>
                 <a href="equipage.html" class="btn-secondary">
                     <i data-lucide="users"></i> Voir l'équipage spatial (6)
@@ -385,6 +385,32 @@
             </div>
 
             <div class="ground-team-grid">
+                <article class="ground-member-card">
+                    <div class="member-top">
+                        <div class="member-avatar">SA</div>
+                        <div>
+                            <h3 class="member-name">Sarah</h3>
+                            <span class="member-role">Direction Éditoriale & Crise</span>
+                        </div>
+                    </div>
+                    <p class="member-desc">
+                        Coordonne la rédaction des communiqués officiels du Centre de Contrôle, les démentis et la retranscription des transmissions de bord.
+                    </p>
+                </article>
+
+                <article class="ground-member-card">
+                    <div class="member-top">
+                        <div class="member-avatar">EL</div>
+                        <div>
+                            <h3 class="member-name">Ellyna</h3>
+                            <span class="member-role">Identité Visuelle & Infographies</span>
+                        </div>
+                    </div>
+                    <p class="member-desc">
+                        Garantit la cohérence graphique de la charte Alterra Corporation et conçoit les supports visuels et cartes de la mission.
+                    </p>
+                </article>
+
                 <article class="ground-member-card">
                     <div class="member-top">
                         <div class="member-avatar">TH</div>
@@ -400,79 +426,40 @@
 
                 <article class="ground-member-card">
                     <div class="member-top">
-                        <div class="member-avatar">LY</div>
+                        <div class="member-avatar">PI</div>
                         <div>
-                            <h3 class="member-name">Lysandre</h3>
-                            <span class="member-role">Direction Éditoriale & Rapports</span>
-                        </div>
-                    </div>
-                    <p class="member-desc">
-                        Coordonne la rédaction des bulletins officiels du Centre de Contrôle et la retranscription des transmissions de bord.
-                    </p>
-                </article>
-
-                <article class="ground-member-card">
-                    <div class="member-top">
-                        <div class="member-avatar">RO</div>
-                        <div>
-                            <h3 class="member-name">Romain</h3>
+                            <h3 class="member-name">Pierre</h3>
                             <span class="member-role">Télémétrie & Météo Spatiale</span>
                         </div>
                     </div>
                     <p class="member-desc">
-                        Suit l'évolution de l'activité solaire autour de Kepler-452c et calcule les fenêtres de stabilisation du signal.
+                        Suit l'évolution de l'activité solaire autour de Kepler-452c, analyse la pulsation de 4,7 s et calibre les fenêtres du signal.
                     </p>
                 </article>
 
                 <article class="ground-member-card">
                     <div class="member-top">
-                        <div class="member-avatar">OÏ</div>
+                        <div class="member-avatar">SA</div>
                         <div>
-                            <h3 class="member-name">Oïhan</h3>
-                            <span class="member-role">Imagerie & Archives Visuelles</span>
+                            <h3 class="member-name">Samuel</h3>
+                            <span class="member-role">Fact-Checking & Accréditations</span>
                         </div>
                     </div>
                     <p class="member-desc">
-                        Traite et calibre les relevés photographiques haute définition transmis depuis l'orbite et la vallée d'Aurelia.
+                        Gère la cellule de vérification des informations, la certification des preuves télémétriques et la sécurité des accès.
                     </p>
                 </article>
 
                 <article class="ground-member-card">
                     <div class="member-top">
-                        <div class="member-avatar">NI</div>
+                        <div class="member-avatar">CÉ</div>
                         <div>
-                            <h3 class="member-name">Nicolas</h3>
-                            <span class="member-role">Accréditations & Sécurité</span>
+                            <h3 class="member-name">Célia</h3>
+                            <span class="member-role">Liaison Sol-Orbite & Médiathèque</span>
                         </div>
                     </div>
                     <p class="member-desc">
-                        Gère les protocoles d'accès au journal technique et la validation des badges officiels des six astronautes d'Odyssée IV.
-                    </p>
-                </article>
-
-                <article class="ground-member-card">
-                    <div class="member-top">
-                        <div class="member-avatar">MA</div>
-                        <div>
-                            <h3 class="member-name">Mathieu</h3>
-                            <span class="member-role">Liaison Sol-Orbite & EVA</span>
-                        </div>
-                    </div>
-                    <p class="member-desc">
-                        Assure le suivi opérationnel des sorties extravéhiculaires et la coordination avec le commandant de communication N. Davis.
-                    </p>
-                </article>
-
-                <article class="ground-member-card">
-                    <div class="member-top">
-                        <div class="member-avatar">GA</div>
-                        <div>
-                            <h3 class="member-name">Gauthier</h3>
-                            <span class="member-role">Identité Visuelle & Interface</span>
-                        </div>
-                    </div>
-                    <p class="member-desc">
-                        Garantit la cohérence graphique de la charte Alterra Corporation et la lisibilité des terminaux de suivi de mission.
+                        Assure le suivi opérationnel des sorties extravéhiculaires, l'archivage des clichés HD et la diffusion sur les canaux publics.
                     </p>
                 </article>
             </div>
@@ -482,24 +469,25 @@
     <!-- PIED DE PAGE -->
     <footer>
         <div class="footer-container">
-            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <p class="footer-copy">© 2026 Alterra Corporation — Cellule de Communication.</p>
             <div class="footer-team">
                 <h2>Équipe :</h2>
                 <ul>
+                    <li>Sarah</li>
+                    <li>Ellyna</li>
                     <li>Thomas</li>
-                    <li>Lysandre</li>
-                    <li>Romain</li>
-                    <li>Oïhan</li>
-                    <li>Nicolas</li>
-                    <li>Mathieu</li>
-                    <li>Gauthier</li>
+                    <li>Pierre</li>
+                    <li>Samuel</li>
+                    <li>Célia</li>
                 </ul>
             </div>
         </div>
     </footer>
 
     <script>
-        lucide.createIcons();
+        if (window.lucide) {
+            lucide.createIcons();
+        }
 
         // --- 1. FENÊTRE TEMPORELLE DE LA TEMPÊTE SOLAIRE EVT-04 (DÉCROISSANCE EVT-05) ---
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
@@ -530,7 +518,7 @@
                 const manualTest = override === "on";
                 document.body.classList.toggle("com-degrad", manualTest);
                 if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
-                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+                toggleDegradBtn.textContent = manualTest ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
                 if (!manualTest) {
                     document.querySelectorAll(".corrupt-text").forEach(el => {
                         el.textContent = el.dataset.clean;
@@ -542,7 +530,7 @@
             const shouldBeDegraded = override !== "off";
             document.body.classList.toggle("com-degrad", shouldBeDegraded);
             if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
-            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
             if (!shouldBeDegraded) {
                 document.querySelectorAll(".corrupt-text").forEach(el => {
                     el.textContent = el.dataset.clean;
@@ -591,8 +579,8 @@
             const distance = targetDate - now;
 
             if (distance <= 0) {
-                countdownEl.textContent = "00h 00m 00s";
-                countdownBox.classList.add("finished");
+                if (countdownEl) countdownEl.textContent = "00h 00m 00s";
+                if (countdownBox) countdownBox.classList.add("finished");
                 return;
             }
 

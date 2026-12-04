@@ -11,6 +11,9 @@
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        body.com-degrad .com-restore-bar { display: block !important; }
+        .com-alert-banner .com-toggle-btn { display: none !important; }
+
         /* =========================================================
            MISE EN SCÈNE : CHRONIQUE FINALE (PIÈCE MAÎTRESSE)
            ========================================================= */
@@ -295,7 +298,7 @@
             <div class="com-alert-text">
                 <i data-lucide="alert-triangle"></i>
                 <span>
-                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong>
+                    ALERTE CCA — TEMPÊTE SOLAIRE EN DÉCROISSANCE · SIGNAL EN STABILISATION (DÉBIT 65 %) · Retour auto dans <strong id="banner-storm-eta">--h --m --s</strong> (22:01)
                 </span>
             </div>
         </div>
@@ -582,34 +585,92 @@
             lucide.createIcons();
         }
 
+        // --- MODE COM-DEGRAD & COMPTE À REBOURS FIN DE MISSION ---
+        const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
+        const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
         const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
-        if (toggleDegradBtn) {
-            toggleDegradBtn.addEventListener("click", () => {
-                const isDegrad = document.body.classList.toggle("com-degrad");
-                toggleDegradBtn.textContent = isDegrad
-                    ? "Rétablir signal nominal"
-                    : "Simuler mode COM-DEGRAD";
-            });
+        const bannerStormEta = document.getElementById("banner-storm-eta");
+
+        function formatDuration(ms) {
+            if (ms <= 0) return "00m 00s";
+            const h = Math.floor(ms / (1000 * 60 * 60));
+            const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((ms % (1000 * 60)) / 1000);
+            return h > 0 ? `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s` : `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
         }
 
-        const missionEnd = new Date("2026-12-04T17:00:00+01:00").getTime();
-        const countdownEl = document.getElementById("mission-countdown");
-        const bannerEtaEl = document.getElementById("banner-storm-eta");
-
-        function updateTimers() {
+        function syncSolarStormState() {
             const now = Date.now();
-            const diff = Math.max(0, missionEnd - now);
-            const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
-            const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-            const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-            const formatted = `${h}h ${m}m ${s}s`;
+            const remainingMs = STORM_END_MS - now;
+            const isStormActiveByTime = now >= STORM_START_MS && remainingMs > 0;
+            const override = sessionStorage.getItem("alterra_com_override");
 
-            if (countdownEl) countdownEl.textContent = formatted;
-            if (bannerEtaEl) bannerEtaEl.textContent = formatted;
+            if (!isStormActiveByTime) {
+                if (override === "off") sessionStorage.removeItem("alterra_com_override");
+                const manualTest = override === "on";
+                document.body.classList.toggle("com-degrad", manualTest);
+                toggleDegradBtn.textContent = manualTest ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
+                if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                if (!manualTest) {
+                    document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
+                }
+                return;
+            }
+
+            const shouldBeDegraded = override !== "off";
+            document.body.classList.toggle("com-degrad", shouldBeDegraded);
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
+            if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            if (!shouldBeDegraded) {
+                document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
+            }
         }
 
-        updateTimers();
-        setInterval(updateTimers, 1000);
+        toggleDegradBtn.addEventListener("click", () => {
+            const isCurrentlyDegraded = document.body.classList.contains("com-degrad");
+            sessionStorage.setItem("alterra_com_override", isCurrentlyDegraded ? "off" : "on");
+            syncSolarStormState();
+        });
+
+        const glitchChars = "#%01?/@*§$!&▓▒░";
+        setInterval(() => {
+            if (!document.body.classList.contains("com-degrad")) return;
+            const targets = Array.from(document.querySelectorAll(".corrupt-text"));
+            if (!targets.length) return;
+            const el = targets[Math.floor(Math.random() * targets.length)];
+            const clean = el.dataset.clean;
+            let arr = clean.split("");
+            const numChanges = Math.max(1, Math.floor(clean.length * 0.12));
+            for (let i = 0; i < numChanges; i++) {
+                const pos = Math.floor(Math.random() * arr.length);
+                if (arr[pos] !== " ") arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
+            }
+            el.textContent = arr.join("");
+            setTimeout(() => { if (el) el.textContent = el.dataset.clean; }, 200);
+        }, 1500);
+
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
+
+        function masterTick() {
+            syncSolarStormState();
+            const distance = targetDate - Date.now();
+            if (distance <= 0) {
+                if (countdownEl) countdownEl.textContent = "00h 00m 00s";
+                if (countdownBox) countdownBox.classList.add("finished");
+                return;
+            }
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            if (countdownEl) {
+                countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+            }
+        }
+
+        masterTick();
+        setInterval(masterTick, 1000);
     </script>
 </body>
 </html>

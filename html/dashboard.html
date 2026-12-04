@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
     <link rel="stylesheet" href="../assets/css/light-mode.css">
+    <script src="../assets/Js/theme-toggle.js"></script>
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -570,15 +571,15 @@
         <nav class="nav-accueil">
             <ul>
                 <li><a href="../index.html"><i data-lucide="home"></i> Accueil</a></li>
-                <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
+                <li><a href="dashboard.html" class="active"><i data-lucide="layout-dashboard"></i> Synthèse</a></li>
                 <li><a href="journal.html"><i data-lucide="activity"></i> Journal</a></li>
                 <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
                 <li class="nav-dropdown">
-                    <button type="button" class="nav-dropdown-trigger active">
+                    <button type="button" class="nav-dropdown-trigger">
                         <i data-lucide="compass"></i> Explorer <i data-lucide="chevron-down"></i>
                     </button>
                     <div class="nav-dropdown-menu">
-                        <a href="chronique.html" class="active"><i data-lucide="award"></i> Chronique Finale</a>
+                        <a href="chronique.html"><i data-lucide="award"></i> Chronique Finale</a>
                         <a href="galerie.html"><i data-lucide="aperture"></i> Galerie Kepler-452c</a>
                         <a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte NOVA</a>
                         <a href="decodeur.html"><i data-lucide="binary"></i> Décodeur 4,7s</a>
@@ -810,66 +811,74 @@
 
                 <a href="postes.html" class="evt-row" data-phase="orbite">
                     <div>
-                        <div><span class="evt-date-tag">03 DÉC · 10:02</span><span class="evt-code-badge">EVT-01</span><span class="evt-row-title">Premier contact visuel : Premières images HD de Kepler-452c</span></div>
-                        <div class="evt-row-desc">Publication des clichés haute résolution de la vallée d'Aurelia et des formations nuageuses.</div>
+                        <div><span class="evt-date-tag">03 DÉC · 10:02</span><span class="evt-code-badge">EVT-01</span><span class="evt-row-title">Premières photographies haute définition de la surface</span></div>
+                        <div class="evt-row-desc">Transmission des clichés de la vallée d'Aurelia et repérage des formations cristallines du Secteur 7.</div>
                     </div>
-                    <span class="evt-state-tag">COMMUNIQUÉ PUBLIÉ</span>
+                    <span class="evt-state-tag">ARCHIVÉ HD</span>
                 </a>
 
-                <a href="journal.html" class="evt-row warning" data-phase="orbite">
+                <a href="postes.html" class="evt-row warning" data-phase="orbite">
                     <div>
-                        <div><span class="evt-date-tag">03 DÉC · 11:01</span><span class="evt-code-badge">EVT-02</span><span class="evt-row-title">Incident technique mineur sur le capteur thermique du Module 3</span></div>
-                        <div class="evt-row-desc">Intervention rapide de l'ingénieur N. Davis ; système entièrement rétabli à 12:45 sans impact équipage.</div>
+                        <div><span class="evt-date-tag">03 DÉC · 11:01</span><span class="evt-code-badge">EVT-02</span><span class="evt-row-title">Incident technique mineur — Capteur thermique Module 3</span></div>
+                        <div class="evt-row-desc">Basculé sur le circuit de secours par N. Davis en 14 minutes sans impact sur la survie de l'équipage.</div>
                     </div>
-                    <span class="evt-state-tag">RÉSOLU (100 %)</span>
+                    <span class="evt-state-tag">RÉSOLU · REDONDANT</span>
                 </a>
 
                 <a href="postes.html" class="evt-row" data-phase="crise">
                     <div>
-                        <div><span class="evt-date-tag">03 DÉC · 13:30</span><span class="evt-code-badge">EVT-03</span><span class="evt-row-title">Confirmation d'eau liquide stable & atmosphère N₂/O₂</span></div>
-                        <div class="evt-row-desc">Publication du communiqué scientifique majeur validant l'habitabilité des bassins de surface.</div>
+                        <div><span class="evt-date-tag">03 DÉC · 13:30</span><span class="evt-code-badge">EVT-03</span><span class="evt-row-title">Confirmation spectroscopique d'eau liquide souterraine</span></div>
+                        <div class="evt-row-desc">Détection d'aquifères salins à 142 mètres sous le bassin nord par l'équipe du Dr M. Patel.</div>
                     </div>
-                    <span class="evt-state-tag">DÉCOUVERTE VALIDÉE</span>
+                    <span class="evt-state-tag">CONFIRMÉ CCA</span>
                 </a>
 
                 <a href="crise.html" class="evt-row alert" data-phase="crise">
                     <div>
-                        <div><span class="evt-date-tag">03 DÉC · 15:01</span><span class="evt-code-badge">EVT-04</span><span class="evt-row-title">Tempête solaire de classe M4 & passage en mode COM-DEGRAD</span></div>
-                        <div class="evt-row-desc">Activation du protocole de protection radiologique et maintien de la liaison télémétrique.</div>
+                        <div><span class="evt-date-tag">03 DÉC · 15:01</span><span class="evt-code-badge">EVT-04</span><span class="evt-row-title">Tempête solaire de classe M4 & Mode COM-DEGRAD</span></div>
+                        <div class="evt-row-desc">Éjection de masse coronale réduisant temporairement le débit de liaison Terre-Orbite à 42 %.</div>
                     </div>
-                    <span class="evt-state-tag">DÉCROISSANCE</span>
+                    <span class="evt-state-tag">DÉCROISSANCE 65 %</span>
+                </a>
+
+                <a href="fact-checking.html" class="evt-row warning" data-phase="crise">
+                    <div>
+                        <div><span class="evt-date-tag">03 DÉC · 17:45</span><span class="evt-code-badge">EVT-05</span><span class="evt-row-title">Démenti officiel des rumeurs de dépressurisation</span></div>
+                        <div class="evt-row-desc">Publication des journaux télémétriques certifiés : pression cabine stable à 101,3 kPa.</div>
+                    </div>
+                    <span class="evt-state-tag">VÉRIFIÉ · 101,3 kPa</span>
+                </a>
+
+                <a href="decouverte.html" class="evt-row live" data-phase="crise">
+                    <div>
+                        <div><span class="evt-date-tag">03 DÉC · 21:15</span><span class="evt-code-badge">EVT-06</span><span class="evt-row-title">Détection de la pulsation électromagnétique de 47 secondes</span></div>
+                        <div class="evt-row-desc">Activation du Protocole NOVA suite au relevé d'un signal périodique depuis le point S7-X.</div>
+                    </div>
+                    <span class="evt-state-tag">PROTOCOLE NOVA</span>
                 </a>
 
                 <a href="eva.html" class="evt-row live" data-phase="surface">
                     <div>
-                        <div><span class="evt-date-tag">04 DÉC · 08:15</span><span class="evt-code-badge">EVT-08</span><span class="evt-row-title">Déploiement de la sortie extravéhiculaire EVA-02 (Secteur 7)</span></div>
-                        <div class="evt-row-desc">Descente d'A. Laurent et T. Wong dans la vallée d'Aurelia pour prélèvements géologiques.</div>
+                        <div><span class="evt-date-tag">04 DÉC · 08:28</span><span class="evt-code-badge">EVT-07</span><span class="evt-row-title">Déploiement de la sortie extravéhiculaire EVA-02</span></div>
+                        <div class="evt-row-desc">A. Laurent et T. Wong progressent vers l'affleurement cristallin S7-X pour prélèvement d'échantillons.</div>
                     </div>
-                    <span class="evt-state-tag">EN DIRECT</span>
-                </a>
-
-                <a href="decouverte.html" class="evt-row live" data-phase="surface">
-                    <div>
-                        <div><span class="evt-date-tag">04 DÉC · 09:40</span><span class="evt-code-badge">EVT-09 · NOVA</span><span class="evt-row-title">Détection de l'anomalie spectrométrique S7-X (47 s → 4,7 s)</span></div>
-                        <div class="evt-row-desc">Ouverture du visualiseur scientifique au public sous Protocole NOVA.</div>
-                    </div>
-                    <span class="evt-state-tag">DÉCLASSIFIÉ</span>
-                </a>
-
-                <a href="fact-checking.html" class="evt-row" data-phase="crise">
-                    <div>
-                        <div><span class="evt-date-tag">04 DÉC · 10:15</span><span class="evt-code-badge">EVT-10 / 11</span><span class="evt-row-title">Ouverture du Centre de Crise & cellule Fact-Checking</span></div>
-                        <div class="evt-row-desc">Démenti officiel des rumeurs, vidéo de la passerelle et publication des fiches vérifiées.</div>
-                    </div>
-                    <span class="evt-state-tag">ACTIF</span>
+                    <span class="evt-state-tag">EN COURS · SECTEUR 7</span>
                 </a>
 
                 <a href="decodeur.html" class="evt-row live" data-phase="surface">
                     <div>
-                        <div><span class="evt-date-tag">04 DÉC · 11:30</span><span class="evt-code-badge">EVT-13</span><span class="evt-row-title">Décodage complet de la séquence harmonique 4,70 s</span></div>
-                        <div class="evt-row-desc">Confirmation de la signature piézoélectrique minérale naturelle de Kepler-452c.</div>
+                        <div><span class="evt-date-tag">04 DÉC · 11:10</span><span class="evt-code-badge">EVT-08</span><span class="evt-row-title">Accélération de la période à 4,7 s & Décodage structurel</span></div>
+                        <div class="evt-row-desc">Extraction d'une séquence mathématique (nombres premiers et coordonnées relatives S7-X / -142 m).</div>
                     </div>
-                    <span class="evt-state-tag">DÉCODÉ</span>
+                    <span class="evt-state-tag">SÉQUENCE DÉCODÉE</span>
+                </a>
+
+                <a href="chronique.html" class="evt-row" data-phase="surface">
+                    <div>
+                        <div><span class="evt-date-tag">04 DÉC · 17:00</span><span class="evt-code-badge">EVT-10</span><span class="evt-row-title">Clôture officielle de la mission Odyssée IV & Bilan final</span></div>
+                        <div class="evt-row-desc">Remontée de l'équipe EVA, sécurisation des carottes minérales et diffusion de la chronique finale.</div>
+                    </div>
+                    <span class="evt-state-tag">JALON FINAL</span>
                 </a>
             </div>
         </section>
@@ -877,58 +886,64 @@
 
     <footer>
         <div class="footer-container">
-            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <p class="footer-copy">© 2026 Alterra Corporation — Cellule de Communication.</p>
             <div class="footer-team">
                 <h2>Équipe :</h2>
                 <ul>
+                    <li>Sarah</li>
+                    <li>Ellyna</li>
                     <li>Thomas</li>
-                    <li>Lysandre</li>
-                    <li>Romain</li>
-                    <li>Oïhan</li>
-                    <li>Nicolas</li>
-                    <li>Mathieu</li>
-                    <li>Gauthier</li>
+                    <li>Pierre</li>
+                    <li>Samuel</li>
+                    <li>Célia</li>
                 </ul>
             </div>
         </div>
     </footer>
 
     <script>
-        lucide.createIcons();
+        if (window.lucide) {
+            lucide.createIcons();
+        }
 
         // --- 1. CARTE INTERACTIVE DU SECTEUR 7 (POINTS D'INTÉRÊT) ---
         const POI_DATA = {
             base: {
-                code: "POI-01 · MODULE D'ATTERRISSAGE ODYSSÉE IV",
-                coords: "14°18'N · 08°31'E · ALT. +380m",
-                title: "Camp de base & sas de dépressurisation EVA",
-                desc: "Point d'ancrage principal au sol assurant le relais énergétique, les réserves d'oxygène (98 %) et le lien direct avec l'orbiteur."
+                code: "POI-01 · ATTERRISSEUR ODYSSÉE IV",
+                coords: "14°18'N · 08°31'E · ALT. +368m",
+                title: "Base principale & Sas de dépressurisation EVA",
+                desc: "Module central abritant la passerelle de commandement (Cdt E. Ripley), le laboratoire d'analyse (Dr M. Patel) et le relais principal sol-orbite."
             },
             relais: {
-                code: "POI-02 · BALISE RELAIS TÉLÉMÉTRIQUE R-02",
-                coords: "14°20'N · 08°38'E · ALT. +395m",
-                title: "Station d'amplification sol-orbite",
-                desc: "Balise déployée par A. Laurent permettant de maintenir un débit stable malgré les interférences résiduelles de la tempête solaire."
+                code: "POI-02 · BALISE RELAIS BANDE-X",
+                coords: "14°20'N · 08°38'E · ALT. +389m",
+                title: "Antenne télémétrique haute sensibilité",
+                desc: "Déployée lors de l'EVA-01 pour amplifier la bande passante de la vallée d'Aurelia et filtrer les interférences solaires."
             },
             eva: {
-                code: "POI-03 · POSITION ÉQUIPE EVA-02 (LAURENT & WONG)",
-                coords: "14°21'N · 08°43'E · ALT. +404m",
-                title: "Couloir d'approche vers l'affleurement S7-X",
-                desc: "Constantes biométriques nominales (74 bpm / 78 bpm). Autonomie combinaisons : 04h 12m restantes."
+                code: "POI-03 · BINÔME EVA-02 (LAURENT & WONG)",
+                coords: "14°21'N · 08°43'E · ALT. +401m",
+                title: "Position télémétrique de l'équipe d'exploration",
+                desc: "Combinaisons Mk-IV nominales (O₂ > 84 %). Progression stabilisée à moins de 120 mètres de l'affleurement cristallin S7-X."
             },
             s7x: {
                 code: "POI-04 · AFFLEUREMENT CRISTALLIN S7-X",
                 coords: "14°22'N · 08°47'E · ALT. +412m",
                 title: "Source de la pulsation piézoélectrique (cycle 4,70 s)",
-                desc: "Formation de silicates hydratés à haute densité émettant une résonance électromagnétique régulière sous contrainte tectonique. Relevés en cours par T. Wong."
+                desc: "Formation de silicates hydratés à haute densité émettant une résonance électromagnétique régulière sous contrainte tectonique. Relevés spectrométriques en cours par T. Wong."
             },
             bassin: {
-                code: "POI-05 · BASSIN HYDRIQUE D'AURELIA SUD",
-                coords: "14°17'N · 08°52'E · ALT. +362m",
-                title: "Réservoir d'eau liquide à faible salinité",
-                desc: "Étendue liquide confirmée lors de l'événement EVT-03 (température de surface mesurée : +14,2 °C, pH 7,3)."
+                code: "POI-05 · BASSIN HYDRIQUE NORD (EVT-03)",
+                coords: "14°25'N · 08°51'E · PROF. -142m",
+                title: "Réservoir d'eau liquide souterraine confirmé",
+                desc: "Aquifère détecté par sondage radar et spectrométrie infrarouge. Relié géologiquement aux strates profondes du point S7-X."
             }
         };
+
+        const poiCodeEl = document.getElementById("poi-code");
+        const poiCoordsEl = document.getElementById("poi-coords");
+        const poiTitleEl = document.getElementById("poi-title");
+        const poiDescEl = document.getElementById("poi-desc");
 
         document.querySelectorAll(".poi-node").forEach(node => {
             node.addEventListener("click", () => {
@@ -946,124 +961,160 @@
                 const activeRing = node.querySelector(".poi-ring");
                 if (activeRing) {
                     activeRing.setAttribute("r", "18");
-                    activeRing.setAttribute("opacity", "0.8");
-                    activeRing.setAttribute("stroke", "#5EEAD4");
-                    activeRing.setAttribute("stroke-width", "2");
+                    activeRing.setAttribute("opacity", "0.75");
+                    activeRing.setAttribute("stroke", activeRing.getAttribute("fill") || "#5EEAD4");
                 }
 
                 const info = POI_DATA[node.dataset.poi];
                 if (info) {
-                    document.getElementById("poi-code").textContent = info.code;
-                    document.getElementById("poi-coords").textContent = info.coords;
-                    document.getElementById("poi-title").textContent = info.title;
-                    document.getElementById("poi-desc").textContent = info.desc;
+                    poiCodeEl.textContent = info.code;
+                    poiCoordsEl.textContent = info.coords;
+                    poiTitleEl.textContent = info.title;
+                    poiDescEl.textContent = info.desc;
                 }
             });
         });
 
-        // --- 2. GRAPHIQUE TÉLÉMÉTRIQUE DYNAMIQUE ---
-        const CHART_SERIES = {
+        // --- 2. GRAPHIQUE TÉLÉMÉTRIQUE DYNAMIQUE (SVG) ---
+        const METRICS_DATA = {
             signal: {
-                color: "#0D9488",
-                labels: ["10h", "12h", "14h", "15h30", "18h", "08h", "10h30"],
-                values: [98, 96, 95, 42, 65, 81, 88],
-                summary: `<span>Minimum tempête (15:30) : <strong>42 %</strong></span><span>Actuel (CCA Live) : <strong style="color:#0D9488;">88 % · Stabilisé</strong></span>`
+                color: "#5EEAD4",
+                lightColor: "#0D9488",
+                unit: "%",
+                min: 0,
+                max: 100,
+                labels: ["09:30", "11:30", "13:30", "15:30", "18:00", "22:00", "09:00", "LIVE"],
+                values: [98, 96, 97, 42, 54, 65, 81, 88],
+                summaryLeft: "Minimum tempête (15:30) : <strong>42 %</strong>",
+                summaryRight: "Actuel (CCA Live) : <strong style='color: #0D9488;'>88 % · Stabilisé</strong>"
             },
             pulse: {
                 color: "#CB85FF",
-                labels: ["08:00", "08:30", "09:00", "09:30", "10:00", "10:15", "10:30"],
-                values: [18, 24, 49, 76, 92, 95, 94],
-                summary: `<span>Fréquence fondamentale : <strong>4,70 s</strong></span><span>Intensité S7-X : <strong style="color:#CB85FF;">94 dB · Verrouillé</strong></span>`
+                lightColor: "#6D28D9",
+                unit: " dB",
+                min: 0,
+                max: 50,
+                labels: ["09:30", "11:30", "13:30", "15:30", "18:00", "22:00", "09:00", "LIVE"],
+                values: [4, 5, 6, 8, 12, 31, 39, 43],
+                summaryLeft: "Bruit de fond initial : <strong>+4,0 dB</strong>",
+                summaryRight: "Pic Secteur 7 (4,7s) : <strong style='color: #6D28D9;'>+42,8 dB</strong>"
             },
             oxygen: {
                 color: "#34D399",
-                labels: ["10h", "13h", "16h", "20h", "02h", "06h", "10h30"],
-                values: [99, 99, 98, 98, 98, 98, 98],
-                summary: `<span>Pression cabine : <strong>101,3 kPa</strong></span><span>Réserve O₂ : <strong style="color:#34D399;">98 % · Nominal</strong></span>`
+                lightColor: "#059669",
+                unit: "%",
+                min: 18,
+                max: 23,
+                labels: ["09:30", "11:30", "13:30", "15:30", "18:00", "22:00", "09:00", "LIVE"],
+                values: [20.9, 20.8, 20.9, 20.7, 20.8, 20.9, 20.9, 21.0],
+                summaryLeft: "Consigne nominale : <strong>20,9 % O₂</strong>",
+                summaryRight: "Capteur Module 3 : <strong style='color: #047857;'>21,0 % · Nominal</strong>"
             }
         };
 
-        function renderTelemetryChart(metricKey) {
-            const series = CHART_SERIES[metricKey];
-            const svg = document.getElementById("telemetry-chart-svg");
-            const summaryRow = document.getElementById("chart-summary-row");
-            const w = 460, h = 185, padL = 32, padR = 16, padT = 18, padB = 28;
-            const plotW = w - padL - padR;
-            const plotH = h - padT - padB;
+        const chartSvg = document.getElementById("telemetry-chart-svg");
+        const chartSummary = document.getElementById("chart-summary-row");
+        let currentMetric = "signal";
 
-            const points = series.values.map((val, idx) => {
-                const x = padL + (idx / (series.values.length - 1)) * plotW;
-                const y = padT + plotH - (val / 100) * plotH;
-                return { x, y, val, label: series.labels[idx] };
+        function renderTelemetryChart(metricKey) {
+            const data = METRICS_DATA[metricKey];
+            if (!data || !chartSvg) return;
+
+            const isLight = document.body.classList.contains("light-mode");
+            const strokeColor = isLight ? data.lightColor : data.color;
+            const w = 460;
+            const h = 185;
+            const padLeft = 36;
+            const padRight = 16;
+            const padTop = 16;
+            const padBottom = 26;
+            const plotW = w - padLeft - padRight;
+            const plotH = h - padTop - padBottom;
+
+            const pts = data.values.map((v, i) => {
+                const x = padLeft + (i / (data.values.length - 1)) * plotW;
+                const norm = (v - data.min) / (data.max - data.min);
+                const y = padTop + plotH - norm * plotH;
+                return { x, y, v, label: data.labels[i] };
             });
 
-            const polylineStr = points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-            const areaStr = `${points[0].x.toFixed(1)},${padT + plotH} ${polylineStr} ${points[points.length - 1].x.toFixed(1)},${padT + plotH}`;
+            const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+            const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} Z`;
 
-            svg.innerHTML = `
+            let gridLines = "";
+            for (let g = 0; g <= 3; g++) {
+                const gy = padTop + (g / 3) * plotH;
+                const gVal = (data.max - (g / 3) * (data.max - data.min)).toFixed(metricKey === "oxygen" ? 1 : 0);
+                gridLines += `
+                    <line x1="${padLeft}" y1="${gy}" x2="${w - padRight}" y2="${gy}" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
+                    <text class="chart-axis-text" x="2" y="${gy + 3}">${gVal}</text>
+                `;
+            }
+
+            const pointsMarkup = pts.map(p => `
+                <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="${strokeColor}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text class="chart-axis-text" x="${p.x.toFixed(1)}" y="${h - 6}" text-anchor="middle">${p.label}</text>
+            `).join("");
+
+            chartSvg.innerHTML = `
                 <defs>
-                    <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="${series.color}" stop-opacity="0.32"/>
-                        <stop offset="100%" stop-color="${series.color}" stop-opacity="0.02"/>
+                    <linearGradient id="teleGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.32"/>
+                        <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.0"/>
                     </linearGradient>
                 </defs>
-                <g stroke="rgba(148,163,184,0.18)" stroke-width="1">
-                    <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}"/>
-                    <line x1="${padL}" y1="${padT + plotH / 2}" x2="${w - padR}" y2="${padT + plotH / 2}"/>
-                    <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}"/>
-                </g>
-                <text class="chart-axis-text" x="4" y="${padT + 4}">100</text>
-                <text class="chart-axis-text" x="8" y="${padT + plotH / 2 + 4}">50</text>
-                <text class="chart-axis-text" x="12" y="${padT + plotH + 4}">0</text>
-                <polygon points="${areaStr}" fill="url(#chartGrad)"/>
-                <polyline points="${polylineStr}" fill="none" stroke="${series.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                ${points.map(p => `
-                    <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="${series.color}"/>
-                    <text class="chart-axis-text" x="${p.x.toFixed(1)}" y="${h - 6}" text-anchor="middle">${p.label}</text>
-                `).join("")}
+                ${gridLines}
+                <path d="${areaPath}" fill="url(#teleGrad)"/>
+                <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                ${pointsMarkup}
             `;
 
-            summaryRow.innerHTML = series.summary;
+            chartSummary.innerHTML = `<span>${data.summaryLeft}</span><span>${data.summaryRight}</span>`;
         }
-
-        renderTelemetryChart("signal");
 
         document.querySelectorAll(".chart-tab-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 document.querySelectorAll(".chart-tab-btn").forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
-                renderTelemetryChart(btn.dataset.metric);
+                currentMetric = btn.dataset.metric;
+                renderTelemetryChart(currentMetric);
             });
         });
 
-        // --- 3. FILTRE DYNAMIQUE DE LA CHRONOLOGIE ---
-        document.querySelectorAll(".filter-btn").forEach(btn => {
+        renderTelemetryChart(currentMetric);
+
+        // --- 3. FILTRAGE DE LA CHRONOLOGIE ---
+        document.querySelectorAll("[data-phase]").forEach(btn => {
+            if (!btn.classList.contains("filter-btn")) return;
             btn.addEventListener("click", () => {
-                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                document.querySelectorAll(".filter-btn[data-phase]").forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
-                const phase = btn.dataset.phase;
-                document.querySelectorAll("#evt-timeline-list .evt-row").forEach(row => {
-                    const show = phase === "all" || row.dataset.phase === phase;
-                    row.classList.toggle("hidden", !show);
+                const targetPhase = btn.dataset.phase;
+                document.querySelectorAll(".evt-row").forEach(row => {
+                    const match = targetPhase === "all" || row.dataset.phase === targetPhase;
+                    row.classList.toggle("hidden", !match);
                 });
             });
         });
 
-        // --- 4. COMPTEURS DYNAMIQUES (EVA-02 + FIN DE MISSION + TEMPÊTE) ---
-        let evaElapsedSeconds = 2 * 3600 + 14 * 60;
-        const liveEvaTimerEl = document.getElementById("live-eva-timer");
-
+        // --- 4. COMPTEUR EVA-02 EN DIRECT, TEMPÊTE SOLAIRE & COMPTE À REBOURS MISSION ---
+        const EVA_START_MS = new Date("2026-12-04T08:28:00").getTime();
         const STORM_START_MS = new Date("2026-12-03T15:01:00").getTime();
         const STORM_END_MS = STORM_START_MS + 7 * 60 * 60 * 1000;
+        const targetDate = new Date("2026-12-04T17:00:00").getTime();
+
+        const liveEvaEl = document.getElementById("live-eva-timer");
         const toggleDegradBtn = document.getElementById("toggle-degrad-btn");
         const bannerStormEta = document.getElementById("banner-storm-eta");
+        const countdownEl = document.getElementById("mission-countdown");
+        const countdownBox = document.querySelector(".header-countdown");
 
         function formatDuration(ms) {
             if (ms <= 0) return "00m 00s";
             const h = Math.floor(ms / (1000 * 60 * 60));
             const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
             const s = Math.floor((ms % (1000 * 60)) / 1000);
-            if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+            if (h > 0) return `${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
             return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
         }
 
@@ -1077,15 +1128,21 @@
                 if (override === "off") sessionStorage.removeItem("alterra_com_override");
                 const manualTest = override === "on";
                 document.body.classList.toggle("com-degrad", manualTest);
-                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+                toggleDegradBtn.textContent = manualTest ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
                 if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
+                if (!manualTest) {
+                    document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
+                }
                 return;
             }
 
             const shouldBeDegraded = override !== "off";
             document.body.classList.toggle("com-degrad", shouldBeDegraded);
-            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
             if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
+            if (!shouldBeDegraded) {
+                document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
+            }
         }
 
         toggleDegradBtn.addEventListener("click", () => {
@@ -1094,36 +1151,48 @@
             syncSolarStormState();
         });
 
-        const targetDate = new Date("2026-12-04T17:00:00").getTime();
-        const countdownEl = document.getElementById("mission-countdown");
-        const countdownBox = document.querySelector(".header-countdown");
+        const glitchChars = "#%01?/@*§$!&▓▒░";
+        setInterval(() => {
+            if (!document.body.classList.contains("com-degrad")) return;
+            const targets = Array.from(document.querySelectorAll(".corrupt-text"));
+            if (!targets.length) return;
+            const el = targets[Math.floor(Math.random() * targets.length)];
+            const clean = el.dataset.clean;
+            let arr = clean.split("");
+            const numChanges = Math.max(1, Math.floor(clean.length * 0.12));
+            for (let i = 0; i < numChanges; i++) {
+                const pos = Math.floor(Math.random() * arr.length);
+                if (arr[pos] !== " ") arr[pos] = glitchChars[Math.floor(Math.random() * glitchChars.length)];
+            }
+            el.textContent = arr.join("");
+            setTimeout(() => { if (el) el.textContent = el.dataset.clean; }, 200);
+        }, 1500);
 
         function masterTick() {
+            const now = Date.now();
             syncSolarStormState();
 
-            evaElapsedSeconds++;
-            const eh = Math.floor(evaElapsedSeconds / 3600);
-            const em = Math.floor((evaElapsedSeconds % 3600) / 60);
-            const es = evaElapsedSeconds % 60;
-            if (liveEvaTimerEl) {
-                liveEvaTimerEl.textContent = `${String(eh).padStart(2, "0")}h ${String(em).padStart(2, "0")}m ${String(es).padStart(2, "0")}s`;
+            if (liveEvaEl) {
+                const evaElapsed = Math.max(0, now - EVA_START_MS);
+                liveEvaEl.textContent = formatDuration(evaElapsed);
             }
 
-            const distance = targetDate - Date.now();
+            const distance = targetDate - now;
             if (distance <= 0) {
-                countdownEl.textContent = "00h 00m 00s";
-                countdownBox.classList.add("finished");
+                if (countdownEl) countdownEl.textContent = "00h 00m 00s";
+                if (countdownBox) countdownBox.classList.add("finished");
                 return;
             }
             const totalHours = Math.floor(distance / (1000 * 60 * 60));
             const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+            if (countdownEl) {
+                countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+            }
         }
 
         masterTick();
         setInterval(masterTick, 1000);
     </script>
-    <script src="../assets/js/theme-toggle.js"></script>
 </body>
 </html>

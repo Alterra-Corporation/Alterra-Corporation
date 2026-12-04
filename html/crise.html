@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../assets/css/font.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
     <link rel="stylesheet" href="../assets/css/light-mode.css">
-    <script src="../assets/js/theme-toggle.js"></script>
+    <script src="../assets/Js/theme-toggle.js"></script>
     <link rel="icon" href="../assets/imgs/Logo.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -438,11 +438,11 @@
                 <li><a href="journal.html"><i data-lucide="activity"></i> Journal</a></li>
                 <li><a href="eva.html"><i data-lucide="navigation"></i> EVA Live</a></li>
                 <li class="nav-dropdown">
-                    <button type="button" class="nav-dropdown-trigger active">
+                    <button type="button" class="nav-dropdown-trigger">
                         <i data-lucide="compass"></i> Explorer <i data-lucide="chevron-down"></i>
                     </button>
                     <div class="nav-dropdown-menu">
-                        <a href="chronique.html" class="active"><i data-lucide="award"></i> Chronique Finale</a>
+                        <a href="chronique.html"><i data-lucide="award"></i> Chronique Finale</a>
                         <a href="galerie.html"><i data-lucide="aperture"></i> Galerie Kepler-452c</a>
                         <a href="decouverte.html"><i data-lucide="sparkles"></i> Découverte NOVA</a>
                         <a href="decodeur.html"><i data-lucide="binary"></i> Décodeur 4,7s</a>
@@ -450,7 +450,7 @@
                     </div>
                 </li>
                 <li><a href="fact-checking.html"><i data-lucide="shield-check"></i> Fact-Check</a></li>
-                <li><a href="crise.html"><i data-lucide="siren"></i> Crise</a></li>
+                <li><a href="crise.html" class="active"><i data-lucide="siren"></i> Crise</a></li>
             </ul>
         </nav>
 
@@ -622,24 +622,25 @@
 
     <footer>
         <div class="footer-container">
-            <p class="footer-copy">© 2026 Alterra Corporation. Tous droits réservés.</p>
+            <p class="footer-copy">© 2026 Alterra Corporation — Cellule de Communication.</p>
             <div class="footer-team">
                 <h2>Équipe :</h2>
                 <ul>
+                    <li>Sarah</li>
+                    <li>Ellyna</li>
                     <li>Thomas</li>
-                    <li>Lysandre</li>
-                    <li>Romain</li>
-                    <li>Oïhan</li>
-                    <li>Nicolas</li>
-                    <li>Mathieu</li>
-                    <li>Gauthier</li>
+                    <li>Pierre</li>
+                    <li>Samuel</li>
+                    <li>Célia</li>
                 </ul>
             </div>
         </div>
     </footer>
 
     <script>
-        lucide.createIcons();
+        if (window.lucide) {
+            lucide.createIcons();
+        }
 
         // --- 1. LECTEUR INTERACTIF DE LA TRANSMISSION VIDÉO ÉQUIPAGE ---
         const playBtn = document.getElementById("play-crew-video-btn");
@@ -662,7 +663,7 @@
                 isPlaying = false;
                 playBtn.innerHTML = `<i data-lucide="play"></i>`;
                 videoStatusLabel.textContent = "Transmission en pause · Cliquez pour relire";
-                lucide.createIcons();
+                if (window.lucide) lucide.createIcons();
                 return;
             }
 
@@ -671,7 +672,7 @@
             playBtn.innerHTML = `<i data-lucide="pause"></i>`;
             videoStatusLabel.textContent = "● LECTURE EN COURS · FLUX AUTHENTIFIÉ";
             subtitleBar.textContent = SUBTITLES_SEQUENCE[0];
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
 
             subtitleInterval = setInterval(() => {
                 idx++;
@@ -680,7 +681,7 @@
                     isPlaying = false;
                     playBtn.innerHTML = `<i data-lucide="rotate-ccw"></i>`;
                     videoStatusLabel.textContent = "Fin de la transmission (00:42) · Cliquez pour rejouer";
-                    lucide.createIcons();
+                    if (window.lucide) lucide.createIcons();
                     return;
                 }
                 subtitleBar.textContent = SUBTITLES_SEQUENCE[idx];
@@ -711,7 +712,7 @@
                 if (override === "off") sessionStorage.removeItem("alterra_com_override");
                 const manualTest = override === "on";
                 document.body.classList.toggle("com-degrad", manualTest);
-                toggleDegradBtn.textContent = manualTest ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+                toggleDegradBtn.textContent = manualTest ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
                 if (bannerStormEta) bannerStormEta.textContent = "Simulation manuelle";
                 if (!manualTest) {
                     document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
@@ -721,7 +722,7 @@
 
             const shouldBeDegraded = override !== "off";
             document.body.classList.toggle("com-degrad", shouldBeDegraded);
-            toggleDegradBtn.textContent = shouldBeDegraded ? "Forcer liaison nominale" : "Simuler mode COM-DEGRAD";
+            toggleDegradBtn.textContent = shouldBeDegraded ? "Rétablir signal nominal" : "Simuler mode COM-DEGRAD";
             if (bannerStormEta) bannerStormEta.textContent = formatDuration(remainingMs);
             if (!shouldBeDegraded) {
                 document.querySelectorAll(".corrupt-text").forEach(el => { el.textContent = el.dataset.clean; });
@@ -759,14 +760,16 @@
             syncSolarStormState();
             const distance = targetDate - Date.now();
             if (distance <= 0) {
-                countdownEl.textContent = "00h 00m 00s";
-                countdownBox.classList.add("finished");
+                if (countdownEl) countdownEl.textContent = "00h 00m 00s";
+                if (countdownBox) countdownBox.classList.add("finished");
                 return;
             }
             const totalHours = Math.floor(distance / (1000 * 60 * 60));
             const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-            countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+            if (countdownEl) {
+                countdownEl.textContent = `${String(totalHours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+            }
         }
 
         masterTick();
