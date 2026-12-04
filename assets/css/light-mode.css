@@ -20,7 +20,6 @@ body.light-mode {
     color: var(--text-primary) !important;
 }
 
-/* Homogénéité des titres H1 / H2 / H3 en mode clair (suppression de l'ombre orange COM-DEGRAD) */
 body.light-mode h1,
 body.light-mode h2,
 body.light-mode h3,
@@ -36,7 +35,6 @@ body.light-mode .glitch-target::after {
     content: none !important;
 }
 
-/* Rayures COM-DEGRAD très discrètes en mode clair */
 body.light-mode.com-degrad .static-noise-overlay {
     opacity: 0.08 !important;
     mix-blend-mode: multiply !important;
@@ -58,14 +56,23 @@ body.light-mode .big-title {
     text-shadow: none !important;
 }
 
-body.light-mode .nav-accueil a {
+body.light-mode .nav-accueil a,
+body.light-mode .nav-dropdown-trigger {
     color: #363952 !important;
 }
 
 body.light-mode .nav-accueil a:hover,
-body.light-mode .nav-accueil a.active {
+body.light-mode .nav-dropdown-trigger:hover,
+body.light-mode .nav-accueil a.active,
+body.light-mode .nav-dropdown-trigger.active {
     background: rgba(109, 40, 217, 0.12) !important;
     color: #5B21B6 !important;
+    border-color: rgba(109, 40, 217, 0.35) !important;
+}
+
+body.light-mode .nav-dropdown-menu {
+    background: #FFFFFF !important;
+    border-color: rgba(73, 44, 120, 0.22) !important;
 }
 
 body.light-mode .header-countdown {
@@ -101,13 +108,17 @@ body.light-mode .fc-card,
 body.light-mode .crisis-card,
 body.light-mode .journal-entry,
 body.light-mode .gallery-card,
-body.light-mode .poste-card {
+body.light-mode .photo-card,
+body.light-mode .poste-card,
+body.light-mode .masterpiece-hero,
+body.light-mode .arc-chapter,
+body.light-mode .showcase-item {
     background: #FFFFFF !important;
     border-color: rgba(73, 44, 120, 0.16) !important;
     color: #141226 !important;
 }
 
-/* Alignement sur 1 seule ligne de l'en-tête Fiche de vol (Mode sombre + Mode clair) */
+/* Alignement sur 1 seule ligne de l'en-tête Fiche de vol */
 .brief-header {
     display: flex !important;
     align-items: center !important;
@@ -129,7 +140,6 @@ body.light-mode .poste-card {
     flex-shrink: 0 !important;
 }
 
-/* Badge "DÉCROISSANCE (65%)" et contrastes de la Fiche de vol en mode clair */
 body.light-mode .brief-badge {
     background: rgba(234, 88, 12, 0.14) !important;
     color: #C2410C !important;
@@ -155,7 +165,10 @@ body.light-mode .suit-card,
 body.light-mode .feed-entry,
 body.light-mode .capture-card,
 body.light-mode .poi-chip-btn,
-body.light-mode .panel-tag {
+body.light-mode .panel-tag,
+body.light-mode .kpi-pill,
+body.light-mode .arc-media,
+body.light-mode .transmission-box {
     background: #F6F7FC !important;
     border-color: rgba(73, 44, 120, 0.16) !important;
     color: #141226 !important;
@@ -180,7 +193,6 @@ body.light-mode .signal-updates-list time {
     font-weight: 700;
 }
 
-/* Puces télémétriques & badges de confidentialité */
 body.light-mode .telemetry-chip {
     background: #EFEBF9 !important;
     border: 1px solid rgba(109, 40, 217, 0.24) !important;
@@ -203,9 +215,7 @@ body.light-mode .signal-watch-section[data-clearance="public"] .clearance-badge 
     border-color: rgba(13, 148, 136, 0.30) !important;
 }
 
-/* =========================================================
-   PAGE DÉCOUVERTE & VISUALISEUR EN MODE CLAIR
-   ========================================================= */
+/* Page Découverte & Visualiseur en mode clair */
 body.light-mode .oscilloscope-wrapper {
     background: #F4F6FB !important;
     border-color: rgba(73, 44, 120, 0.25) !important;
@@ -246,9 +256,7 @@ body.light-mode .osc-btn.active {
     border-color: #6D28D9 !important;
 }
 
-/* =========================================================
-   PAGE EVA LIVE — CARTE TOPOGRAPHIQUE & CAPTURES EN MODE CLAIR
-   ========================================================= */
+/* Page EVA Live en mode clair */
 body.light-mode .eva-status-banner {
     border-left-color: #0D9488 !important;
 }
@@ -313,15 +321,6 @@ body.light-mode .capture-badge {
     border-color: rgba(73, 44, 120, 0.28) !important;
 }
 
-/* Bannière d'accès crise sur l'accueil */
-body.light-mode [aria-label="Accès prioritaire Centre de Crise"] {
-    background: rgba(250, 114, 76, 0.09) !important;
-}
-
-body.light-mode [aria-label="Accès prioritaire Centre de Crise"] span {
-    color: #141226 !important;
-}
-
 /* Boutons secondaires et chips */
 body.light-mode .btn-secondary,
 body.light-mode .step-action-btn,
@@ -338,7 +337,6 @@ body.light-mode .clearance-switch-btn:hover {
     background: #E9E2FA !important;
 }
 
-/* Blocs techniques conservés sombres avec texte blanc lisible */
 body.light-mode .freq-shift-badge,
 body.light-mode .matrix-stream,
 body.light-mode .revealed-message-box {
@@ -351,7 +349,7 @@ body.light-mode .matrix-stream {
     color: #CBD5E1 !important;
 }
 
-/* Footer avec marge basse de sécurité pour la barre flottante */
+/* Footer avec marge basse de sécurité */
 footer {
     padding-bottom: 76px !important;
 }
@@ -362,26 +360,53 @@ body.light-mode footer {
     color: #363952 !important;
 }
 
-/* Barre flottante en bas à droite (Thème + COM-DEGRAD côte à côte sur 1 ligne) */
-.floating-controls-dock {
+/* =========================================================
+   VERROUILLAGE DES BOUTONS FLOTTANTS EN BAS À DROITE
+   ========================================================= */
+html body .floating-controls-dock,
+html body.com-degrad .floating-controls-dock,
+html body.light-mode .floating-controls-dock {
     position: fixed !important;
     bottom: 20px !important;
     right: 24px !important;
-    z-index: 99999 !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    animation: none !important;
     display: flex !important;
+    flex-direction: row !important;
     align-items: center !important;
+    justify-content: flex-end !important;
     gap: 10px !important;
-}
-
-.floating-controls-dock .com-restore-bar {
-    position: static !important;
-    display: block !important;
+    z-index: 99999 !important;
+    width: auto !important;
+    height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
 }
 
-.theme-toggle-btn,
-.floating-controls-dock .com-toggle-btn {
+html body .floating-controls-dock .com-restore-bar,
+html body.com-degrad .floating-controls-dock .com-restore-bar,
+html body .floating-controls-dock .theme-toggle-bar,
+html body.com-degrad .floating-controls-dock .theme-toggle-bar {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    animation: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html body .floating-controls-dock .theme-toggle-btn,
+html body .floating-controls-dock .com-toggle-btn,
+html body.com-degrad .floating-controls-dock .com-toggle-btn {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    animation: none !important;
     display: inline-flex !important;
     align-items: center !important;
     gap: 7px !important;
@@ -397,53 +422,13 @@ body.light-mode footer {
     color: #F8FAFC !important;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28) !important;
     backdrop-filter: blur(8px);
-    transition: transform 0.15s ease, background-color 0.2s ease;
+    margin: 0 !important;
 }
 
-.theme-toggle-btn:hover {
-    transform: translateY(-1px);
-    background: rgba(73, 44, 120, 0.92) !important;
-}
-
-body.light-mode .theme-toggle-btn,
+body.light-mode .floating-controls-dock .theme-toggle-btn,
 body.light-mode .floating-controls-dock .com-toggle-btn {
     background: #FFFFFF !important;
     color: #492C78 !important;
     border-color: rgba(73, 44, 120, 0.35) !important;
     box-shadow: 0 8px 22px rgba(20, 18, 38, 0.12) !important;
 }
-
-/* Vignettes SVG Captures & Relevés (EVA Live) en mode clair */
-body.light-mode .capture-visual {
-    background: #EEF2F9 !important;
-}
-
-body.light-mode .capture-visual svg rect[fill="#060D16"] {
-    fill: #EEF2F9 !important;
-}
-
-body.light-mode .capture-visual svg circle[fill="#1E293B"] {
-    fill: #DDD6FE !important;
-    stroke: #6D28D9 !important;
-}
-
-body.light-mode .capture-visual svg ellipse {
-    stroke: #0F766E !important;
-}
-
-body.light-mode .capture-visual svg text[fill="#5EEAD4"] {
-    fill: #0F766E !important;
-}
-
-body.light-mode .capture-visual svg text[fill="#CB85FF"] {
-    fill: #6D28D9 !important;
-}
-
-/* Vignette CAM-EVA-01 (Crête Nord) en ambiance jour clair */
-body.light-mode #skyAurelia stop:nth-child(1) { stop-color: #DDD6FE !important; }
-body.light-mode #skyAurelia stop:nth-child(2) { stop-color: #C4B5FD !important; }
-body.light-mode #skyAurelia stop:nth-child(3) { stop-color: #FDE68A !important; }
-body.light-mode .capture-visual svg path[fill="#18122B"] { fill: #7C3AED !important; opacity: 0.45; }
-body.light-mode .capture-visual svg path[fill="#0B0F1A"] { fill: #4C1D95 !important; opacity: 0.65; }
-body.light-mode .capture-visual svg circle[fill="#FDE68A"] { fill: #F59E0B !important; }
-body.light-mode .capture-visual svg line[stroke="#5EEAD4"] { stroke: #1E1B4B !important; }

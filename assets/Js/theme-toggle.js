@@ -1,14 +1,11 @@
 // =========================================================
-// GESTION DU THÈME (MODE CLAIR / SOMBRE) & ONGLET ACTIF NAV
+// GESTION DU THÈME, DE L'ONGLET ACTIF & DES BOUTONS FLOTTANTS
 // =========================================================
 (function () {
     const STORAGE_KEY = "alterra_theme";
 
     if (localStorage.getItem(STORAGE_KEY) === "light") {
         document.documentElement.classList.add("light-mode");
-        if (document.body) {
-            document.body.classList.add("light-mode");
-        }
     }
 
     function updateThemeButton(btn, isLight) {
@@ -21,6 +18,7 @@
         }
     }
 
+    // 1. Déplace automatiquement l'encadré actif sur la page ouverte
     function syncActiveNavigation() {
         const currentFile = window.location.pathname.split("/").pop() || "index.html";
 
@@ -47,11 +45,11 @@
         });
     }
 
+    // 2. Regroupe Mode clair + COM-DEGRAD côte à côte en bas à droite
     function initFloatingControls() {
         const isLight = localStorage.getItem(STORAGE_KEY) === "light";
         document.body.classList.toggle("light-mode", isLight);
 
-        // 1. Création du conteneur dock fixe en bas à droite
         let dock = document.querySelector(".floating-controls-dock");
         if (!dock) {
             dock = document.createElement("div");
@@ -59,7 +57,6 @@
             document.body.appendChild(dock);
         }
 
-        // 2. Création du bouton Mode clair / sombre
         let themeBtn = document.getElementById("theme-toggle-btn");
         if (!themeBtn) {
             const wrapper = document.createElement("div");
@@ -68,14 +65,12 @@
             themeBtn = document.createElement("button");
             themeBtn.type = "button";
             themeBtn.id = "theme-toggle-btn";
-            themeBtn.className = "com-toggle-btn";
-            themeBtn.style.cssText = "display:inline-flex;align-items:center;gap:6px;";
+            themeBtn.className = "theme-toggle-btn";
 
             wrapper.appendChild(themeBtn);
             dock.appendChild(wrapper);
         }
 
-        // 3. Déplacement forcé de .com-restore-bar à l'intérieur du dock
         const restoreBar = document.querySelector(".com-restore-bar");
         if (restoreBar && restoreBar.parentElement !== dock) {
             dock.appendChild(restoreBar);
